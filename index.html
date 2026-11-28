@@ -87,6 +87,12 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .chip{padding:7px 13px;border:1px solid #cfd8e0;border-radius:20px;background:#fff;font-size:14px;color:var(--ink)}
 .chip:hover{border-color:var(--blue)}
 @media(max-width:900px){.layout{display:block;padding:20px 5% 40px;min-height:0}#stack{display:flex;overflow-x:auto;gap:10px;margin-bottom:24px;padding-bottom:6px}.card{min-width:170px;min-height:84px}.ghost{display:none}.stage{position:static}@keyframes land{from{opacity:0;transform:translateY(40px) scale(1.05)}to{opacity:1;transform:none}}}
+.vilk{max-width:640px;margin:20px auto 0;text-align:left;padding-left:22px;color:#46586a;line-height:1.7}
+.vilk2{margin:8px 0 0;padding-left:20px;line-height:1.6}
+.alt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px}
+.outline:hover{background:var(--soft)}
+.hero .fine{font-size:13px;color:var(--mut);margin:14px auto 0;max-width:520px}
 </style>
 </head>
 <body>
@@ -94,12 +100,14 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <div id="home">
 <header>
  <div class="logo">BestillTolk</div>
- <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#kontakt">Kontakt</a></nav>
+ <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#vilkar">Vilkår</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 <div class="hero">
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
  <p>Bestill tolk enkelt. Trygt, effektivt og profesjonelt.</p>
- <button class="primary" onclick="openBooking()">Bestill tolk</button>
+ <button class="primary" onclick="openFlow('bestill')">Bestill tolk</button>
+ <div class="alt"><button class="outline" onclick="openFlow('endre')">Endre et oppdrag</button><button class="outline" onclick="openFlow('avbestill')">Avbestill et oppdrag<sup>*</sup></button></div>
+ <p class="fine">* Avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget.</p>
 </div>
 <section class="info" id="tjenester">
  <h2>Våre tolketjenester</h2>
@@ -113,7 +121,12 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <h2>Om BestillTolk</h2>
  <p>Vi formidler tolketjenester til helsevesen, offentlig sektor og næringsliv. Du fyller ut ett enkelt skjema, så finner vi en tolk som snakker språket du trenger.</p>
 </section>
-<section class="info" id="kontakt">
+<section class="info" id="vilkar">
+ <h2>Vilkår</h2>
+ <p>Dette gjelder når du bestiller tolk hos oss.</p>
+ <ul class="vilk" id="vilkarliste"></ul>
+</section>
+<section class="info" id="kontakt" style="background:var(--soft)">
  <h2>Kontakt oss</h2>
  <p>Spørsmål om tjenestene eller en bestilling?</p>
  <p><a href="mailto:bestilltolk@gmail.com" style="color:var(--blue)">bestilltolk@gmail.com</a></p>
@@ -125,7 +138,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 </div>
 
 <div id="booking">
- <div class="bookhead"><button class="logo" onclick="goHome()">BestillTolk</button><span>Bestill tolk</span></div>
+ <div class="bookhead"><button class="logo" onclick="goHome()">BestillTolk</button><span id="headlabel">Bestill tolk</span></div>
 
  <div id="auth" class="auth">
   <h1>Velkommen til bestilling</h1>
@@ -165,9 +178,11 @@ const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk
 const Q=[
  {k:"contact",l:"Kontaktperson",t:"Kontaktperson",h:"Hvem bestiller?",p:"Ditt navn",r:1,type:"text"},
  {k:"company",l:"Kunde",t:"Kunde",h:"Hvilken virksomhet eller etat bestiller?",p:"Firmanavn",r:1,type:"text"},
- {k:"orgnr",l:"Org.nr.",t:"Organisasjonsnummer",h:"Brukes til fakturering. Valgfritt.",p:"9 siffer",type:"text"},
+ {k:"orgnr",l:"Org.nr.",t:"Organisasjonsnummer",h:"Brukes til fakturering og for å kjenne igjen virksomheten.",p:"9 siffer",r:1,type:"text"},
  {k:"email",l:"E-post",t:"E-post",h:"Vi sender bekreftelsen hit.",p:"din@epost.no",r:1,type:"email"},
  {k:"phone",l:"Telefon",t:"Telefonnummer",h:"Et nummer vi kan nå deg på.",p:"Telefonnummer",r:1,type:"tel"},
+ {k:"invoiceemail",l:"Faktura-e-post",t:"Faktura-e-post",h:"Valgfritt. Fyll inn hvis fakturaen skal sendes til en annen adresse enn din e-post.",p:"faktura@firma.no",type:"email"},
+ {k:"reference",l:"Referanse",t:"Deres referanse",h:"Valgfritt. For eksempel bestillernummer, ansvarssted eller avdeling som skal stå på fakturaen.",p:"Referanse",type:"text"},
  {k:"language",l:"Språk",t:"Hvilket språk trenger du tolk i?",h:"Velg språket.",r:1,type:"choice",o:LANGS},
  {k:"otherlang",l:"Språk (annet)",t:"Hvilket språk?",h:"Skriv språk og eventuell dialekt.",p:"Språk",r:1,type:"text",show:v=>v.language==="Annet"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Videotolking","Oppmøtetolking"],soon:["Oppmøtetolking"]},
@@ -177,8 +192,8 @@ const Q=[
  {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
 ];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
-let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now();
-const act=()=>Q.filter(q=>!q.show||q.show(vals));
+let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null;
+const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
 const bill=m=>m<=60?60:60+Math.ceil((m-60)/30)*30;
@@ -186,7 +201,73 @@ const shown=(q,v)=>q.type==="date"?v.split("-").reverse().join("."):q.type==="ti
 function todayISO(){const n=new Date();return n.getFullYear()+"-"+p2(n.getMonth()+1)+"-"+p2(n.getDate())}
 function parseT(s){const d=String(s).replace(/\D/g,"");if(!d||d.length>4)return null;const h=d.length<=2?+d:+d.slice(0,-2),m=d.length<=2?0:+d.slice(-2);return h>23||m>59?null:p2(h)+":"+p2(m)}
 
-function openBooking(){$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0)}
+const VILKAR=[
+ "Minimum fakturering er 1 time. Deretter faktureres per påbegynt halvtime.",
+ "Fakturering skjer etter faktisk varighet rapportert av tolken.",
+ "Vi fakturerer for én måned av gangen, etter endt månedsperiode.",
+ "Avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget (avtalt tid).",
+ "Avbestilling og endring gjøres her på nettsiden, under «Avbestill et oppdrag» og «Endre et oppdrag», med oppdragsnummeret.",
+ "Hvis kunden ikke trenger tolk eller ikke ringer til avtalt tid, faktureres bestilt tid.",
+ "Alle priser oppgis eksklusive merverdiavgift.",
+ "Bestillingen er en forespørsel. Avtale er inngått når du har mottatt oppdragsbekreftelse på e-post med oppdragsnummer.",
+ "Ikke send sensitive personopplysninger eller helseopplysninger i bestillingen."
+];
+const vilkarHtml=()=>VILKAR.map(v=>"<li>"+v+"</li>").join("");
+const gyldigOrg=s=>{const d=String(s).replace(/\D/g,"");if(d.length!==9)return false;const w=[3,2,7,6,5,4,3,2];let t=0;for(let i=0;i<8;i++)t+=+d[i]*w[i];let k=11-t%11;if(k===11)k=0;return k!==10&&k===+d[8]};
+$("vilkarliste").innerHTML=vilkarHtml();
+
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const QA=[
+ {k:"jobid",l:"Oppdragsnr.",t:"Oppdragsnummer",h:"Du finner nummeret i oppdragsbekreftelsen (6 siffer).",p:"123456",r:1,type:"text"},
+ {k:"jobmail",l:"E-post",t:"E-postadressen du brukte ved bestillingen",h:"Vi bruker den til å sjekke at oppdraget er ditt.",p:"din@epost.no",r:1,type:"email"}
+];
+const QE=QA.concat([
+ Object.assign({},Q.find(q=>q.k==="date"),{l:"Ny dato",t:"Ny dato",h:"Skriv dag, måned og år, eller velg et raskt valg."}),
+ Object.assign({},Q.find(q=>q.k==="time"),{l:"Nytt tidspunkt",t:"Nytt tidspunkt",h:"Fra og til hvilket klokkeslett? Skriv for eksempel 11:23 og 12:45."})
+]);
+function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
+ $("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":"Avbestill et oppdrag";
+ if(m==="bestill"){$("auth").style.display="block";$("wizard").style.display="none"}else startGuest()}
+function ferdig(t,x){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
+ s.innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">&#10003;</div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p><button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+ document.querySelector(".layout").style.display="block";$("stack").style.display="none"}
+async function finn(){
+ if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
+ try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"finn",id:vals.jobid,e:vals.jobmail})})).json()}
+ catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}
+}
+const oppdragRader=()=>[["Oppdragsnummer","#"+vals.jobid],["Dato",fant.dato],["Klokkeslett",fant.kl],["Språk",fant.sprak],["Type",fant.metode]].map(x=>'<div class="row"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("");
+function summaryAvb(){
+ $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
+ s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
+ '<div class="note2"><b>'+(fant.gebyr?"Oppdraget starter om mindre enn 24 timer. Du vil bli fakturert for hele oppdraget.":"Avbestillingen er kostnadsfri.")+'</b><br>Vilkår: avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget.</div>'+
+ '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
+ '<div class="actions"><button class="back" onclick="location.reload()">Avbryt</button><button class="next" id="send" onclick="sendAvb()">Bekreft avbestilling</button></div>';
+}
+async function sendAvb(){
+ const b=$("send");b.disabled=true;b.textContent="Avbestiller …";
+ try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"avbestill",id:vals.jobid,e:vals.jobmail})})).json();
+  if(!r.ok)throw new Error(r.melding||"");
+  ferdig("Oppdraget er avbestilt","Du får en avbestillingsbekreftelse på e-post."+(r.gebyr?" Siden avbestillingen skjedde mindre enn 24 timer før starttidspunktet, faktureres du for hele oppdraget.":""));
+ }catch(e){b.disabled=false;b.textContent="Bekreft avbestilling";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
+}
+function summaryEndre(){
+ $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
+ s.innerHTML='<h2>Kontroller endringen</h2>'+oppdragRader()+
+ '<div class="row"><b>Nytt tidspunkt</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date)+", "+shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
+ '<div class="note2">Vi sender forespørselen til tolkene på det nye tidspunktet. Finner vi en tolk, får du en ny oppdragsbekreftelse, og det opprinnelige oppdraget avbestilles automatisk. Inntil da gjelder det opprinnelige oppdraget.'+
+ (fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Det opprinnelige oppdraget faktureres for hele avtalt tid.</b>':"")+'</div>'+
+ '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
+ '<div class="actions"><button class="back" onclick="location.reload()">Avbryt</button><button class="next" id="send" onclick="sendEndre()">Send endring</button></div>';
+}
+async function sendEndre(){
+ const b=$("send");b.disabled=true;b.textContent="Sender …";
+ try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"endre",id:vals.jobid,e:vals.jobmail,date:vals.date,time:vals.time})})).json();
+  if(!r.ok)throw new Error(r.melding||"");
+  ferdig("Endringen er sendt",r.bekreftet?"Forespørselen er sendt til tolkene (#"+r.nyId+"). Du får en ny oppdragsbekreftelse på e-post hvis vi finner tolk til det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
+ }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
+}
 function goHome(){$("booking").style.display="none";$("home").style.display="block"}
 function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render()}
 
@@ -271,25 +352,34 @@ function read(q){
  }
  return{v:$("cur").value.trim()};
 }
-function next(){
- const q=act()[i],{v,err}=read(q);
+async function next(){
+ const q=act()[i],R=read(q),err=R.err;let v=R.v;
  if(err)return bad(err);
  if(q.r&&!v)return bad(q.type==="choice"?"Velg et alternativ.":"Dette feltet må fylles ut.");
  if(q.type==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return bad("Skriv en gyldig e-postadresse.");
  if(q.type==="tel"&&v&&v.replace(/\D/g,"").length<8)return bad("Skriv et gyldig telefonnummer.");
- if(q.k==="orgnr"&&v&&v.replace(/\s/g,"").length!==9)return bad("Organisasjonsnummer har 9 siffer.");
+ if(q.k==="orgnr"&&!gyldigOrg(v))return bad("Sjekk organisasjonsnummeret. Det skal ha 9 siffer.");
+ if(q.k==="jobid"){v=String(v).replace(/\D/g,"");if(v&&v.length!==6)return bad("Oppdragsnummeret har 6 siffer.")}
  if(v){vals[q.k]=v;lastK=q.k}else delete vals[q.k];
+ if(modus!=="bestill"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
+  $("err").textContent="Sjekker …";
+  const r=await finn();
+  if(!r.ok){delete vals[q.k];lastK=null;cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
+  fant=r;$("err").textContent="";
+ }
  const A=act();
  if(editing){const m=A.findIndex(x=>x.r&&!vals[x.k]);if(m>=0){i=m;render()}else summary()}
  else if(i<A.length-1){i++;render()}else summary();
 }
 function prev(){if(i>0){i--;render()}}
 function summary(){
+ if(modus==="avbestill")return summaryAvb();if(modus==="endre")return summaryEndre();
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  const m=vals.time?toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5)):0;
  s.innerHTML='<h2>Nesten ferdig</h2><p class="hint">Kontroller svarene dine på kortene. Klikk på et kort for å endre det.</p>'+
  (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+'.</div>':"")+
- '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg godtar at opplysningene brukes til å formidle tolk.</span></label>'+
+ '<div class="note2"><b>Vilkår</b><ul class="vilk2">'+vilkarHtml()+'</ul></div>'+
+ '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar vilkårene, og at opplysningene brukes til å formidle tolk.</span></label>'+
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
  '<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>'+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
