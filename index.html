@@ -206,6 +206,7 @@ const VILKAR=[
  "Fakturering skjer etter faktisk varighet rapportert av tolken.",
  "Vi fakturerer for én måned av gangen, etter endt månedsperiode.",
  "Avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget (avtalt tid).",
+ "Endring av tidspunkt sendes først til tolken som har oppdraget. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet.",
  "Avbestilling og endring gjøres her på nettsiden, under «Avbestill et oppdrag» og «Endre et oppdrag», med oppdragsnummeret.",
  "Hvis kunden ikke trenger tolk eller ikke ringer til avtalt tid, faktureres bestilt tid.",
  "Alle priser oppgis eksklusive merverdiavgift.",
@@ -256,8 +257,9 @@ function summaryEndre(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Kontroller endringen</h2>'+oppdragRader()+
  '<div class="row"><b>Nytt tidspunkt</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date)+", "+shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
- '<div class="note2">Vi sender forespørselen til tolkene på det nye tidspunktet. Finner vi en tolk, får du en ny oppdragsbekreftelse, og det opprinnelige oppdraget avbestilles automatisk. Inntil da gjelder det opprinnelige oppdraget.'+
- (fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Det opprinnelige oppdraget faktureres for hele avtalt tid.</b>':"")+'</div>'+
+ '<div class="note2">'+(fant.tatt?
+ 'Vi sender forespørselen først til tolken som har oppdraget. Takker hun ja til nytt tidspunkt innen rimelig tid, flyttes oppdraget uten kostnad. Kan hun ikke, eller svarer hun ikke, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.'+(fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Kan ikke tolken ta nytt tidspunkt, faktureres det opprinnelige oppdraget for hele avtalt tid.</b>':"")
+ :'Ingen tolk har takket ja til oppdraget ennå. Vi sender ny forespørsel til tolkene på det nye tidspunktet, og det opprinnelige oppdraget avbestilles uten kostnad.')+'</div>'+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
  '<div class="actions"><button class="back" onclick="location.reload()">Avbryt</button><button class="next" id="send" onclick="sendEndre()">Send endring</button></div>';
 }
@@ -265,7 +267,7 @@ async function sendEndre(){
  const b=$("send");b.disabled=true;b.textContent="Sender …";
  try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"endre",id:vals.jobid,e:vals.jobmail,date:vals.date,time:vals.time})})).json();
   if(!r.ok)throw new Error(r.melding||"");
-  ferdig("Endringen er sendt",r.bekreftet?"Forespørselen er sendt til tolkene (#"+r.nyId+"). Du får en ny oppdragsbekreftelse på e-post hvis vi finner tolk til det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
+  ferdig("Endringen er sendt",r.venter?"Forespørselen er sendt til tolken som har oppdraget. Takker hun ja, flyttes oppdraget uten kostnad, og du får en oppdatert oppdragsbekreftelse på e-post. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget og vi sender ny forespørsel til andre tolker. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
 function goHome(){$("booking").style.display="none";$("home").style.display="block"}
