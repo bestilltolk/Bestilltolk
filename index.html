@@ -88,6 +88,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .opt:disabled{color:#98a5b1;background:#f8fafb;cursor:not-allowed}
 .opt small{display:block;color:#98a5b1;font-size:12px}
 .dt{display:flex;gap:10px}.dt .field{text-align:center}
+.heart{color:#d62839;font-size:17px}
 .note2{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px;color:#46586a;margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{padding:7px 13px;border:1px solid #cfd8e0;border-radius:20px;background:#fff;font-size:14px;color:var(--ink)}
@@ -219,6 +220,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <script>
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec";
 const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk","Persisk","Kurdisk","Annet"];
+const FAV_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til dine <b>favorittolker</b>, og til tolkene du har gitt best vurdering. Er de ikke ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned. Du velger favoritter og gir stjerner i tilbakemeldingen du får etter oppdraget.';
 const Q=[
  {k:"contact",l:"Kontaktperson",t:"Kontaktperson",h:"Hvem bestiller?",p:"Ditt navn",r:1,type:"text",sug:"navn"},
  {k:"company",auto:1,l:"Kunde",t:"Kunde",h:"Hvilken virksomhet eller etat bestiller?",p:"Firmanavn",r:1,type:"text"},
@@ -227,7 +229,8 @@ const Q=[
  {k:"phone",l:"Telefon",t:"Telefonnummer",h:"Et nummer vi kan nå deg på.",p:"Telefonnummer",r:1,type:"tel",sug:"tlf"},
  {k:"invoiceemail",auto:1,l:"Faktura-e-post",t:"Faktura-e-post",h:"Valgfritt. Fyll inn hvis fakturaen skal sendes til en annen adresse enn din e-post.",p:"faktura@firma.no",type:"email"},
  {k:"reference",l:"Referanse",t:"Deres referanse",h:"Valgfritt. For eksempel bestillernummer, ansvarssted eller avdeling som skal stå på fakturaen.",p:"Referanse",type:"text"},
- {k:"language",l:"Språk",t:"Hvilket språk trenger du tolk i?",h:"Velg språket.",r:1,type:"choice",o:LANGS},
+ {k:"ponr",l:"Bestillingsnr.",t:"Bestillingsnummer",h:"Valgfritt. Skriv bestillingsnummer hvis arbeidsgiveren din krever at det står på fakturaen.",p:"Bestillingsnummer",type:"text"},
+ {k:"language",l:"Språk",t:"Hvilket språk trenger du tolk i?",h:"Velg språket.",r:1,type:"choice",o:LANGS,note:FAV_NOTE},
  {k:"otherlang",l:"Språk (annet)",t:"Hvilket språk?",h:"Skriv språk og eventuell dialekt.",p:"Språk",r:1,type:"text",show:v=>v.language==="Annet"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Videotolking","Oppmøtetolking"],soon:["Oppmøtetolking"]},
  {k:"link",l:"Videolenke",t:"Videoplattform eller lenke",h:"For eksempel Teams, Zoom eller en lenke. Valgfritt.",p:"Plattform eller lenke",type:"text",show:v=>v.method==="Videotolking"},
@@ -398,6 +401,7 @@ function render(){
    q.chips.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=()=>{el.value+=(el.value?", ":"")+t;el.focus()};c.appendChild(b)});a.appendChild(c)}
   first=sg.length?null:el;
  }
+ if(q.note){const nn=document.createElement("div");nn.className="note2";nn.innerHTML=q.note;a.appendChild(nn)}
  if(first)first.focus();
  $("backBtn").style.visibility=L.slice(0,i).some(x=>!hopp(x))?"visible":"hidden";
  cards(false);
@@ -461,6 +465,7 @@ function summary(){
  const m=vals.time?toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5)):0;
  s.innerHTML='<h2>Nesten ferdig</h2><p class="hint">Kontroller svarene dine på kortene. Klikk på et kort for å endre det.</p>'+
  (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+'.</div>':"")+
+ '<div class="note2">'+FAV_NOTE+'</div>'+
  '<div class="note2"><b>Vilkår</b><ul class="vilk2">'+vilkarHtml()+'</ul></div>'+
  '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar vilkårene, og at opplysningene brukes til å formidle tolk.</span></label>'+
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
