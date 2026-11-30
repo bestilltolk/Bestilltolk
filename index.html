@@ -113,7 +113,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
  <p>Bestill tolk enkelt. Trygt, effektivt og profesjonelt.</p>
  <button class="primary" onclick="openFlow('bestill')">Bestill tolk</button>
- <div class="alt"><button class="outline" onclick="openFlow('endre')">Endre et oppdrag</button><button class="outline" onclick="openFlow('avbestill')">Avbestill et oppdrag<sup>*</sup></button></div>
+ <div class="alt"><button class="outline" onclick="openFlow('samme')">Bestill samme tolk igjen</button><button class="outline" onclick="openFlow('endre')">Endre et oppdrag</button><button class="outline" onclick="openFlow('avbestill')">Avbestill et oppdrag<sup>*</sup></button></div>
  <p class="fine">* Avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget.</p>
 </div>
 <section class="info" id="tjenester">
@@ -239,9 +239,10 @@ const Q=[
  {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
 ];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
-let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="";
+let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
 const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
-const hopp=q=>modus==="bestill"&&konto&&q.auto&&vals[q.k]&&!editing;
+const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","otherlang","method","link"];
+const hopp=q=>modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k])||(samme&&SAMME_SKIP.includes(q.k)));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
 const bill=m=>m<=60?60:60+Math.ceil((m-60)/30)*30;
@@ -277,7 +278,7 @@ const QE=QA.concat([
  Object.assign({},Q.find(q=>q.k==="time"),{l:"Nytt tidspunkt",t:"Nytt tidspunkt",h:"Fra og til hvilket klokkeslett? Skriv for eksempel 11:23 og 12:45."})
 ]);
 function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
- $("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":"Avbestill et oppdrag";
+ samme=null;$("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":m==="samme"?"Bestill samme tolk igjen":"Avbestill et oppdrag";
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
@@ -348,6 +349,12 @@ async function sendEndre(){
   ferdig("Endringen er sendt",r.venter?"Forespørselen er sendt til tolken som har oppdraget. Takker hun ja, flyttes oppdraget uten kostnad, og du får en oppdatert oppdragsbekreftelse på e-post. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget og vi sender ny forespørsel til andre tolker. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
+function startSamme(data,id,e){
+ modus="bestill";samme={id:id,e:e};vals=Object.assign({},data);editing=false;lastK=null;startedAt=Date.now();
+ $("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
+ $("auth").style.display="none";$("wizard").style.display="block";
+ const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
+const SAMME_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til samme tolk som sist, dersom tolken er tilgjengelig. Er tolken ikke det, spør vi andre kvalifiserte tolker.';
 function goHome(){$("booking").style.display="none";$("home").style.display="block"}
 function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render()}
 
@@ -448,7 +455,11 @@ async function next(){
  if(q.k==="orgnr"&&!gyldigOrg(v))return bad("Sjekk organisasjonsnummeret. Det skal ha 9 siffer.");
  if(q.k==="jobid"){v=String(v).replace(/\D/g,"");if(v&&v.length!==6)return bad("Oppdragsnummeret har 6 siffer.")}
  if(v){vals[q.k]=v;lastK=q.k}else delete vals[q.k];
- if(modus!=="bestill"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
+ if(modus==="samme"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
+  $("err").textContent="Sjekker …";const r=await api({a:"samme",id:vals.jobid,e:vals.jobmail});
+  if(!r.ok){delete vals[q.k];lastK=null;cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
+  $("err").textContent="";return startSamme(r.data,vals.jobid,vals.jobmail)}
+ if(modus!=="bestill"&&modus!=="samme"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
   $("err").textContent="Sjekker …";
   const r=await finn();
   if(!r.ok){delete vals[q.k];lastK=null;cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
@@ -465,7 +476,7 @@ function summary(){
  const m=vals.time?toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5)):0;
  s.innerHTML='<h2>Nesten ferdig</h2><p class="hint">Kontroller svarene dine på kortene. Klikk på et kort for å endre det.</p>'+
  (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+'.</div>':"")+
- '<div class="note2">'+FAV_NOTE+'</div>'+
+ '<div class="note2">'+(samme?SAMME_NOTE:FAV_NOTE)+'</div>'+
  '<div class="note2"><b>Vilkår</b><ul class="vilk2">'+vilkarHtml()+'</ul></div>'+
  '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar vilkårene, og at opplysningene brukes til å formidle tolk.</span></label>'+
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
@@ -476,6 +487,7 @@ function summary(){
 async function send(){
  if(!$("ok1").checked||!$("ok2").checked){$("err2").textContent="Du må krysse av begge boksene for å sende.";return}
  const data={};act().forEach(q=>{if(vals[q.k])data[q.k]=vals[q.k]});
+ if(samme){data.samme=samme.id;data.sammeE=samme.e}
  data._t=Math.round((Date.now()-startedAt)/1000);data._h=$("hp").value;if(konto&&SES)data._s=SES;
  const btn=$("send");btn.disabled=true;btn.textContent="Sender …";
  try{
@@ -487,6 +499,11 @@ async function send(){
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";
  }catch(e){btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
+(async()=>{const sp=new URLSearchParams(location.search),id=sp.get("samme"),e=sp.get("e");if(!id||!e)return;
+ modus="samme";$("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
+ $("auth").style.display="block";$("wizard").style.display="none";visA("a9");$("a9").innerHTML="<h1>Henter oppdraget …</h1>";
+ const r=await api({a:"samme",id:id,e:e});
+ if(r.ok)startSamme(r.data,id,e);else{$("a9").innerHTML="";openFlow("samme");$("err").textContent=r.melding||""}})();
 </script>
 </body>
 </html>
