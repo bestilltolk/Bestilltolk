@@ -99,7 +99,34 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .alt{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:12px 22px;border-radius:8px;font-weight:600;font-size:15px}
 .outline:hover{background:var(--soft)}
+.auth label.consent{display:flex;color:#46586a;font-size:14px;margin:12px 0 0}
+.auth label.consent span{text-align:left}
+.auth textarea.field{min-height:90px}
+.auth .hintj{display:block;font-size:12px;color:#7b8a98;margin-top:2px}
+.kf{max-width:520px;margin:22px auto 0;text-align:left}
+.kf label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.kf textarea.field{min-height:110px}
+.kf .primary{width:100%;margin-top:14px}
+.kerr{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
+.kfine{font-size:12px;color:#7b8a98;text-align:center;margin:12px 0 0}
 .hero .fine{font-size:13px;color:var(--mut);margin:14px auto 0;max-width:520px}
+.layout.wide{grid-template-columns:minmax(0,.6fr) minmax(0,1.65fr)}
+.layout.wide .box{max-width:none}
+.layout.wide #stack{grid-template-columns:minmax(0,1fr)}
+.flyt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:6px}
+.fcol{min-width:0;position:relative}
+.fh{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.fh i{width:20px;height:20px;border-radius:50%;background:var(--line);color:#556577;font-style:normal;font-size:12px;display:inline-flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+.fcol.open .fh i{background:var(--blue);color:#fff}
+.fc{display:block;width:100%;text-align:left;padding:12px 14px;margin:0 0 8px;border:1px solid #cfd8e0;border-radius:11px;background:#fff;color:var(--ink);font-size:16px;box-shadow:0 1px 2px rgba(25,48,71,.05);position:relative}
+.fc:hover{border-color:var(--blue)}
+.fc.sel{border:2px solid var(--blue);background:var(--soft);padding:11px 13px}
+.fc small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.fc.dim{color:#5f6f7e;border-style:dashed}
+.flock{border:1.5px dashed #cfd8e0;border-radius:11px;padding:18px 14px;color:#98a5b1;font-size:14px;text-align:center;line-height:1.45}
+.flock svg{display:block;margin:0 auto 8px}
+.fnote{font-size:13px;color:#5b6b7a;line-height:1.45;margin-top:10px}
+@media(max-width:900px){.flyt{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;padding-bottom:8px}.fcol{flex:0 0 80%;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -107,7 +134,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <div id="home">
 <header>
  <div class="logo">BestillTolk</div>
- <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#vilkar">Vilkår</a><a href="#kontakt">Kontakt</a></nav>
+ <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#vilkar">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 <div class="hero">
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
@@ -133,15 +160,61 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <p>Dette gjelder når du bestiller tolk hos oss.</p>
  <ul class="vilk" id="vilkarliste"></ul>
 </section>
+<section class="info" id="jobbinfo">
+ <h2>Jobb som tolk hos BestillTolk</h2>
+ <p>Er du tolk i Nasjonalt tolkeregister? Vi trenger flere dyktige tolker. Oppdragene kommer som en forespørsel på e-post, og du velger selv hvilke du tar.</p>
+ <p><button class="outline" onclick="openJobb()">Jeg er interessert</button></p>
+</section>
 <section class="info" id="kontakt" style="background:var(--soft)">
  <h2>Kontakt oss</h2>
- <p>Spørsmål om tjenestene eller en bestilling?</p>
- <p><a href="mailto:bestilltolk@gmail.com" style="color:var(--blue)">bestilltolk@gmail.com</a></p>
+ <p>Spørsmål om tjenestene eller en bestilling? Send oss en melding, så svarer vi deg på e-post.</p>
+ <div class="kf" id="k_skjema">
+  <label for="k_n">Navn *</label><input class="field" id="k_n" autocomplete="name" maxlength="80">
+  <label for="k_e">E-post *</label><input class="field" id="k_e" type="email" autocomplete="email" maxlength="120">
+  <label for="k_t">Telefonnummer *</label><input class="field" id="k_t" type="tel" autocomplete="tel" maxlength="20">
+  <label for="k_m">Hva lurer du på? *</label><textarea class="field" id="k_m" maxlength="1000"></textarea>
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="k_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
+  <div class="kerr" id="k_err" role="alert"></div>
+  <button class="primary" id="k_b" onclick="sendKontakt()">Send melding</button>
+  <p class="kfine">Vi bruker opplysningene bare til å svare deg. Skriv ikke helseopplysninger eller andre sensitive personopplysninger.</p>
+ </div>
+ <div class="kf" id="k_takk" style="display:none;text-align:center">
+  <div style="font-size:44px;color:var(--blue)">&#10003;</div>
+  <h3>Takk for meldingen!</h3>
+  <p>Vi svarer deg på e-post så snart som mulig.</p>
+ </div>
 </section>
 <footer>
  [FIRMANAVN] &nbsp;|&nbsp; Org.nr. [ORG.NR.] &nbsp;|&nbsp; [ADRESSE]<br>
  Opplysningene du oppgir brukes bare til å formidle tolk, og lagres ikke lenger enn nødvendig.
 </footer>
+</div>
+
+<div id="jobb" style="display:none">
+ <div class="bookhead"><button class="logo" onclick="jobbHjem()">BestillTolk</button><div><span>Jobb som tolk</span></div></div>
+ <div class="auth" style="max-width:560px;text-align:left" id="j_skjema">
+  <h1 style="font-size:28px">Er du interessert i å jobbe som tolk hos BestillTolk?</h1>
+  <p>Fyll ut skjemaet, så vurderer vi om vi går videre. Du forplikter deg ikke til noe.</p>
+  <label for="j_id">Tolke-ID i NTR *<span class="hintj">Du finner den i Nasjonalt tolkeregister.</span></label><input class="field" id="j_id" autocomplete="off" maxlength="15">
+  <label for="j_ntr">NTR-kategori *</label>
+  <select class="field" id="j_ntr"><option value="">Velg</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+  <label for="j_n">Navn *</label><input class="field" id="j_n" autocomplete="name" maxlength="80">
+  <label for="j_e">E-post *</label><input class="field" id="j_e" type="email" autocomplete="email" maxlength="120">
+  <label for="j_s">Hvilke språk tolker du? *<span class="hintj">Språk du tolker til og fra norsk. Skriv flere med komma.</span></label><input class="field" id="j_s" maxlength="150">
+  <label>Når kan du ta oppdrag? *</label>
+  <div id="j_led"></div>
+  <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
+  <label class="consent"><input type="checkbox" id="j_ok"><span>Jeg godtar at BestillTolk lagrer opplysningene mine for å vurdere meg som tolk. Jeg kan når som helst be om at de slettes.</span></label>
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="j_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
+  <div class="ferr" id="j_err" role="alert"></div>
+  <button class="guest" id="j_b" onclick="sendJobb()">Send</button>
+ </div>
+ <div class="auth" id="j_takk" style="display:none">
+  <div style="font-size:44px;color:var(--blue)">&#10003;</div>
+  <h1>Takk for interessen!</h1>
+  <p>Vi tar kontakt med deg på e-post dersom behovet oppstår innenfor språket du valgte.</p>
+  <button class="guest" onclick="jobbHjem()">Til forsiden</button>
+ </div>
 </div>
 
 <div id="booking">
@@ -220,6 +293,10 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <script>
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec";
 const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk","Persisk","Kurdisk","Annet"];
+// Samme lister som i Apps Script (DIALEKTER, FAGFELT). Endrer du en, må du endre den andre.
+const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],["Marokkansk","Marokko, Algerie, Tunisia"]],Somali:[["Maxaatiri","Standard somali"],["Maay","Af-Maay, sør i Somalia"]],Persisk:[["Dari","Afghansk persisk"],["Farsi","Iransk persisk"]],Kurdisk:[["Sorani","Irak og Iran"],["Kurmanji","Tyrkia og Syria"]]};
+const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
+const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
 const FAV_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til dine <b>favorittolker</b>, og til tolkene du har gitt best vurdering. Er de ikke ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned. Du velger favoritter og gir stjerner i tilbakemeldingen du får etter oppdraget.';
 const Q=[
  {k:"contact",l:"Kontaktperson",t:"Kontaktperson",h:"Hvem bestiller?",p:"Ditt navn",r:1,type:"text",sug:"navn"},
@@ -230,8 +307,10 @@ const Q=[
  {k:"invoiceemail",auto:1,l:"Faktura-e-post",t:"Faktura-e-post",h:"Valgfritt. Fyll inn hvis fakturaen skal sendes til en annen adresse enn din e-post.",p:"faktura@firma.no",type:"email"},
  {k:"reference",l:"Referanse",t:"Deres referanse",h:"Valgfritt. For eksempel bestillernummer, ansvarssted eller avdeling som skal stå på fakturaen.",p:"Referanse",type:"text"},
  {k:"ponr",l:"Bestillingsnr.",t:"Bestillingsnummer",h:"Valgfritt. Skriv bestillingsnummer hvis arbeidsgiveren din krever at det står på fakturaen.",p:"Bestillingsnummer",type:"text"},
- {k:"language",l:"Språk",t:"Hvilket språk trenger du tolk i?",h:"Velg språket.",r:1,type:"choice",o:LANGS,note:FAV_NOTE},
- {k:"otherlang",l:"Språk (annet)",t:"Hvilket språk?",h:"Skriv språk og eventuell dialekt.",p:"Språk",r:1,type:"text",show:v=>v.language==="Annet"},
+ {k:"language",l:"Språk",t:"Hvilket språk trenger du tolk i?",h:"Velg språk. Dialekt og fagfelt åpnes ett og ett.",r:1,type:"flyt",note:FAV_NOTE},
+ {k:"dialect",l:"Ønsket dialekt",r:1,type:"auto",show:v=>!!DIAL[v.language]},
+ {k:"otherlang",l:"Språk (annet)",r:1,type:"auto",show:v=>v.language==="Annet"},
+ {k:"field",l:"Ønsket fagfelt",r:1,type:"auto"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Videotolking","Oppmøtetolking"],soon:["Oppmøtetolking"]},
  {k:"link",l:"Videolenke",t:"Videoplattform eller lenke",h:"For eksempel Teams, Zoom eller en lenke. Valgfritt.",p:"Plattform eller lenke",type:"text",show:v=>v.method==="Videotolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Skriv dag, måned og år, eller velg et raskt valg.",r:1,type:"date"},
@@ -241,8 +320,8 @@ const Q=[
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
 let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
 const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
-const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","otherlang","method","link"];
-const hopp=q=>modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k])||(samme&&SAMME_SKIP.includes(q.k)));
+const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","dialect","otherlang","field","method","link"];
+const hopp=q=>q.type==="auto"||(modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k])||(samme&&SAMME_SKIP.includes(q.k))));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
 const bill=m=>m<=60?60:60+Math.ceil((m-60)/30)*30;
@@ -356,10 +435,42 @@ function startSamme(data,id,e){
  const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
 const SAMME_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til samme tolk som sist, dersom tolken er tilgjengelig. Er tolken ikke det, spør vi andre kvalifiserte tolker.';
 function goHome(){$("booking").style.display="none";$("home").style.display="block"}
+// ---------- Kontaktskjema ----------
+const kontaktStart=Date.now();
+async function sendKontakt(){
+ const g=id=>$(id).value.trim(),v={n:g("k_n"),e:g("k_e"),t:g("k_t"),m:g("k_m")},err=t=>{$("k_err").textContent=t};
+ if(!v.n||!v.e||!v.t||!v.m)return err("Fyll ut alle felt med stjerne.");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
+ if(v.t.replace(/\D/g,"").length<8)return err("Skriv et gyldig telefonnummer.");
+ err("");const b=$("k_b");b.disabled=true;b.textContent="Sender …";
+ const r=await api({a:"kontakt",v:v,_t:Math.round((Date.now()-kontaktStart)/1000),_h:$("k_h").value});
+ if(r.ok){$("k_skjema").style.display="none";$("k_takk").style.display="block"}
+ else{b.disabled=false;b.textContent="Send melding";err(r.melding||"Noe gikk galt. Prøv igjen.")}
+}
+// ---------- Jobb som tolk ----------
+const LEDIG=["Hverdager dagtid","Hverdager kveld (17–22)","Natt (22–06)","Helg","Helligdager"];
+let jobbStart=0;
+function openJobb(){$("home").style.display="none";$("jobb").style.display="block";$("j_skjema").style.display="block";$("j_takk").style.display="none";jobbStart=Date.now();window.scrollTo(0,0);
+ if(!$("j_led").children.length)$("j_led").innerHTML=LEDIG.map(x=>'<label class="consent" style="margin:6px 0"><input type="checkbox" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("")}
+function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
+async function sendJobb(){
+ const g=id=>$(id).value.trim(),v={id:g("j_id"),ntr:g("j_ntr"),n:g("j_n"),e:g("j_e"),s:g("j_s"),kom:g("j_k"),ok:$("j_ok").checked,
+  led:[...$("j_led").querySelectorAll("input:checked")].map(x=>x.value).join(", ")},err=t=>{$("j_err").textContent=t};
+ if(!v.id||!v.ntr||!v.n||!v.e||!v.s||!v.led)return err("Fyll ut alle felt med stjerne.");
+ if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
+ if(!v.ok)return err("Du må godta at vi lagrer opplysningene.");
+ err("");const b=$("j_b");b.disabled=true;b.textContent="Sender …";
+ const r=await api({a:"tolksoknad",v:v,_t:Math.round((Date.now()-jobbStart)/1000),_h:$("j_h").value});
+ if(r.ok){$("j_skjema").style.display="none";$("j_takk").style.display="block";window.scrollTo(0,0)}
+ else{b.disabled=false;b.textContent="Send";err(r.melding||"Noe gikk galt. Prøv igjen.")}
+}
 function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render()}
 
 function render(){
- const L=act(),q=L[i];
+ const L=act();let q=L[i];
+ if(q.type==="auto"){i=L.findIndex(x=>x.type==="flyt");q=L[i]}   // dialekt og fagfelt redigeres i språkflyten
+ document.querySelector(".layout").classList.toggle("wide",q.type==="flyt");
  $("sum").style.display="none";$("qbox").style.display="block";
  const vis=L.filter(x=>!hopp(x)),pos=Math.max(0,vis.indexOf(q));
  $("stepno").textContent="Spørsmål "+(pos+1)+" av "+vis.length;
@@ -367,7 +478,8 @@ function render(){
  $("hint").textContent=q.h;$("bar").style.width=(pos/vis.length*100)+"%";$("err").textContent="";
  sel=vals[q.k]||"";
  const a=$("area");a.replaceChildren();let first;
- if(q.type==="choice"){
+ if(q.type==="flyt"){renderFlyt(a);first=null}
+ else if(q.type==="choice"){
   const g=document.createElement("div");g.className="opts";
   q.o.forEach(o=>{const b=document.createElement("button");b.className="opt"+(o===sel?" sel":"");b.textContent=o;
    if((q.soon||[]).includes(o)){b.disabled=true;const s=document.createElement("small");s.textContent="Kommer snart";b.appendChild(s)}
@@ -413,6 +525,45 @@ function render(){
  $("backBtn").style.visibility=L.slice(0,i).some(x=>!hopp(x))?"visible":"hidden";
  cards(false);
 }
+const LOCK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+// Kortene deles ut fra det valgte kortet og legger seg i en kolonne mot høyre
+function deal(from,els){
+ if(!from||!from.getBoundingClientRect||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const f=from.getBoundingClientRect();
+ els.forEach((c,n)=>{const r=c.getBoundingClientRect();
+  c.animate([{transform:"translate("+(f.left-r.left)+"px,"+(f.top-r.top)+"px) rotate(-8deg) scale(.92)",opacity:0},{opacity:1,offset:.25},{transform:"none",opacity:1}],{duration:560,delay:n*80,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
+function renderFlyt(a){
+ a.innerHTML='<div class="flyt"><div class="fcol" id="fc0"></div><div class="fcol" id="fc1"></div><div class="fcol" id="fc2"></div></div>';
+ const klar=()=>!!vals.language&&(vals.language==="Annet"?!!vals.otherlang:DIAL[vals.language]?!!vals.dialect:true);
+ const head=(n,t)=>'<div class="fh"><i>'+n+'</i>'+t+'</div>',lock=t=>'<div class="flock">'+LOCK+t+'</div>';
+ const kort=(t,sub,sel,fn,dim)=>{const b=document.createElement("button");b.type="button";b.className="fc"+(sel?" sel":"")+(dim?" dim":"");b.textContent=t;
+  if(sub){const s=document.createElement("small");s.textContent=sub;b.appendChild(s)}b.onclick=()=>fn(b);return b};
+ const merk=(c,b)=>[...c.querySelectorAll(".fc")].forEach(x=>x.classList.toggle("sel",x===b));
+ const vis=n=>{if(matchMedia("(max-width:900px)").matches){const e=$("fc"+n);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})}};
+ function k0(){const c=$("fc0");c.className="fcol open";c.innerHTML=head(1,"Språk");LANGS.forEach(l=>c.appendChild(kort(l,"",vals.language===l,b=>velgSprak(l,b))))}
+ function k1(fra){const c=$("fc1"),L=vals.language;c.replaceChildren();c.className="fcol"+(L?" open":"");
+  c.insertAdjacentHTML("beforeend",head(2,L==="Annet"?"Språk":"Ønsket dialekt"));
+  if(!L){c.insertAdjacentHTML("beforeend",lock("Åpnes når du har valgt språk"));return}
+  if(L==="Annet"){
+   c.insertAdjacentHTML("beforeend",'<input class="field" id="ol" placeholder="Skriv språk" aria-label="Hvilket språk?" maxlength="40"><button class="fc sel" type="button" id="olb" style="margin-top:8px;text-align:center">OK</button>');
+   $("ol").value=vals.otherlang||"";
+   const ok=()=>{const v=$("ol").value.trim();if(v.length<2)return;vals.otherlang=v;lastK="otherlang";cards(false);if(!$("fc2").querySelector(".fc"))k2($("olb"));vis(2)};
+   $("olb").onclick=ok;$("ol").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ok()}};
+   $("ol").oninput=()=>{const v=$("ol").value.trim();if(v.length>=2)vals.otherlang=v;else delete vals.otherlang};
+   return}
+  if(DIAL[L]){const els=[];DIAL[L].concat([[DIAL_VET,""]]).forEach(d=>{const b=kort(d[0],d[1],vals.dialect===d[0],x=>velgDialekt(d[0],x),d[0]===DIAL_VET);c.appendChild(b);els.push(b)});
+   c.insertAdjacentHTML("beforeend",'<div class="fnote">Vi forsøker å ordne tolk med ønsket dialekt. Dersom det ikke er tilgjengelig, kan tolk med annen dialekt bli tildelt.</div>');deal(fra,els);return}
+  c.insertAdjacentHTML("beforeend",'<div class="flock">Ingen dialektvalg for dette språket.</div>')}
+ function k2(fra){const c=$("fc2"),ok=klar();c.replaceChildren();c.className="fcol"+(ok?" open":"");
+  c.insertAdjacentHTML("beforeend",head(3,"Ønsket fagfelt"));
+  if(!ok){c.insertAdjacentHTML("beforeend",lock(!vals.language?"Åpnes når du har valgt språk":DIAL[vals.language]?"Åpnes når du har valgt dialekt":"Åpnes når du har skrevet språket"));return}
+  const els=[];FAG.concat([FAG_GEN]).forEach(f=>{const b=kort(f,"",vals.field===f,x=>velgFag(f,x),f===FAG_GEN);c.appendChild(b);els.push(b)});
+  c.insertAdjacentHTML("beforeend",'<div class="fnote">Vi forsøker å ordne tolk med ønsket fagfelt.</div>');deal(fra,els)}
+ function velgSprak(l,b){$("err").textContent="";vals.language=l;delete vals.dialect;delete vals.otherlang;lastK="language";merk($("fc0"),b);k1(b);k2(b);cards(false);vis(1)}
+ function velgDialekt(d,b){$("err").textContent="";vals.dialect=d;lastK="dialect";merk($("fc1"),b);cards(false);if(!$("fc2").querySelector(".fc")){k2(b);vis(2)}}
+ function velgFag(f,b){$("err").textContent="";vals.field=f;lastK="field";merk($("fc2"),b);cards(false);setTimeout(next,450)}
+ k0();k1(null);k2(null);
+}
 function cards(done){
  const s=$("stack");s.replaceChildren();
  act().forEach((q,n)=>{const v=vals[q.k];
@@ -423,6 +574,13 @@ function cards(done){
 }
 function bad(msg){$("err").textContent=msg;const e=$("cur")||$("dd")||$("t1");if(e){e.classList.add("bad");e.focus()}}
 function read(q){
+ if(q.type==="flyt"){
+  if(!vals.language)return{err:"Velg språk for å fortsette."};
+  if(vals.language==="Annet"&&!vals.otherlang)return{err:"Skriv hvilket språk du trenger, og trykk OK."};
+  if(DIAL[vals.language]&&!vals.dialect)return{err:"Velg ønsket dialekt, eller «"+DIAL_VET+"»."};
+  if(!vals.field)return{err:"Velg ønsket fagfelt, eller «"+FAG_GEN+"»."};
+  return{v:vals.language};
+ }
  if(q.type==="choice")return{v:sel};
  if(q.type==="date"){
   const d=$("dd").value,m=$("mm").value,y=$("yy").value;
@@ -471,6 +629,7 @@ async function next(){
 }
 function prev(){const L=act();let j=i-1;while(j>0&&hopp(L[j]))j--;if(j>=0&&!hopp(L[j])){i=j;render()}}
 function summary(){
+ document.querySelector(".layout").classList.remove("wide");
  if(modus==="avbestill")return summaryAvb();if(modus==="endre")return summaryEndre();
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  const m=vals.time?toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5)):0;
