@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BestillTolk – Kvalifiserte tolketjenester</title>
+<title>Tolkeekspert – Kvalifiserte tolketjenester</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z' fill='%23174b70'/><g fill='%23fff'><rect x='20' y='38' width='8' height='14' rx='4'/><rect x='33' y='26' width='8' height='38' rx='4'/><rect x='46' y='32' width='8' height='26' rx='4'/><rect x='59' y='22' width='8' height='46' rx='4' fill='%237fc0ea'/><rect x='72' y='36' width='8' height='18' rx='4'/></g></svg>">
 <meta name="description" content="Bestill kvalifisert tolk enkelt. Tolketjenester for helsevesen, offentlig sektor og næringsliv.">
 <style>
 :root{--ink:#193047;--blue:#174b70;--mut:#68798a;--line:#e3e9ee;--soft:#f3f7fa;--err:#b83c3c}
@@ -13,7 +14,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;co
 button{font:inherit;border:0;cursor:pointer}
 button:focus-visible,a:focus-visible,.field:focus-visible,.card:focus-visible{outline:3px solid #6aa5cf;outline-offset:2px}
 header{height:72px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{font-size:23px;font-weight:700;color:var(--blue);background:none;padding:0}
+.logo{font-size:23px;font-weight:700;color:var(--blue);background:none;padding:0;display:inline-flex;align-items:center;gap:9px;letter-spacing:-.3px}.logo svg{width:30px;height:30px;flex:none}.logo .e{color:#4a9bd1}
 nav{display:flex;gap:26px}
 nav a{text-decoration:none;color:#46586a;font-size:15px}
 .primary{background:var(--blue);color:#fff;padding:15px 28px;border-radius:8px;font-weight:600;font-size:16px}
@@ -133,7 +134,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 
 <div id="home">
 <header>
- <div class="logo">BestillTolk</div>
+ <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
  <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#vilkar">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 <div class="hero">
@@ -152,7 +153,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  </div>
 </section>
 <section class="info" id="om" style="background:var(--soft)">
- <h2>Om BestillTolk</h2>
+ <h2>Om Tolkeekspert</h2>
  <p>Vi formidler tolketjenester til helsevesen, offentlig sektor og næringsliv. Du fyller ut ett enkelt skjema, så finner vi en tolk som snakker språket du trenger.</p>
 </section>
 <section class="info" id="vilkar">
@@ -161,7 +162,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <ul class="vilk" id="vilkarliste"></ul>
 </section>
 <section class="info" id="jobbinfo">
- <h2>Jobb som tolk hos BestillTolk</h2>
+ <h2>Jobb som tolk hos Tolkeekspert</h2>
  <p>Er du tolk i Nasjonalt tolkeregister? Vi trenger flere dyktige tolker. Oppdragene kommer som en forespørsel på e-post, og du velger selv hvilke du tar.</p>
  <p><button class="outline" onclick="openJobb()">Jeg er interessert</button></p>
 </section>
@@ -185,15 +186,15 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  </div>
 </section>
 <footer>
- BestillTolk AS &nbsp;|&nbsp; Org.nr. 836 686 462 &nbsp;|&nbsp; Sarpsborg<br>
+ Tolkeekspert AS &nbsp;|&nbsp; Org.nr. 836 686 462 &nbsp;|&nbsp; Sarpsborg<br>
  Opplysningene du oppgir brukes bare til å formidle tolk, og lagres ikke lenger enn nødvendig.
 </footer>
 </div>
 
 <div id="jobb" style="display:none">
- <div class="bookhead"><button class="logo" onclick="jobbHjem()">BestillTolk</button><div><span>Jobb som tolk</span></div></div>
+ <div class="bookhead"><button class="logo" onclick="jobbHjem()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Jobb som tolk</span></div></div>
  <div class="auth" style="max-width:560px;text-align:left" id="j_skjema">
-  <h1 style="font-size:28px">Er du interessert i å jobbe som tolk hos BestillTolk?</h1>
+  <h1 style="font-size:28px">Er du interessert i å jobbe som tolk hos Tolkeekspert?</h1>
   <p>Fyll ut skjemaet, så vurderer vi om vi går videre. Du forplikter deg ikke til noe.</p>
   <label for="j_id">Tolke-ID i NTR *<span class="hintj">Du finner den i Nasjonalt tolkeregister.</span></label><input class="field" id="j_id" autocomplete="off" maxlength="15">
   <label for="j_ntr">NTR-kategori *</label>
@@ -204,7 +205,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <label>Når kan du ta oppdrag? *</label>
   <div id="j_led"></div>
   <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
-  <label class="consent"><input type="checkbox" id="j_ok"><span>Jeg godtar at BestillTolk lagrer opplysningene mine for å vurdere meg som tolk. Jeg kan når som helst be om at de slettes.</span></label>
+  <label class="consent"><input type="checkbox" id="j_ok"><span>Jeg godtar at Tolkeekspert lagrer opplysningene mine for å vurdere meg som tolk. Jeg kan når som helst be om at de slettes.</span></label>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="j_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
   <div class="ferr" id="j_err" role="alert"></div>
   <button class="guest" id="j_b" onclick="sendJobb()">Send</button>
@@ -218,7 +219,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 </div>
 
 <div id="booking">
- <div class="bookhead"><button class="logo" onclick="goHome()">BestillTolk</button><div><span id="headlabel">Bestill tolk</span><span id="who"></span></div></div>
+ <div class="bookhead"><button class="logo" onclick="goHome()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span id="headlabel">Bestill tolk</span><span id="who"></span></div></div>
 
  <div id="auth" class="auth">
   <div id="a0">
