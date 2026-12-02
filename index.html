@@ -155,6 +155,16 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <h2>Om Tolkeekspert</h2>
  <p>Vi formidler tolketjenester til helsevesen, offentlig sektor og næringsliv. Du fyller ut ett enkelt skjema, så finner vi en tolk som snakker språket du trenger.</p>
 </section>
+<section class="info" id="test" style="display:none">
+ <h2>Test av utstyr for skjermtolking</h2>
+ <p>Sjekk at kamera og mikrofon virker før oppdraget. Ingenting tas opp eller sendes noe sted.</p>
+ <p><button class="outline" onclick="startTest()">Start test</button></p>
+ <video id="tvid" autoplay playsinline muted style="display:none;max-width:320px;width:100%;border-radius:8px;margin:8px auto"></video>
+ <div id="tlyd" style="display:none;max-width:320px;margin:8px auto;height:14px;background:#dfe7ee;border-radius:7px;overflow:hidden"><div id="tniva" style="height:100%;width:0;background:#174b70"></div></div>
+ <p id="tmsg" style="min-height:1.4em"></p>
+ <ul style="text-align:left;max-width:460px;margin:12px auto"><li>Bruk headset, så blir lyden klarere.</li><li>Sitt et rolig sted med god nettforbindelse.</li><li>Lukk andre programmer som bruker kamera eller mikrofon.</li><li>Åpne videolenken i god tid, og ring hverandre hvis videoen ikke virker.</li></ul>
+ <p><button class="outline" onclick="stoppTest();skjulTest()">Lukk</button></p>
+</section>
 <section class="info" id="vilkar" style="display:none">
  <h2>Vilkår</h2>
  <p>Dette gjelder når du bestiller tolk hos oss.</p>
@@ -299,7 +309,7 @@ const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],
 const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
 const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
 const FAV_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til dine <b>favorittolker</b>, og til tolkene du har gitt best vurdering. Er de ikke ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned. Du velger favoritter og gir stjerner i tilbakemeldingen du får etter oppdraget.';
-const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking";
+const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking",LV1="Jeg legger inn videolenken nå",LV2="Jeg sender videolenken senere",LV3="Jeg trenger hjelp: Tolkeekspert lager videolenken for meg";
 function ifnoneTekst(v){const m=v.time?toMin(v.time.slice(6))-toMin(v.time.slice(0,5)):0,mx=m>0?Math.round((bill(m)+120)/60*PRIS):0;
  return "Vi spør først tolker i nærheten (ca. 30 minutters reise). Fremmøte er minimum 2 timer (1 time tolking + 1 time reise) til "+PRIS+" kr per time eks. mva. «Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+". Vi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
 const Q=[
@@ -316,7 +326,8 @@ const Q=[
  {k:"otherlang",l:"Språk (annet)",r:1,type:"auto",show:v=>v.language==="Annet"},
  {k:"field",l:"Ønsket fagfelt",r:1,type:"auto"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Skjermtolking","Fremmøtetolking"]},
- {k:"link",l:"Videolenke",t:"Videoplattform eller lenke",h:"For eksempel Teams, Zoom eller en lenke. Valgfritt.",p:"Plattform eller lenke",type:"text",show:v=>v.method==="Skjermtolking"},
+ {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Bruk for eksempel Teams, Zoom eller Google Meet. Velger du siste alternativ, lager vi en videolenke og sender den til dere begge. Velg det hvis dere ikke har videoprogram eller ikke vet hvordan man lager en lenke. Helsetjenesten bør bruke sin egen godkjente løsning.",r:1,type:"choice",o:[LV1,LV2,LV3],show:v=>v.method==="Skjermtolking"},
+ {k:"link",l:"Videolenke",t:"Lim inn videolenken",h:"Lenken må starte med https://. Den sendes til tolken i en egen e-post 2 timer før oppdraget.",p:"https://...",r:1,type:"text",show:v=>v.method==="Skjermtolking"&&v.linkmode===LV1},
  {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Skriv adresse, postnummer og sted. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Skriv dag, måned og år, eller velg et raskt valg.",r:1,type:"date"},
  {k:"time",l:"Tidspunkt",t:"Fra og til hvilket klokkeslett?",h:"Skriv for eksempel 11:23 og 12:45.",r:1,type:"time"},
@@ -326,7 +337,7 @@ const Q=[
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
 let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
 const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
-const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","dialect","otherlang","field","method","link"];
+const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","dialect","otherlang","field","method"];
 const hopp=q=>q.type==="auto"||(modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k])||(samme&&SAMME_SKIP.includes(q.k))));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
@@ -352,6 +363,17 @@ const VILKAR=[
  "Bestillingen er en forespørsel. Avtale er inngått når du har mottatt oppdragsbekreftelse på e-post med oppdragsnummer.",
  "Ikke send sensitive personopplysninger eller helseopplysninger i bestillingen."
 ];
+let tStr=null,tCtx=null,tRaf=0;
+function visTest(){const e=$("test");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}
+function skjulTest(){$("test").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
+function stoppTest(){cancelAnimationFrame(tRaf);if(tStr)tStr.getTracks().forEach(t=>t.stop());tStr=null;if(tCtx){try{tCtx.close()}catch(x){}tCtx=null}$("tvid").style.display="none";$("tlyd").style.display="none"}
+async function startTest(){stoppTest();const m=$("tmsg");m.textContent="";
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.textContent="Nettleseren din støtter ikke test av kamera og mikrofon. Prøv Chrome, Edge eller Safari.";return}
+ try{tStr=await navigator.mediaDevices.getUserMedia({video:true,audio:true})}catch(x){m.textContent="Fikk ikke tilgang til kamera og mikrofon. Tillat dette i nettleseren (lås-ikonet ved adressefeltet) og prøv igjen.";return}
+ const v=$("tvid");v.srcObject=tStr;v.style.display="block";$("tlyd").style.display="block";
+ m.textContent="Kamera og mikrofon virker. Si noe, så skal lydstreken bevege seg.";
+ try{const A=window.AudioContext||window.webkitAudioContext;tCtx=new A();const an=tCtx.createAnalyser();an.fftSize=256;tCtx.createMediaStreamSource(tStr).connect(an);const d=new Uint8Array(an.frequencyBinCount);
+  const l=()=>{an.getByteTimeDomainData(d);let mx=0;for(const b of d)mx=Math.max(mx,Math.abs(b-128));$("tniva").style.width=Math.min(100,mx*2.2)+"%";tRaf=requestAnimationFrame(l)};l()}catch(x){}}
 function visVilkar(){const e=$("vilkar");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}
 function skjulVilkar(){$("vilkar").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
 const vilkarHtml=()=>VILKAR.map(v=>"<li>"+v+"</li>").join("");
@@ -622,6 +644,7 @@ async function next(){
  if(q.r&&!v)return bad(q.type==="choice"?"Velg et alternativ.":"Dette feltet må fylles ut.");
  if(q.type==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return bad("Skriv en gyldig e-postadresse.");
  if(q.type==="tel"&&v&&v.replace(/\D/g,"").length<8)return bad("Skriv et gyldig telefonnummer.");
+ if(q.k==="link"&&!/^https?:\/\/\S{6,}$/i.test(v.trim()))return bad("Lenken må starte med https://. Lim inn hele lenken.");
  if(q.k==="place"&&!/\b\d{4}\b/.test(v))return bad("Skriv adresse med postnummer, for eksempel Storgata 1, 1601 Fredrikstad.");
  if(q.k==="orgnr"&&!gyldigOrg(v))return bad("Sjekk organisasjonsnummeret. Det skal ha 9 siffer.");
  if(q.k==="jobid"){v=String(v).replace(/\D/g,"");if(v&&v.length!==6)return bad("Oppdragsnummeret har 6 siffer.")}
@@ -692,6 +715,7 @@ async function send(){
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";
  }catch(e){btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
+if(location.hash==="#test")setTimeout(visTest,300);
 (async()=>{const sp=new URLSearchParams(location.search),id=sp.get("samme"),e=sp.get("e");if(!id||!e)return;
  modus="samme";$("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
  $("auth").style.display="block";$("wizard").style.display="none";visA("a9");$("a9").innerHTML="<h1>Henter oppdraget …</h1>";
