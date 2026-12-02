@@ -135,31 +135,31 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <div id="home">
 <header>
  <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
- <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#vilkar">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a></nav>
+ <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 <div class="hero">
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
  <p>Enkel tolkebestilling, tilpasset deg.</p>
  <button class="primary" onclick="openFlow('bestill')">Bestill tolk</button>
- <div class="alt"><button class="outline" onclick="openFlow('samme')">Bestill samme tolk igjen</button><button class="outline" onclick="openFlow('endre')">Endre et oppdrag</button><button class="outline" onclick="openFlow('avbestill')">Avbestill et oppdrag<sup>*</sup></button></div>
- <p class="fine">* Avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget.</p>
+ <div class="alt"><button class="outline" onclick="openFlow('samme')">Bestill samme tolk igjen</button><button class="outline" onclick="openFlow('endre')">Endre et oppdrag</button><button class="outline" onclick="openFlow('avbestill')">Avbestill et oppdrag</button></div>
 </div>
 <section class="info" id="tjenester">
  <h2>Våre tolketjenester</h2>
  <div class="cards">
   <div class="tile"><h3>Telefontolking</h3><p>Rask og fleksibel tolking på telefon.</p></div>
-  <div class="tile"><h3>Videotolking</h3><p>Tolk på skjerm når du ikke kan møte opp.</p></div>
-  <div class="tile"><h3>Oppmøtetolking</h3><p>Tolk fysisk til stede. Kommer snart.</p></div>
+  <div class="tile"><h3>Skjermtolking</h3><p>Tolk på video når du ikke kan møte opp.</p></div>
+  <div class="tile"><h3>Fremmøtetolking</h3><p>Tolk fysisk til stede.</p></div>
  </div>
 </section>
 <section class="info" id="om" style="background:var(--soft)">
  <h2>Om Tolkeekspert</h2>
  <p>Vi formidler tolketjenester til helsevesen, offentlig sektor og næringsliv. Du fyller ut ett enkelt skjema, så finner vi en tolk som snakker språket du trenger.</p>
 </section>
-<section class="info" id="vilkar">
+<section class="info" id="vilkar" style="display:none">
  <h2>Vilkår</h2>
  <p>Dette gjelder når du bestiller tolk hos oss.</p>
  <ul class="vilk" id="vilkarliste"></ul>
+ <p><button class="outline" onclick="skjulVilkar()">Lukk</button></p>
 </section>
 <section class="info" id="jobbinfo">
  <h2>Jobb som tolk hos Tolkeekspert</h2>
@@ -299,6 +299,9 @@ const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],
 const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
 const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
 const FAV_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til dine <b>favorittolker</b>, og til tolkene du har gitt best vurdering. Er de ikke ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned. Du velger favoritter og gir stjerner i tilbakemeldingen du får etter oppdraget.';
+const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking";
+function ifnoneTekst(v){const m=v.time?toMin(v.time.slice(6))-toMin(v.time.slice(0,5)):0,mx=m>0?Math.round((bill(m)+120)/60*PRIS):0;
+ return "Vi spør først tolker i nærheten (ca. 30 minutters reise). Fremmøte er minimum 2 timer (1 time tolking + 1 time reise) til "+PRIS+" kr per time eks. mva. «Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+". Vi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
 const Q=[
  {k:"contact",l:"Kontaktperson",t:"Kontaktperson",h:"Hvem bestiller?",p:"Ditt navn",r:1,type:"text",sug:"navn"},
  {k:"company",auto:1,l:"Kunde",t:"Kunde",h:"Hvilken virksomhet eller etat bestiller?",p:"Firmanavn",r:1,type:"text"},
@@ -312,10 +315,12 @@ const Q=[
  {k:"dialect",l:"Ønsket dialekt",r:1,type:"auto",show:v=>!!DIAL[v.language]},
  {k:"otherlang",l:"Språk (annet)",r:1,type:"auto",show:v=>v.language==="Annet"},
  {k:"field",l:"Ønsket fagfelt",r:1,type:"auto"},
- {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Videotolking","Oppmøtetolking"],soon:["Oppmøtetolking"]},
- {k:"link",l:"Videolenke",t:"Videoplattform eller lenke",h:"For eksempel Teams, Zoom eller en lenke. Valgfritt.",p:"Plattform eller lenke",type:"text",show:v=>v.method==="Videotolking"},
+ {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Skjermtolking","Fremmøtetolking"]},
+ {k:"link",l:"Videolenke",t:"Videoplattform eller lenke",h:"For eksempel Teams, Zoom eller en lenke. Valgfritt.",p:"Plattform eller lenke",type:"text",show:v=>v.method==="Skjermtolking"},
+ {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Skriv adresse, postnummer og sted. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Skriv dag, måned og år, eller velg et raskt valg.",r:1,type:"date"},
  {k:"time",l:"Tidspunkt",t:"Fra og til hvilket klokkeslett?",h:"Skriv for eksempel 11:23 og 12:45.",r:1,type:"time"},
+ {k:"ifnone",l:"Hvis ingen i nærheten",t:"Hva gjør vi hvis ingen tolk i nærheten kan ta oppdraget?",hf:v=>ifnoneTekst(v),r:1,type:"choice",o:[IFN1,IFN2,IFN3],show:v=>v.method==="Fremmøtetolking"},
  {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
 ];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
@@ -332,9 +337,13 @@ function parseT(s){const d=String(s).replace(/\D/g,"");if(!d||d.length>4)return 
 
 const VILKAR=[
  "Oppdrag under én time faktureres som én time. Lengre oppdrag faktureres per påbegynt halvtime.",
+ "Fremmøtetolking: minimum 2 timer, som er 1 time tolking + 1 time reisetid. Lengre oppdrag og reisetid utover 1 time faktureres per påbegynt halvtime. Vanlige reiseutlegg er inkludert. Fly, tog, ferge og overnatting avtales på forhånd og faktureres til kostpris.",
+ "Fremmøte: vi spør først tolker i nærheten. Velger du å søke videre blant tolker lenger unna, betaler du tolketid pluss faktisk reisetid. Vi kan ikke garantere at tolker lenger unna kan eller vil ta oppdraget.",
  "Fakturering skjer etter faktisk varighet rapportert av tolken.",
  "Vi fakturerer for én måned av gangen, etter endt månedsperiode.",
- "Tillegg: Oppdrag mellom kl. 17.00 og 22.00 gir 50 % tillegg i prisen. Oppdrag mellom kl. 22.00 og 06.00, og hele lørdager, søndager og helligdager, gir 100 % tillegg.",
+ "Oppdrag utenom ordinær arbeidstid (kveld, natt, helg og helligdager) gir tillegg i prisen.",
+ "Bestilling gjort mindre enn 24 timer før oppstart gir et akutt tillegg.",
+ "Prisen, med eventuelle tillegg, vises på siste side før du sender bestillingen.",
  "Avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget (avtalt tid).",
  "Endring av tidspunkt sendes først til tolken som har oppdraget. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet.",
  "Avbestilling og endring gjøres her på nettsiden, under «Avbestill et oppdrag» og «Endre et oppdrag», med oppdragsnummeret.",
@@ -343,6 +352,8 @@ const VILKAR=[
  "Bestillingen er en forespørsel. Avtale er inngått når du har mottatt oppdragsbekreftelse på e-post med oppdragsnummer.",
  "Ikke send sensitive personopplysninger eller helseopplysninger i bestillingen."
 ];
+function visVilkar(){const e=$("vilkar");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}
+function skjulVilkar(){$("vilkar").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
 const vilkarHtml=()=>VILKAR.map(v=>"<li>"+v+"</li>").join("");
 const gyldigOrg=s=>{const d=String(s).replace(/\D/g,"");if(d.length!==9)return false;const w=[3,2,7,6,5,4,3,2];let t=0;for(let i=0;i<8;i++)t+=+d[i]*w[i];let k=11-t%11;if(k===11)k=0;return k!==10&&k===+d[8]};
 $("vilkarliste").innerHTML=vilkarHtml();
@@ -476,7 +487,7 @@ function render(){
  const vis=L.filter(x=>!hopp(x)),pos=Math.max(0,vis.indexOf(q));
  $("stepno").textContent="Spørsmål "+(pos+1)+" av "+vis.length;
  $("q").innerHTML=q.t+(q.r?' <span class="req" title="Obligatorisk">*</span>':"");
- $("hint").textContent=q.h;$("bar").style.width=(pos/vis.length*100)+"%";$("err").textContent="";
+ $("hint").textContent=q.hf?q.hf(vals):q.h;$("bar").style.width=(pos/vis.length*100)+"%";$("err").textContent="";
  sel=vals[q.k]||"";
  const a=$("area");a.replaceChildren();let first;
  if(q.type==="flyt"){renderFlyt(a);first=null}
@@ -611,6 +622,7 @@ async function next(){
  if(q.r&&!v)return bad(q.type==="choice"?"Velg et alternativ.":"Dette feltet må fylles ut.");
  if(q.type==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return bad("Skriv en gyldig e-postadresse.");
  if(q.type==="tel"&&v&&v.replace(/\D/g,"").length<8)return bad("Skriv et gyldig telefonnummer.");
+ if(q.k==="place"&&!/\b\d{4}\b/.test(v))return bad("Skriv adresse med postnummer, for eksempel Storgata 1, 1601 Fredrikstad.");
  if(q.k==="orgnr"&&!gyldigOrg(v))return bad("Sjekk organisasjonsnummeret. Det skal ha 9 siffer.");
  if(q.k==="jobid"){v=String(v).replace(/\D/g,"");if(v&&v.length!==6)return bad("Oppdragsnummeret har 6 siffer.")}
  if(v){vals[q.k]=v;lastK=q.k}else delete vals[q.k];
@@ -629,13 +641,34 @@ async function next(){
  else{let j=i+1;while(j<A.length&&hopp(A[j]))j++;if(j<A.length){i=j;render()}else summary()}
 }
 function prev(){const L=act();let j=i-1;while(j>0&&hopp(L[j]))j--;if(j>=0&&!hopp(L[j])){i=j;render()}}
+const HELLIGDAG=(y,m,d)=>{if(["1-1","5-1","5-17","12-25","12-26"].includes(m+"-"+d))return true;
+ const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),hh=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,mm=Math.floor((a+11*hh+22*l)/451),mnd=Math.floor((hh+l-7*mm+114)/31),dag=((hh+l-7*mm+114)%31)+1;
+ const pase=Date.UTC(y,mnd-1,dag),dato=Date.UTC(y,m-1,d);return [-3,-2,0,1,39,49,50].some(o=>dato===pase+o*86400000)};
+function fordel(datoISO,start,min){const [y,mo,d]=datoISO.split("-").map(Number),[h,mi]=start.split(":").map(Number),f={m0:0,m50:0,m100:0,helg:false};
+ for(let k=0;k<min;k++){const t=h*60+mi+k,mod=t%1440,dt=new Date(Date.UTC(y,mo-1,d+Math.floor(t/1440)));
+  const helg=dt.getUTCDay()===0||dt.getUTCDay()===6||HELLIGDAG(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());
+  if(helg||mod<360||mod>=1320){f.m100++;if(helg)f.helg=true}else if(mod>=1020)f.m50++;else f.m0++}return f}
+const kr=x=>x.toLocaleString("nb-NO").replace(/\u00a0/g," ")+" kr";
+function prisBoks(){if(!vals.date||!vals.time)return"";const m=toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5));if(m<=0)return"";
+ const fre=vals.method==="Fremmøtetolking",st=vals.time.slice(0,5),fakt=bill(m),f=fordel(vals.date,st,fakt),L=[],rd=Math.round;
+ L.push(["Tolketid "+fmtM(fakt)+" × "+kr(PRIS)+" per time",rd(fakt/60*PRIS)]);
+ if(f.m50)L.push(["Kveldstillegg 50 % (kl. 17–22, "+fmtM(f.m50)+")",rd(f.m50/60*PRIS*0.5)]);
+ if(f.m100)L.push(["Tillegg 100 % ("+(f.helg?"helg eller helligdag":"natt kl. 22–06")+", "+fmtM(f.m100)+")",rd(f.m100/60*PRIS)]);
+ if(fre){const g=fordel(vals.date,st,1),fa=g.m100?1:g.m50?0.5:0;L.push(["Reisetid, minimum 1 time × "+kr(PRIS)+" per time",PRIS]);if(fa)L.push(["Tillegg "+fa*100+" % på reisetid",rd(PRIS*fa)])}
+ if(akuttNu())L.push(["Akutt tillegg (bestilt mindre enn 24 timer før oppstart)",280]);
+ const sum=L.reduce((t,x)=>t+x[1],0);
+ return '<div class="note2"><b>Pris</b><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px">'+L.map(x=>'<tr><td style="padding:3px 0">'+x[0]+'</td><td style="text-align:right;white-space:nowrap">'+kr(x[1])+'</td></tr>').join("")+
+  '<tr><td style="padding-top:6px;border-top:1px solid #cfd8e0"><b>'+(fre?'Fra (minimum 2 timer), eks. mva':'Sum eks. mva')+'</b></td><td style="padding-top:6px;border-top:1px solid #cfd8e0;text-align:right;white-space:nowrap"><b>'+kr(sum)+'</b></td></tr></table>'+
+  (fre?'<p style="margin:8px 0 0">Reisetid utover 1 time kommer i tillegg, per påbegynt halvtime, til samme timepris. Vanlige reiseutlegg er inkludert.</p>':'')+'</div>'}
+function akuttNu(){if(!vals.date||!vals.time)return false;const st=new Date(vals.date+"T"+vals.time.slice(0,5)+":00");return st-new Date()<24*3600000}
 function summary(){
  document.querySelector(".layout").classList.remove("wide");
  if(modus==="avbestill")return summaryAvb();if(modus==="endre")return summaryEndre();
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  const m=vals.time?toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5)):0;
  s.innerHTML='<h2>Nesten ferdig</h2><p class="hint">Kontroller svarene dine på kortene. Klikk på et kort for å endre det.</p>'+
- (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+'.</div>':"")+
+ (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+(vals.method==="Fremmøtetolking"?' pluss reisetid (minimum 1 time), altså minimum '+fmtM(bill(m)+60)+'.':'.')+'</div>':"")+
+ prisBoks()+
  '<div class="note2">'+(samme?SAMME_NOTE:FAV_NOTE)+'</div>'+
  '<div class="note2"><b>Vilkår</b><ul class="vilk2">'+vilkarHtml()+'</ul></div>'+
  '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar vilkårene, og at opplysningene brukes til å formidle tolk.</span></label>'+
