@@ -68,6 +68,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .q{font-size:29px;font-weight:600;margin:0 0 10px;line-height:1.25}
 .req{color:var(--err)}
 .hint{font-size:15px;color:var(--mut);margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#e6eef5;color:#174b70;border-radius:14px;padding:5px 6px 5px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.chip button{border:0;background:#cfdbe6;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;cursor:pointer;color:#174b70;font-size:14px}
 .field{width:100%;padding:17px;border:1px solid #cfd8e0;border-radius:8px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
 .field.bad{border-color:var(--err)}
 #err{color:var(--err);font-size:14px;min-height:22px;margin-top:8px}
@@ -206,13 +207,13 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <div class="bookhead"><button class="logo" onclick="jobbHjem()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Jobb som tolk</span></div></div>
  <div class="auth" style="max-width:560px;text-align:left" id="j_skjema">
   <h1 style="font-size:28px">Er du interessert i å jobbe som tolk hos Tolkeekspert?</h1>
-  <p>Fyll ut skjemaet, så vurderer vi om vi går videre. Du forplikter deg ikke til noe.</p>
+  <p>Så hyggelig at du er interessert i å jobbe som tolk hos Tolkeekspert! Fyll ut skjemaet, så tar vi kontakt med deg hvis vi får behov for en ny tolk i språket ditt. Du forplikter deg ikke til noe.</p>
   <label for="j_id">Tolke-ID i NTR *<span class="hintj">Du finner den i Nasjonalt tolkeregister.</span></label><input class="field" id="j_id" autocomplete="off" maxlength="15">
   <label for="j_ntr">NTR-kategori *</label>
   <select class="field" id="j_ntr"><option value="">Velg</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
   <label for="j_n">Navn *</label><input class="field" id="j_n" autocomplete="name" maxlength="80">
   <label for="j_e">E-post *</label><input class="field" id="j_e" type="email" autocomplete="email" maxlength="120">
-  <label for="j_s">Hvilke språk tolker du? *<span class="hintj">Språk du tolker til og fra norsk. Skriv flere med komma.</span></label><input class="field" id="j_s" maxlength="150">
+  <label for="j_s">Hvilke språk tolker du? *<span class="hintj">Språk du tolker til og fra norsk. Velg fra listen. Du kan velge flere.</span></label><select class="field" id="j_s"><option value="">Velg språk fra listen …</option></select><div id="j_chips" class="chips"></div>
   <label>Når kan du ta oppdrag? *</label>
   <div id="j_led"></div>
   <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
@@ -399,7 +400,7 @@ function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("h
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
 let husk=true;const lagreS=s=>{try{(husk?localStorage:sessionStorage).setItem("bt_s",s)}catch(e){}},hentS=()=>{try{return localStorage.getItem("bt_s")||sessionStorage.getItem("bt_s")||""}catch(e){return""}},glemS=()=>{try{localStorage.removeItem("bt_s");sessionStorage.removeItem("bt_s")}catch(e){}};
-const TS_SITE="0x4AAAAAAGdIW_uUD0KjYuKZ";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
+const TS_SITE="";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
 const tsTok={},tsId={};
 function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
 async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til bestilltolk@gmail.com.";return}
@@ -495,13 +496,18 @@ async function sendKontakt(){
  else{b.disabled=false;b.textContent="Send melding";tsReset("ts_k");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 // ---------- Jobb som tolk ----------
+const ALLE_SPRAK=["Arabisk","Somali","Tigrinja","Persisk","Kurdisk","Engelsk","Polsk","Ukrainsk","Tyrkisk","Russisk","Afrikaans","Albansk","Amharisk","Armensk","Aserbajdsjansk","Assyrisk","Baskisk","Bengali","Bosnisk","Bulgarsk","Burmesisk","Dansk","Estisk","Filipino (tagalog)","Finsk","Fransk","Fulani","Georgisk","Gresk","Gujarati","Hausa","Hebraisk","Hindi","Hviterussisk","Igbo","Indonesisk","Irsk","Islandsk","Italiensk","Japansk","Kantonesisk","Kasakhisk","Khmer","Kinyarwanda","Kirgisisk","Kinesisk (mandarin)","Kirundi","Koreansk","Kroatisk","Lao","Latvisk","Lingala","Litauisk","Makedonsk","Malayalam","Malayisk","Mongolsk","Nepalsk","Nederlandsk","Oromo","Pashto","Portugisisk","Punjabi","Rumensk","Serbisk","Shona","Sinhala","Slovakisk","Slovensk","Spansk","Svensk","Swahili","Tamil","Telugu","Thai","Tsjekkisk","Turkmensk","Ungarsk","Urdu","Usbekisk","Vietnamesisk","Wolof","Yoruba","Zulu","Annet (skriv i kommentarfeltet)"];
+let jSprak=[];
+function jTegn(){$("j_chips").innerHTML=jSprak.map((x,i)=>'<span class="chip">'+esc(x)+'<button type="button" data-i="'+i+'" aria-label="Fjern '+esc(x)+'">&times;</button></span>').join("");
+ $("j_chips").querySelectorAll("button").forEach(b=>b.onclick=function(){jSprak.splice(+this.dataset.i,1);jTegn()})}
 const LEDIG=["Hverdager dagtid","Hverdager kveld (17–22)","Natt (22–06)","Helg","Helligdager"];
 let jobbStart=0;
 function openJobb(){$("home").style.display="none";$("jobb").style.display="block";$("j_skjema").style.display="block";$("j_takk").style.display="none";jobbStart=Date.now();window.scrollTo(0,0);
+ if($("j_s").options.length<2){ALLE_SPRAK.forEach(x=>{const o=document.createElement("option");o.textContent=x;$("j_s").appendChild(o)});$("j_s").onchange=function(){const v=this.value;this.value="";if(v&&jSprak.indexOf(v)<0&&jSprak.length<8){jSprak.push(v);jTegn()}}}
  if(!$("j_led").children.length)$("j_led").innerHTML=LEDIG.map(x=>'<label class="consent" style="margin:6px 0"><input type="checkbox" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("")}
 function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
 async function sendJobb(){
- const g=id=>$(id).value.trim(),v={id:g("j_id"),ntr:g("j_ntr"),n:g("j_n"),e:g("j_e"),s:g("j_s"),kom:g("j_k"),ok:$("j_ok").checked,
+ const g=id=>$(id).value.trim(),v={id:g("j_id"),ntr:g("j_ntr"),n:g("j_n"),e:g("j_e"),s:jSprak.join(", "),kom:g("j_k"),ok:$("j_ok").checked,
   led:[...$("j_led").querySelectorAll("input:checked")].map(x=>x.value).join(", ")},err=t=>{$("j_err").textContent=t};
  if(!v.id||!v.ntr||!v.n||!v.e||!v.s||!v.led)return err("Fyll ut alle felt med stjerne.");
  if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
