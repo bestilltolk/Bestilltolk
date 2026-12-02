@@ -213,7 +213,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <select class="field" id="j_ntr"><option value="">Velg</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
   <label for="j_n">Navn *</label><input class="field" id="j_n" autocomplete="name" maxlength="80">
   <label for="j_e">E-post *</label><input class="field" id="j_e" type="email" autocomplete="email" maxlength="120">
-  <label for="j_s">Hvilke språk tolker du? *<span class="hintj">Språk du tolker til og fra norsk. Velg fra listen. Du kan velge flere.</span></label><select class="field" id="j_s"><option value="">Velg språk fra listen …</option></select><div id="j_chips" class="chips"></div>
+  <label for="j_s">Hvilket språk tolker du? *<span class="hintj">Språket du tolker til og fra norsk. Velg ett språk fra listen.</span></label><select class="field" id="j_s"><option value="">Velg språk fra listen …</option></select>
   <label>Når kan du ta oppdrag? *</label>
   <div id="j_led"></div>
   <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
@@ -496,18 +496,18 @@ async function sendKontakt(){
  else{b.disabled=false;b.textContent="Send melding";tsReset("ts_k");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 // ---------- Jobb som tolk ----------
-const ALLE_SPRAK=["Arabisk","Somali","Tigrinja","Persisk","Kurdisk","Engelsk","Polsk","Ukrainsk","Tyrkisk","Russisk","Afrikaans","Albansk","Amharisk","Armensk","Aserbajdsjansk","Assyrisk","Baskisk","Bengali","Bosnisk","Bulgarsk","Burmesisk","Dansk","Estisk","Filipino (tagalog)","Finsk","Fransk","Fulani","Georgisk","Gresk","Gujarati","Hausa","Hebraisk","Hindi","Hviterussisk","Igbo","Indonesisk","Irsk","Islandsk","Italiensk","Japansk","Kantonesisk","Kasakhisk","Khmer","Kinyarwanda","Kirgisisk","Kinesisk (mandarin)","Kirundi","Koreansk","Kroatisk","Lao","Latvisk","Lingala","Litauisk","Makedonsk","Malayalam","Malayisk","Mongolsk","Nepalsk","Nederlandsk","Oromo","Pashto","Portugisisk","Punjabi","Rumensk","Serbisk","Shona","Sinhala","Slovakisk","Slovensk","Spansk","Svensk","Swahili","Tamil","Telugu","Thai","Tsjekkisk","Turkmensk","Ungarsk","Urdu","Usbekisk","Vietnamesisk","Wolof","Yoruba","Zulu","Annet (skriv i kommentarfeltet)"];
+const ALLE_SPRAK=["Arabisk","Somali","Tigrinja","Persisk","Kurdisk","Engelsk","Polsk","Ukrainsk","Tyrkisk","Russisk","Afrikaans","Albansk","Amharisk","Armensk","Aserbajdsjansk","Assyrisk","Baskisk","Bengali","Bosnisk","Bulgarsk","Burmesisk","Dansk","Estisk","Filipino (tagalog)","Finsk","Fransk","Fulani","Georgisk","Gresk","Gujarati","Hausa","Hebraisk","Hindi","Hviterussisk","Igbo","Indonesisk","Irsk","Islandsk","Italiensk","Japansk","Kantonesisk","Kasakhisk","Khmer","Kinyarwanda","Kirgisisk","Kinesisk (mandarin)","Kirundi","Koreansk","Kroatisk","Lao","Latvisk","Lingala","Litauisk","Makedonsk","Malayalam","Malayisk","Mongolsk","Nepalsk","Nederlandsk","Oromo","Pashto","Portugisisk","Punjabi","Rumensk","Serbisk","Shona","Sinhala","Slovakisk","Slovensk","Spansk","Svensk","Swahili","Tamil","Telugu","Thai","Tsjekkisk","Turkmensk","Ungarsk","Urdu","Usbekisk","Vietnamesisk","Wolof","Yoruba","Zulu"];
 let jSprak=[];
 function jTegn(){$("j_chips").innerHTML=jSprak.map((x,i)=>'<span class="chip">'+esc(x)+'<button type="button" data-i="'+i+'" aria-label="Fjern '+esc(x)+'">&times;</button></span>').join("");
  $("j_chips").querySelectorAll("button").forEach(b=>b.onclick=function(){jSprak.splice(+this.dataset.i,1);jTegn()})}
 const LEDIG=["Hverdager dagtid","Hverdager kveld (17–22)","Natt (22–06)","Helg","Helligdager"];
 let jobbStart=0;
 function openJobb(){$("home").style.display="none";$("jobb").style.display="block";$("j_skjema").style.display="block";$("j_takk").style.display="none";jobbStart=Date.now();window.scrollTo(0,0);
- if($("j_s").options.length<2){ALLE_SPRAK.forEach(x=>{const o=document.createElement("option");o.textContent=x;$("j_s").appendChild(o)});$("j_s").onchange=function(){const v=this.value;this.value="";if(v&&jSprak.indexOf(v)<0&&jSprak.length<8){jSprak.push(v);jTegn()}}}
+ if($("j_s").options.length<2){ALLE_SPRAK.forEach(x=>{const o=document.createElement("option");o.textContent=x;$("j_s").appendChild(o)});}
  if(!$("j_led").children.length)$("j_led").innerHTML=LEDIG.map(x=>'<label class="consent" style="margin:6px 0"><input type="checkbox" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("")}
 function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
 async function sendJobb(){
- const g=id=>$(id).value.trim(),v={id:g("j_id"),ntr:g("j_ntr"),n:g("j_n"),e:g("j_e"),s:jSprak.join(", "),kom:g("j_k"),ok:$("j_ok").checked,
+ const g=id=>$(id).value.trim(),v={id:g("j_id"),ntr:g("j_ntr"),n:g("j_n"),e:g("j_e"),s:g("j_s"),kom:g("j_k"),ok:$("j_ok").checked,
   led:[...$("j_led").querySelectorAll("input:checked")].map(x=>x.value).join(", ")},err=t=>{$("j_err").textContent=t};
  if(!v.id||!v.ntr||!v.n||!v.e||!v.s||!v.led)return err("Fyll ut alle felt med stjerne.");
  if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
