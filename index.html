@@ -185,6 +185,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <label for="k_t">Telefonnummer *</label><input class="field" id="k_t" type="tel" autocomplete="tel" maxlength="20">
   <label for="k_m">Hva lurer du på? *</label><textarea class="field" id="k_m" maxlength="1000"></textarea>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="k_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
+  <div id="ts_k" style="margin:10px 0"></div>
   <div class="kerr" id="k_err" role="alert"></div>
   <button class="primary" id="k_b" onclick="sendKontakt()">Send melding</button>
   <p class="kfine">Vi bruker opplysningene bare til å svare deg. Skriv ikke helseopplysninger eller andre sensitive personopplysninger.</p>
@@ -217,6 +218,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
   <label class="consent"><input type="checkbox" id="j_ok"><span>Jeg godtar at Tolkeekspert lagrer opplysningene mine for å vurdere meg som tolk. Jeg kan når som helst be om at de slettes.</span></label>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="j_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
+  <div id="ts_j" style="margin:10px 0"></div>
   <div class="ferr" id="j_err" role="alert"></div>
   <button class="guest" id="j_b" onclick="sendJobb()">Send</button>
  </div>
@@ -258,6 +260,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <label for="r_e">E-post</label><input class="field" id="r_e" type="email" autocomplete="username">
    <label for="r_p">Passord (minst 8 tegn)</label><input class="field" id="r_p" type="password" autocomplete="new-password">
    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="r_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
+   <div id="ts_r" style="margin:10px 0"></div>
    <div class="ferr" id="e2" role="alert"></div>
    <button class="guest" id="r_b" onclick="opprett()">Opprett konto</button>
    <div id="r_k2" style="display:none"><label for="r_k">Kode fra e-posten</label><input class="field" id="r_k" inputmode="numeric" maxlength="6"><button class="guest" onclick="bekreft()" style="margin-top:10px">Bekreft og fortsett</button></div>
@@ -396,6 +399,14 @@ function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("h
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
 let husk=true;const lagreS=s=>{try{(husk?localStorage:sessionStorage).setItem("bt_s",s)}catch(e){}},hentS=()=>{try{return localStorage.getItem("bt_s")||sessionStorage.getItem("bt_s")||""}catch(e){return""}},glemS=()=>{try{localStorage.removeItem("bt_s");sessionStorage.removeItem("bt_s")}catch(e){}};
+const TS_SITE="";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
+const tsTok={},tsId={};
+function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
+async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til bestilltolk@gmail.com.";return}
+ tsId[id]=turnstile.render(el,{sitekey:TS_SITE,language:"no",callback:t=>{tsTok[id]=t},"expired-callback":()=>{tsTok[id]=""},"error-callback":()=>{tsTok[id]=""},"refresh-expired":"auto"})}
+document.addEventListener("focusin",e=>{const t=e.target;if(!TS_SITE||!t||!t.id)return;if(/^k_/.test(t.id))tsMount("ts_k");else if(/^j_/.test(t.id))tsMount("ts_j");else if(/^r_/.test(t.id))tsMount("ts_r")});
+function tsOk(id){return !TS_SITE||!!tsTok[id]}
+function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
@@ -408,7 +419,8 @@ async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e
  if(!gyldigOrg(o))return $("e2").textContent="Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return $("e2").textContent="Skriv en gyldig e-postadresse.";
  if(p.length<8)return $("e2").textContent="Passordet må ha minst 8 tegn.";
- $("e2").textContent="Sender kode …";const r=await api({a:"registrer",e,p,firma:f,org:o,_h:$("r_h").value});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";
+ if(!tsOk("ts_r"))return $("e2").textContent="Vent til sikkerhetssjekken er ferdig, og prøv igjen.";
+ $("e2").textContent="Sender kode …";const r=await api({a:"registrer",_ts:tsTok.ts_r,e,p,firma:f,org:o,_h:$("r_h").value});if(!r.ok){tsReset("ts_r");return $("e2").textContent=r.melding||"Noe gikk galt."}
  $("r_b").style.display="none";$("r_k2").style.display="block";$("e2").textContent="Vi har sendt en kode til "+e+". Skriv den inn under.";$("r_k").focus()}
 async function bekreft(){husk=true;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";inn(r)}
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
@@ -462,8 +474,8 @@ async function sendEndre(){
   ferdig("Endringen er sendt",r.venter?"Forespørselen er sendt til tolken som har oppdraget. Takker hun ja, flyttes oppdraget uten kostnad, og du får en oppdatert oppdragsbekreftelse på e-post. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget og vi sender ny forespørsel til andre tolker. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
-function startSamme(data,id,e){
- modus="bestill";samme={id:id,e:e};vals=Object.assign({},data);editing=false;lastK=null;startedAt=Date.now();
+function startSamme(data,id,e,t){
+ modus="bestill";samme={id:id,e:e,t:t||""};vals=Object.assign({},data);editing=false;lastK=null;startedAt=Date.now();
  $("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
  $("auth").style.display="none";$("wizard").style.display="block";
  const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
@@ -476,10 +488,11 @@ async function sendKontakt(){
  if(!v.n||!v.e||!v.t||!v.m)return err("Fyll ut alle felt med stjerne.");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
  if(v.t.replace(/\D/g,"").length<8)return err("Skriv et gyldig telefonnummer.");
+ if(!tsOk("ts_k"))return err("Vent til sikkerhetssjekken er ferdig, og prøv igjen.");
  err("");const b=$("k_b");b.disabled=true;b.textContent="Sender …";
- const r=await api({a:"kontakt",v:v,_t:Math.round((Date.now()-kontaktStart)/1000),_h:$("k_h").value});
+ const r=await api({a:"kontakt",_ts:tsTok.ts_k,v:v,_t:Math.round((Date.now()-kontaktStart)/1000),_h:$("k_h").value});
  if(r.ok){$("k_skjema").style.display="none";$("k_takk").style.display="block"}
- else{b.disabled=false;b.textContent="Send melding";err(r.melding||"Noe gikk galt. Prøv igjen.")}
+ else{b.disabled=false;b.textContent="Send melding";tsReset("ts_k");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 // ---------- Jobb som tolk ----------
 const LEDIG=["Hverdager dagtid","Hverdager kveld (17–22)","Natt (22–06)","Helg","Helligdager"];
@@ -494,10 +507,11 @@ async function sendJobb(){
  if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
  if(!v.ok)return err("Du må godta at vi lagrer opplysningene.");
+ if(!tsOk("ts_j"))return err("Vent til sikkerhetssjekken er ferdig, og prøv igjen.");
  err("");const b=$("j_b");b.disabled=true;b.textContent="Sender …";
- const r=await api({a:"tolksoknad",v:v,_t:Math.round((Date.now()-jobbStart)/1000),_h:$("j_h").value});
+ const r=await api({a:"tolksoknad",_ts:tsTok.ts_j,v:v,_t:Math.round((Date.now()-jobbStart)/1000),_h:$("j_h").value});
  if(r.ok){$("j_skjema").style.display="none";$("j_takk").style.display="block";window.scrollTo(0,0)}
- else{b.disabled=false;b.textContent="Send";err(r.melding||"Noe gikk galt. Prøv igjen.")}
+ else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render()}
 
@@ -697,14 +711,18 @@ function summary(){
  '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar vilkårene, og at opplysningene brukes til å formidle tolk.</span></label>'+
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
  '<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>'+
+ (TS_SITE&&!(konto&&SES)&&!(samme&&samme.t)?'<div id="ts_b" style="margin:12px 0"></div>':'')+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
  '<div class="actions"><button class="back" onclick="editing=true;i=act().length-1;render()">← Rediger</button><button class="next" id="send" onclick="send()">Send bestilling</button></div>';
+ if(TS_SITE&&!(konto&&SES)&&!(samme&&samme.t)){delete tsId.ts_b;tsTok.ts_b="";tsMount("ts_b")}
 }
 async function send(){
  if(!$("ok1").checked||!$("ok2").checked){$("err2").textContent="Du må krysse av begge boksene for å sende.";return}
+ const trengerTs=TS_SITE&&!(konto&&SES)&&!(samme&&samme.t);
+ if(trengerTs&&!tsOk("ts_b")){$("err2").textContent="Vent til sikkerhetssjekken er ferdig, og prøv igjen.";return}
  const data={};act().forEach(q=>{if(vals[q.k])data[q.k]=vals[q.k]});
- if(samme){data.samme=samme.id;data.sammeE=samme.e}
- data._t=Math.round((Date.now()-startedAt)/1000);data._h=$("hp").value;if(konto&&SES)data._s=SES;
+ if(samme){data.samme=samme.id;data.sammeE=samme.e;if(samme.t)data.sammeT=samme.t}
+ data._t=Math.round((Date.now()-startedAt)/1000);data._h=$("hp").value;if(konto&&SES)data._s=SES;if(trengerTs)data._ts=tsTok.ts_b;
  const btn=$("send");btn.disabled=true;btn.textContent="Sender …";
  try{
   if(SUBMIT_URL){
@@ -720,7 +738,7 @@ if(location.hash==="#test")setTimeout(visTest,300);
  modus="samme";$("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
  $("auth").style.display="block";$("wizard").style.display="none";visA("a9");$("a9").innerHTML="<h1>Henter oppdraget …</h1>";
  const r=await api({a:"samme",id:id,e:e});
- if(r.ok)startSamme(r.data,id,e);else{$("a9").innerHTML="";openFlow("samme");$("err").textContent=r.melding||""}})();
+ if(r.ok)startSamme(r.data,id,e,sp.get("t")||"");else{$("a9").innerHTML="";openFlow("samme");$("err").textContent=r.melding||""}})();
 </script>
 </body>
 </html>
