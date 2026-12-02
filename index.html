@@ -399,7 +399,7 @@ function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("h
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
 let husk=true;const lagreS=s=>{try{(husk?localStorage:sessionStorage).setItem("bt_s",s)}catch(e){}},hentS=()=>{try{return localStorage.getItem("bt_s")||sessionStorage.getItem("bt_s")||""}catch(e){return""}},glemS=()=>{try{localStorage.removeItem("bt_s");sessionStorage.removeItem("bt_s")}catch(e){}};
-const TS_SITE="";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
+const TS_SITE="0x4AAAAAAGdIW_uUD0KjYuKZ";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
 const tsTok={},tsId={};
 function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
 async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til bestilltolk@gmail.com.";return}
