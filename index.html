@@ -493,8 +493,9 @@ const TS_SITE="0x4AAAAAAGdIW_uUD0KjYuKZ";   // Site key fra Cloudflare Turnstile
 const tsTok={},tsId={};
 function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
 async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til bestilltolk@gmail.com.";return}
- tsId[id]=turnstile.render(el,{sitekey:TS_SITE,language:"no",appearance:id==="ts_pre"?"interaction-only":"always",callback:t=>{tsTok[id]=t},"expired-callback":()=>{tsTok[id]=""},"timeout-callback":()=>{try{turnstile.reset(tsId[id])}catch(e){}},"error-callback":()=>{tsTok[id]="";tsFeil[id]=(tsFeil[id]||0)+1;if(tsFeil[id]<=4)setTimeout(()=>{try{turnstile.reset(tsId[id])}catch(e){}},1500);return true},"refresh-expired":"auto"})}
-const tsFeil={};
+ tsId[id]=turnstile.render(el,{sitekey:TS_SITE,language:"no",appearance:id==="ts_pre"?"interaction-only":"always",callback:t=>{tsTok[id]=t;if(id==="ts_pre")forvarm(t)},"expired-callback":()=>{tsTok[id]=""},"timeout-callback":()=>{try{turnstile.reset(tsId[id])}catch(e){}},"error-callback":()=>{tsTok[id]="";tsFeil[id]=(tsFeil[id]||0)+1;if(tsFeil[id]<=4)setTimeout(()=>{try{turnstile.reset(tsId[id])}catch(e){}},1500);return true},"refresh-expired":"auto"})}
+const tsFeil={};let tsForv=null;
+function forvarm(t){if(!SUBMIT_URL.includes("script.google.com"))return;try{tsForv=fetch(SUBMIT_URL,{method:"POST",keepalive:true,body:JSON.stringify(t?{a:"forvarm",_ts:t}:{a:"forvarm"})}).then(r=>r.text()).catch(()=>{})}catch(e){}return tsForv}
 document.addEventListener("focusin",e=>{const t=e.target;if(!TS_SITE||!t||!t.id)return;if(/^k_/.test(t.id))tsMount("ts_k");else if(/^j_/.test(t.id))tsMount("ts_j");else if(/^r_/.test(t.id))tsMount("ts_r")});
 function tsOk(id){return !TS_SITE||!!tsTok[id]}
 function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
@@ -567,7 +568,7 @@ async function slettKonto(){const b=$("sl_b");b.disabled=true;b.textContent="Sle
  const r=await api({a:"slett",s:SES,tilb:$("sl_t").value.trim()});
  if(r.ok){glemS();SES="";konto=null;$("sl_inn").style.display="none";$("sl_ferdig").style.display="";window.scrollTo(0,0)}
  else if(r.utlopt)utloptKonto();else{b.disabled=false;b.textContent="Ja, slett kontoen min";$("sl_m").textContent=r.melding||"Noe gikk galt. Prøv igjen."}}
-function startKonto(){vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe,reference:konto.ref};
+function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe,reference:konto.ref};
  Object.keys(m).forEach(k=>{if(m[k])vals[k]=m[k]});
  $("who").innerHTML="";
  startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
@@ -874,11 +875,12 @@ async function send(){
  const t0s=performance.now();const btn=$("send");btn.disabled=true;btn.textContent="Sender …";const fd2=startFremdrift("fd2",6);
  if(trengerTs&&!tsOk("ts_pre")){tsMount("ts_pre");$("err2").style.color="var(--mut)";$("err2").textContent="Venter på sikkerhetssjekken …";for(let n=0;n<60&&!tsOk("ts_pre");n++)await new Promise(r=>setTimeout(r,500));$("err2").textContent="";$("err2").style.color="";
   if(!tsOk("ts_pre")){stoppFremdrift(fd2,false);btn.disabled=false;btn.textContent="Send bestilling";tsReset("ts_pre");$("err2").textContent="Sikkerhetssjekken ble ikke ferdig. Prøv igjen om et øyeblikk.";return}}
+ if(trengerTs&&tsForv)await Promise.race([tsForv,new Promise(r=>setTimeout(r,4000))]);
  data._ts=tsTok.ts_pre;
  try{
   if(SUBMIT_URL){
    const gs=SUBMIT_URL.includes("script.google.com");
-   if(gs){const tx=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(data)})).text();if(!/^ok/.test(tx))throw new Error(tx);window.__tid=tx}
+   if(gs){const tx=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(data)})).text();if(!/^ok/.test(tx))throw new Error(tx);window.__tid=tx;try{fetch(SUBMIT_URL,{method:"POST",keepalive:true,body:JSON.stringify({a:"utsend"})}).catch(()=>{})}catch(e){}}
    else await fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error()});
   }
   await stoppFremdrift(fd2,true);
