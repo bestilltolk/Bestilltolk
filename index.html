@@ -49,6 +49,10 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 #kontolinje,#homebar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 5%;background:#eef4f9;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
 #kontolinje .kl-act,#homebar .kl-act{display:flex;align-items:center;gap:4px}
 #kontolinje .kl-dot,#homebar .kl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e5b;margin-right:8px}
+.pwrap{position:relative}
+.pwrap .field{padding-right:54px}
+.pwrap button.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#6b7c8a;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pwrap button.pweye:hover,.pwrap button.pweye:focus-visible{color:var(--blue);background:#eef4f9}
 .kbox{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;background:#fff}
 .kbox h2{font-size:17px;margin:0 0 6px}
 .kbox p{font-size:14px;color:var(--mut);margin:4px 0 8px}
@@ -458,7 +462,12 @@ async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
 function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e){e.value="";delete e.dataset.brukt}});
+ document.querySelectorAll(".pwrap").forEach(w=>{const i=w.querySelector("input"),b=w.querySelector("button");if(i&&b&&i.type!=="password")b.click()});
  if($("r_k2"))$("r_k2").style.display="none";if($("r_b"))$("r_b").style.display="";if($("g2"))$("g2").style.display="none";["e1","e2","e3"].forEach(x=>{if($(x))$(x).textContent=""})}
+(function(){const ON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>';
+ document.querySelectorAll("input[type=password]").forEach(inp=>{const w=document.createElement("div");w.className="pwrap";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+  const b=document.createElement("button");b.type="button";b.className="pweye";b.setAttribute("aria-label","Vis passord");b.innerHTML=ON;
+  b.onclick=()=>{const vis=inp.type==="password";inp.type=vis?"text":"password";b.innerHTML=vis?OFF:ON;b.setAttribute("aria-label",vis?"Skjul passord":"Vis passord")};w.appendChild(b)})})();
 let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
 function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
