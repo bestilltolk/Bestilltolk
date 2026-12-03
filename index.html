@@ -237,7 +237,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <div id="auth" class="auth">
   <div id="a0">
    <h1>Velkommen til bestilling</h1>
-   <p>Logg inn, så er firmaopplysningene dine allerede fylt ut.</p>
+   <p>Opprett en konto, så fyller vi inn firmaopplysningene dine for deg neste gang du bestiller. Da går neste bestilling mye raskere.</p>
    <button onclick="visA('a1')">Logg inn</button>
    <button onclick="visA('a2')">Opprett konto</button>
    <button class="guest" onclick="startGuest()">Fortsett som gjest</button>
@@ -260,13 +260,13 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <label for="r_o">Organisasjonsnummer</label><input class="field" id="r_o" inputmode="numeric" placeholder="9 siffer">
    <label for="r_e">E-post</label><input class="field" id="r_e" type="email" autocomplete="username">
    <label for="r_p">Passord (minst 8 tegn)</label><input class="field" id="r_p" type="password" autocomplete="new-password">
+   <div class="note" style="margin:12px 0 0">Vi lagrer firmanavn, org.nr., e-post og navn og telefonnummer du har brukt i bestillinger, bare for å fylle ut neste bestilling. Du kan slette kontoen når som helst.</div>
    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="r_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
    <div id="ts_r" style="margin:10px 0"></div>
    <div class="ferr" id="e2" role="alert"></div>
    <button class="guest" id="r_b" onclick="opprett()">Opprett konto</button>
    <div id="r_k2" style="display:none"><label for="r_k">Kode fra e-posten</label><input class="field" id="r_k" inputmode="numeric" maxlength="6"><button class="guest" onclick="bekreft()" style="margin-top:10px">Bekreft og fortsett</button></div>
    <button class="lnk" onclick="visA('a0')">Tilbake</button>
-   <div class="note">Vi lagrer firmanavn, org.nr., e-post og navn og telefonnummer du har brukt i bestillinger, bare for å fylle ut neste bestilling. Skriv aldri helseopplysninger. Du kan slette kontoen når som helst.</div>
   </div>
   <div id="a3" style="display:none">
    <h1>Nytt passord</h1>
@@ -400,7 +400,7 @@ function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("h
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
 let husk=true;const lagreS=s=>{try{(husk?localStorage:sessionStorage).setItem("bt_s",s)}catch(e){}},hentS=()=>{try{return localStorage.getItem("bt_s")||sessionStorage.getItem("bt_s")||""}catch(e){return""}},glemS=()=>{try{localStorage.removeItem("bt_s");sessionStorage.removeItem("bt_s")}catch(e){}};
-const TS_SITE="";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
+const TS_SITE="0x4AAAAAAGdIW_uUD0KjYuKZ";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
 const tsTok={},tsId={};
 function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
 async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til bestilltolk@gmail.com.";return}
