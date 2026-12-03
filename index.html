@@ -260,6 +260,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <label for="r_o">Organisasjonsnummer</label><input class="field" id="r_o" inputmode="numeric" placeholder="9 siffer">
    <label for="r_e">E-post</label><input class="field" id="r_e" type="email" autocomplete="username">
    <label for="r_p">Passord (minst 8 tegn)</label><input class="field" id="r_p" type="password" autocomplete="new-password">
+   <label for="r_p2">Gjenta passordet</label><input class="field" id="r_p2" type="password" autocomplete="new-password">
    <div class="note" style="margin:12px 0 0">Vi lagrer firmanavn, org.nr., e-post og navn og telefonnummer du har brukt i bestillinger, bare for å fylle ut neste bestilling. Du kan slette kontoen når som helst.</div>
    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="r_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
    <div id="ts_r" style="margin:10px 0"></div>
@@ -275,6 +276,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <div id="g2" style="display:none">
     <label for="g_k">Kode fra e-posten</label><input class="field" id="g_k" inputmode="numeric" maxlength="6">
     <label for="g_p">Nytt passord (minst 8 tegn)</label><input class="field" id="g_p" type="password" autocomplete="new-password">
+    <label for="g_p2">Gjenta passordet</label><input class="field" id="g_p2" type="password" autocomplete="new-password">
     <button class="guest" onclick="nyttPw()" style="margin-top:14px">Lagre og logg inn</button>
    </div>
    <div class="ferr" id="e3" role="alert"></div>
@@ -420,13 +422,14 @@ async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e
  if(!gyldigOrg(o))return $("e2").textContent="Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return $("e2").textContent="Skriv en gyldig e-postadresse.";
  if(p.length<8)return $("e2").textContent="Passordet må ha minst 8 tegn.";
+ if(p!==$("r_p2").value)return $("e2").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";
  if(!tsOk("ts_r"))return $("e2").textContent="Vent til sikkerhetssjekken er ferdig, og prøv igjen.";
  $("e2").textContent="Sender kode …";const r=await api({a:"registrer",_ts:tsTok.ts_r,e,p,firma:f,org:o,_h:$("r_h").value});if(!r.ok){tsReset("ts_r");return $("e2").textContent=r.melding||"Noe gikk galt."}
  $("r_b").style.display="none";$("r_k2").style.display="block";$("e2").textContent="Vi har sendt en kode til "+e+". Skriv den inn under.";$("r_k").focus()}
 async function bekreft(){husk=true;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";inn(r)}
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
  $("e3").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("e3").textContent="Hvis adressen har en konto, har vi sendt en kode på e-post."}
-async function nyttPw(){const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
+async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
 function loggUt(){glemS();location.reload()}
 async function slettKonto(){if(!confirm("Slette kontoen din? Lagrede opplysninger fjernes. Bestillinger du allerede har sendt, påvirkes ikke."))return;
  const r=await api({a:"slett",s:SES});if(r.ok){glemS();location.reload()}else alert(r.melding||"Noe gikk galt.")}
