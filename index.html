@@ -322,6 +322,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <h1>Nytt passord</h1>
    <label for="g_e">E-post</label><input class="field" id="g_e" type="email" autocomplete="username">
    <button class="guest" id="g_b" onclick="glemt()" style="margin-top:14px">Send kode på e-post</button>
+   <div class="hint" id="g_m" style="margin-top:8px"></div>
    <div id="g2" style="display:none">
     <label for="g_k">Kode fra e-posten</label><input class="field" id="g_k" inputmode="numeric" maxlength="6">
     <label for="g_p">Nytt passord (minst 8 tegn)</label><input class="field" id="g_p" type="password" autocomplete="new-password">
@@ -450,7 +451,7 @@ function openFlow(m){nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
-let husk=true;const lagreS=s=>{try{(husk?localStorage:sessionStorage).setItem("bt_s",s)}catch(e){}},hentS=()=>{try{return localStorage.getItem("bt_s")||sessionStorage.getItem("bt_s")||""}catch(e){return""}},glemS=()=>{try{localStorage.removeItem("bt_s");sessionStorage.removeItem("bt_s")}catch(e){}};
+let husk=true;const lagreS=s=>{try{const st=husk?localStorage:sessionStorage;st.setItem("bt_s",s);if(konto&&konto.firma)st.setItem("bt_n",konto.firma)}catch(e){}},hentS=()=>{try{return localStorage.getItem("bt_s")||sessionStorage.getItem("bt_s")||""}catch(e){return""}},glemS=()=>{try{["bt_s","bt_n"].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)})}catch(e){}};
 const TS_SITE="0x4AAAAAAGdIW_uUD0KjYuKZ";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
 const tsTok={},tsId={};
 function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
@@ -459,7 +460,7 @@ async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(i
 document.addEventListener("focusin",e=>{const t=e.target;if(!TS_SITE||!t||!t.id)return;if(/^k_/.test(t.id))tsMount("ts_k");else if(/^j_/.test(t.id))tsMount("ts_j");else if(/^r_/.test(t.id))tsMount("ts_r")});
 function tsOk(id){return !TS_SITE||!!tsTok[id]}
 function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
-function startFremdrift(id){const w=$(id),b=w.firstElementChild,t0=performance.now();w.style.display="block";b.style.transition="none";b.style.width="0";const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;b.style.width=(92*(1-Math.exp(-s/1.6)))+"%"},60);return{w,b,iv}}
+function startFremdrift(id){const w=$(id),b=w.firstElementChild,t0=performance.now();w.style.display="block";b.style.transition="none";b.style.width="0";const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;b.style.width=(95*(1-Math.exp(-s/3.5)))+"%"},60);return{w,b,iv}}
 function stoppFremdrift(f,ok){clearInterval(f.iv);if(!ok){f.w.style.display="none";return}f.b.style.transition="width .2s";f.b.style.width="100%";return new Promise(r=>setTimeout(()=>{f.w.style.display="none";r()},220))}
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
@@ -472,7 +473,7 @@ function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e"
   const b=document.createElement("button");b.type="button";b.className="pweye";b.setAttribute("aria-label","Vis passord");b.innerHTML=ON;
   b.onclick=()=>{const vis=inp.type==="password";inp.type=vis?"text":"password";b.innerHTML=vis?OFF:ON;b.setAttribute("aria-label",vis?"Skjul passord":"Vis passord")};w.appendChild(b)})})();
 let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
-function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
+function inn(r){SES=r.s;konto=r.profil;lagreS(SES);startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const fd=startFremdrift("fd1");const r=await api({a:"logg",e,p});if(!r.ok){stoppFremdrift(fd,false);return $("e1").textContent=r.melding||"Noe gikk galt."}await stoppFremdrift(fd,true);inn(r)}
 async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e=$("r_e").value.trim(),p=$("r_p").value;
@@ -486,7 +487,7 @@ async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e
  $("r_b").style.display="none";$("r_k2").style.display="block";$("e2").textContent="Vi har sendt en kode til "+e+". Skriv den inn under.";$("r_k").focus()}
 async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";inn(r)}
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
- $("e3").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("e3").textContent="Hvis adressen har en konto, har vi sendt en kode på e-post."}
+ $("e3").textContent="";$("g_m").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("g_m").textContent="Dersom e-postadressen er registrert hos oss, har vi sendt en kode på e-post."}
 async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
 function loggUt(){glemS();location.reload()}
 function tilStart(){location.href=location.pathname}   // ny, ren side: alt som er skrevet og påbegynt nullstilles. Innloggingen beholdes.
@@ -499,14 +500,14 @@ function kontoHjem(){$("kontoside").style.display="none";$("home").style.display
 async function lagreProfil(){kmsg("k_m1","Lagrer …");const r=await api({a:"lagreprofil",s:SES,fe:$("k_fe").value.trim(),ref:$("k_ref").value.trim()});
  if(r.utlopt)return utloptKonto();if(!r.ok)return kmsg("k_m1",r.melding||"Noe gikk galt.");konto=r.profil;kmsg("k_m1","Lagret.",true)}
 async function endrePw(){const g=$("k_pg").value,n=$("k_pn").value,n2=$("k_pn2").value;
- if(!g||!n)return kmsg("k_m2","Fyll ut nåværende og nytt passord.");if(n.length<8)return kmsg("k_m2","Det nye passordet må ha minst 8 tegn.");
+ if(!g||!n)return kmsg("k_m2","Fyll ut nåværende og nytt passord.");if(n===g)return kmsg("k_m2","Det nye passordet må være et annet enn det gamle.");if(n.length<8)return kmsg("k_m2","Det nye passordet må ha minst 8 tegn.");
  if(n!==n2)return kmsg("k_m2","Passordene er ikke like. Skriv det samme nye passordet i begge feltene.");
  kmsg("k_m2","Lagrer …");const r=await api({a:"endrepw",s:SES,gammel:g,ny:n});if(r.utlopt)return utloptKonto();
  if(!r.ok)return kmsg("k_m2",r.melding||"Noe gikk galt.");["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");kmsg("k_m2","Passordet er endret.",true)}
-function setHusk(v){husk=v;lagreS(SES);try{(v?sessionStorage:localStorage).removeItem("bt_s")}catch(e){}}
+function setHusk(v){husk=v;lagreS(SES);try{(v?sessionStorage:localStorage).removeItem("bt_s");(v?sessionStorage:localStorage).removeItem("bt_n")}catch(e){}}
 async function rensHistorikk(){if(!confirm("Fjerne lagrede kontaktpersoner og telefonnumre? Du må skrive dem inn på nytt i neste bestilling."))return;
  const r=await api({a:"rens",s:SES});if(r.utlopt)return utloptKonto();kmsg("k_m3",r.ok?"Fjernet.":(r.melding||"Noe gikk galt."),!!r.ok)}
-(async()=>{const s0=hentS();if(!s0)return;const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome()}else if(r&&r.utlopt)glemS()})();
+(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(n0&&!konto){$("homebar").innerHTML=radHtml(n0);$("homebar").style.display="flex";$("navlogin").style.display="none"}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome()}else if(r&&r.utlopt)glemS()})();
 const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
 setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
  if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();location.reload()}},30000);
@@ -602,7 +603,7 @@ async function sendJobb(){
  else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render();kontolinje()}
-function radHtml(){return '<span><span class="kl-dot"></span>Innlogget som <b>'+esc(konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span>'}
+function radHtml(n){return '<span><span class="kl-dot"></span>Innlogget som <b>'+esc(n||konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span>'}
 function kontolinje(){const b=$("kontolinje");if(modus!=="bestill"||$("wizard").style.display==="none"){b.style.display="none";return}
  b.style.display="flex";
  if(konto&&SES)b.innerHTML=radHtml();
