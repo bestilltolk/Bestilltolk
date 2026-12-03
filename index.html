@@ -59,7 +59,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .kbox .ok{color:#2e7d4f}
 .kdet{margin:8px 0 18px;font-size:14px;color:#7b8a98}
 .kdet summary{cursor:pointer;padding:6px 0}
-.kfare{border-color:#ecd0cc}.kfare h2{color:#b3362d}.auth button.slett{width:auto;color:#b3362d;border-color:#e3c3bf;padding:10px 16px;font-size:14px}
+.spkt{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.6;color:var(--ink);padding:12px 0}.spkt+.spkt{border-top:1px solid var(--line)}.spn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}.kfare{border-color:#ecd0cc}.kfare h2{color:#b3362d}.auth button.slett{width:auto;color:#b3362d;border-color:#e3c3bf;padding:10px 16px;font-size:14px}
 #kontolinje button.lnk,#homebar button.lnk{width:auto;border:0;background:none;color:var(--blue);text-decoration:underline;padding:4px 8px;margin:0;font-size:14px;cursor:pointer}
 .sug{margin-bottom:14px}
 
@@ -291,16 +291,16 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <div id="sl_inn">
   <h1>Vil du slette kontoen din?</h1>
   <div class="kbox">
-   <p style="color:var(--ink);font-size:15px;line-height:1.6">Når du sletter kontoen, fjerner vi e-postadressen, passordet og alt annet vi har lagret på kontoen: firmaopplysninger, faktura-e-post, referanse, kontaktpersoner og telefonnumre. Bestillinger du allerede har sendt, påvirkes ikke.</p>
-   <p style="color:var(--ink);font-size:15px;line-height:1.6">Med konto slipper du å skrive inn alle opplysningene hver gang du bestiller tolk. Uten konto må du fylle dem ut på nytt ved hver bestilling.</p>
+   <div class="spkt"><span class="spn">1</span><div><b>Dette fjerner vi</b><br>E-postadressen, passordet og alt annet vi har lagret på kontoen: firma, faktura-e-post, referanse, kontaktpersoner og telefonnumre. Bestillinger du allerede har sendt, påvirkes ikke.</div></div>
+   <div class="spkt"><span class="spn">2</span><div><b>Dette mister du</b><br>Med konto slipper du å skrive inn opplysningene hver gang du bestiller tolk. Uten konto må du fylle dem ut på nytt ved hver bestilling.</div></div>
   </div>
-  <div class="kbox"><h2>Hjelp oss å bli bedre</h2>
-   <p style="color:var(--ink);font-size:15px;line-height:1.6">Vi vil veldig gjerne høre hvordan du har opplevd Tolkeekspert, og hva vi kunne gjort annerledes for at du skulle fortsette som kunde hos oss. Vi tilpasser nettsiden etter tilbakemeldinger fra kundene, og vi er opptatt av god service og en god opplevelse.</p>
-   <label for="sl_t">Din tilbakemelding (valgfritt)</label><textarea class="field" id="sl_t" rows="4" maxlength="1000"></textarea>
-   <p>Svaret er anonymt og knyttes ikke til kontoen din. Ikke skriv personopplysninger.</p>
+  <div class="kbox"><h2>Før du går: vi vil gjerne høre fra deg</h2>
+   <p style="color:var(--ink);font-size:15px;line-height:1.6">Vi er lei oss for å miste deg som kunde. Hva kunne vi gjort annerledes for at du skulle fortsette hos oss? Vi kan tilpasse og endre nettsiden basert på tilbakemeldingen din, og vi tar den på alvor. Hos oss skal det være enkelt å bestille tolk, og du skal få god service hver gang.</p>
+   <label for="sl_t">Din tilbakemelding (valgfritt)</label><textarea class="field" id="sl_t" rows="4" maxlength="1000" oninput="slKnapp()"></textarea>
+   <p>Svaret er anonymt og knyttes ikke til kontoen din. Ikke send sensitive personopplysninger.</p>
   </div>
   <div class="ferr" id="sl_m" role="alert"></div>
-  <button class="guest" onclick="visKonto()">Nei, behold kontoen</button>
+  <button class="guest" id="sl_k" onclick="beholdKonto()">Nei, behold kontoen</button>
   <p style="margin:14px 0 0"><button class="slett" onclick="slettKonto()" id="sl_b">Ja, slett kontoen min</button></p>
   </div>
   <div id="sl_ferdig" style="display:none">
@@ -537,7 +537,12 @@ function visKonto(){if(!(konto&&SES))return;visSide("kontoside");
  $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
  let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2","k_m3"].forEach(x=>kmsg(x,""))}
 function visPassord(){if(!(konto&&SES))return;visSide("pwside");["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");kmsg("k_m2","")}
-function visSlett(){if(!(konto&&SES))return;visSide("slettside");$("sl_inn").style.display="";$("sl_ferdig").style.display="none";$("sl_t").value="";$("sl_m").textContent=""}
+function slKnapp(){$("sl_k").textContent=$("sl_t").value.trim()?"Send tilbakemelding og behold kontoen":"Nei, behold kontoen"}
+async function beholdKonto(){const t=$("sl_t").value.trim();if(!t)return visKonto();const b=$("sl_k");b.disabled=true;b.textContent="Sender …";
+ const r=await api({a:"tilbakemelding",s:SES,tilb:t});b.disabled=false;
+ if(r.ok){$("sl_m").style.color="#2e7d4f";$("sl_m").textContent="Takk for tilbakemeldingen! Kontoen din er beholdt.";b.disabled=true;setTimeout(()=>{$("sl_m").style.color="";b.disabled=false;visKonto()},1800)}
+ else if(r.utlopt)utloptKonto();else{slKnapp();$("sl_m").textContent=r.melding||"Noe gikk galt. Prøv igjen."}}
+function visSlett(){if(!(konto&&SES))return;visSide("slettside");$("sl_inn").style.display="";$("sl_ferdig").style.display="none";$("sl_t").value="";$("sl_m").textContent="";slKnapp()}
 function kontoHjem(){visSide("home");oppdaterHome()}
 async function lagreProfil(){kmsg("k_m1","Lagrer …");const r=await api({a:"lagreprofil",s:SES,fe:$("k_fe").value.trim(),ref:$("k_ref").value.trim()});
  if(r.utlopt)return utloptKonto();if(!r.ok)return kmsg("k_m1",r.melding||"Noe gikk galt.");konto=r.profil;kmsg("k_m1","Lagret.",true)}
