@@ -144,7 +144,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .flock svg{display:block;margin:0 auto 8px}
 .fnote{font-size:13px;color:#5b6b7a;line-height:1.45;margin-top:10px}
 @media(max-width:900px){.flyt{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;padding-bottom:8px}.fcol{flex:0 0 80%;scroll-snap-align:start}}
-</style>
+.fremdrift{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:10px 0 0;display:none}.fremdrift i{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}</style>
 </head>
 <body>
 
@@ -297,7 +297,8 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <label for="l_e">E-post</label><input class="field" id="l_e" type="email" autocomplete="username" oninput="this.dataset.brukt=1">
    <label for="l_p">Passord</label><input class="field" id="l_p" type="password" autocomplete="current-password" oninput="this.dataset.brukt=1">
    <label class="consent" style="margin:10px 0 0"><input type="checkbox" id="l_h"><span>Husk meg på denne enheten i 30 dager. Bruk ikke dette på en delt datamaskin.</span></label>
-   <div class="ferr" id="e1" role="alert"></div>
+   <div class="fremdrift" id="fd1"><i></i></div>
+  <div class="ferr" id="e1" role="alert"></div>
    <button class="guest" onclick="loggInn()">Logg inn</button>
    <button class="lnk" onclick="visA('a3')">Glemt passord?</button> <button class="lnk" onclick="visA('a0')">Tilbake</button>
   </div>
@@ -458,9 +459,11 @@ async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(i
 document.addEventListener("focusin",e=>{const t=e.target;if(!TS_SITE||!t||!t.id)return;if(/^k_/.test(t.id))tsMount("ts_k");else if(/^j_/.test(t.id))tsMount("ts_j");else if(/^r_/.test(t.id))tsMount("ts_r")});
 function tsOk(id){return !TS_SITE||!!tsTok[id]}
 function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
+function startFremdrift(id){const w=$(id),b=w.firstElementChild,t0=performance.now();w.style.display="block";b.style.transition="none";b.style.width="0";const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;b.style.width=(92*(1-Math.exp(-s/1.6)))+"%"},60);return{w,b,iv}}
+function stoppFremdrift(f,ok){clearInterval(f.iv);if(!ok){f.w.style.display="none";return}f.b.style.transition="width .2s";f.b.style.width="100%";return new Promise(r=>setTimeout(()=>{f.w.style.display="none";r()},220))}
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
- try{const t0=performance.now(),r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json();if(r&&r._t){let m=document.getElementById("tidmaling");if(!m){m=document.createElement("div");m.id="tidmaling";m.style.cssText="position:fixed;bottom:8px;left:8px;right:8px;z-index:99;background:#222;color:#fff;font:13px monospace;padding:8px;border-radius:8px";document.body.appendChild(m)}m.textContent="Innlogging totalt "+Math.round(performance.now()-t0)+" ms. Server: "+r._t}return r}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
+ try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
 function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e){e.value="";delete e.dataset.brukt}});
  document.querySelectorAll(".pwrap").forEach(w=>{const i=w.querySelector("input"),b=w.querySelector("button");if(i&&b&&i.type!=="password")b.click()});
  if($("r_k2"))$("r_k2").style.display="none";if($("r_b"))$("r_b").style.display="";if($("g2"))$("g2").style.display="none";["e1","e2","e3"].forEach(x=>{if($(x))$(x).textContent=""})}
@@ -471,7 +474,7 @@ function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e"
 let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
 function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
- $("e1").textContent="Logger inn …";const r=await api({a:"logg",e,p});if(!r.ok)return $("e1").textContent=r.melding||"Noe gikk galt.";inn(r)}
+ $("e1").textContent="Logger inn …";const fd=startFremdrift("fd1");const r=await api({a:"logg",e,p});if(!r.ok){stoppFremdrift(fd,false);return $("e1").textContent=r.melding||"Noe gikk galt."}await stoppFremdrift(fd,true);inn(r)}
 async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e=$("r_e").value.trim(),p=$("r_p").value;
  if(!f)return $("e2").textContent="Skriv firmanavn.";
  if(!gyldigOrg(o))return $("e2").textContent="Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
