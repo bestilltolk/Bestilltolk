@@ -440,7 +440,7 @@ const QE=QA.concat([
  Object.assign({},Q.find(q=>q.k==="date"),{l:"Ny dato",t:"Ny dato",h:"Skriv dag, måned og år, eller velg et raskt valg."}),
  Object.assign({},Q.find(q=>q.k==="time"),{l:"Nytt tidspunkt",t:"Nytt tidspunkt",h:"Fra og til hvilket klokkeslett? Skriv for eksempel 11:23 og 12:45."})
 ]);
-function openFlow(m){modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
+function openFlow(m){nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
  samme=null;$("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":m==="samme"?"Bestill samme tolk igjen":"Avbestill et oppdrag";
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
@@ -457,7 +457,9 @@ function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnst
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
-let pinget=false;function visA(id){if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
+function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e){e.value="";delete e.dataset.brukt}});
+ if($("r_k2"))$("r_k2").style.display="none";if($("r_b"))$("r_b").style.display="";if($("g2"))$("g2").style.display="none";["e1","e2","e3"].forEach(x=>{if($(x))$(x).textContent=""})}
+let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
 function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const r=await api({a:"logg",e,p});if(!r.ok)return $("e1").textContent=r.melding||"Noe gikk galt.";inn(r)}
@@ -478,7 +480,7 @@ function loggUt(){glemS();location.reload()}
 function tilStart(){location.href=location.pathname}   // ny, ren side: alt som er skrevet og påbegynt nullstilles. Innloggingen beholdes.
 function kmsg(id,t,ok){const e=$(id);e.textContent=t;e.className="ferr"+(ok?" ok":"")}
 function utloptKonto(){glemS();location.reload()}
-function visKonto(){if(!(konto&&SES))return;["home","booking","jobb"].forEach(x=>$(x).style.display="none");$("kontoside").style.display="block";
+function visKonto(){if(!(konto&&SES))return;nullstillAuth();["home","booking","jobb"].forEach(x=>$(x).style.display="none");$("kontoside").style.display="block";
  $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
  let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2","k_m3"].forEach(x=>kmsg(x,""));window.scrollTo(0,0)}
 function kontoHjem(){$("kontoside").style.display="none";$("home").style.display="block";oppdaterHome();window.scrollTo(0,0)}
@@ -549,7 +551,7 @@ function startSamme(data,id,e,t){
  $("auth").style.display="none";$("wizard").style.display="block";
  const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
 const SAMME_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til samme tolk som sist, dersom tolken er tilgjengelig. Er tolken ikke det, spør vi andre kvalifiserte tolker.';
-function goHome(){$("booking").style.display="none";$("home").style.display="block";oppdaterHome();window.scrollTo(0,0)}
+function goHome(){nullstillAuth();$("booking").style.display="none";$("home").style.display="block";oppdaterHome();window.scrollTo(0,0)}
 // ---------- Kontaktskjema ----------
 const kontaktStart=Date.now();
 async function sendKontakt(){
@@ -570,7 +572,7 @@ function jTegn(){$("j_chips").innerHTML=jSprak.map((x,i)=>'<span class="chip">'+
  $("j_chips").querySelectorAll("button").forEach(b=>b.onclick=function(){jSprak.splice(+this.dataset.i,1);jTegn()})}
 const LEDIG=["Hverdager dagtid","Hverdager kveld (17–22)","Natt (22–06)","Helg","Helligdager"];
 let jobbStart=0;
-function openJobb(){$("home").style.display="none";$("jobb").style.display="block";$("j_skjema").style.display="block";$("j_takk").style.display="none";jobbStart=Date.now();window.scrollTo(0,0);
+function openJobb(){nullstillAuth();$("home").style.display="none";$("jobb").style.display="block";$("j_skjema").style.display="block";$("j_takk").style.display="none";jobbStart=Date.now();window.scrollTo(0,0);
  if($("j_s").options.length<2){ALLE_SPRAK.forEach(x=>{const o=document.createElement("option");o.textContent=x;$("j_s").appendChild(o)});}
  if(!$("j_led").children.length)$("j_led").innerHTML=LEDIG.map(x=>'<label class="consent" style="margin:6px 0"><input type="checkbox" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("")}
 function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
