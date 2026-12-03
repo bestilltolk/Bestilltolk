@@ -457,7 +457,7 @@ function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnst
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
-function visA(id){if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
+let pinget=false;function visA(id){if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
 function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const r=await api({a:"logg",e,p});if(!r.ok)return $("e1").textContent=r.melding||"Noe gikk galt.";inn(r)}
@@ -639,7 +639,7 @@ function render(){
   const el=document.createElement(q.type==="textarea"?"textarea":"input");if(q.type==="textarea")el.rows=4;else el.type=q.type;
   el.className="field";el.id="cur";el.setAttribute("aria-label",q.t);if(q.p)el.placeholder=q.p;el.value=vals[q.k]||"";
   const sg=q.sug&&konto?konto[q.sug]||[]:[];
-  if(q.sug&&konto){$("hint").textContent=q.sug==="navn"?"Velg navnet ditt fra forslagene under eller skriv navnet ditt dersom det er første gang du bestiller. Programmet husker deg til neste gang 😊":"Velg nummeret fra forslagene under eller skriv et nytt. Programmet husker det til neste gang 😊";
+  if(q.sug&&konto){$("hint").textContent=q.sug==="navn"?"Velg navnet ditt fra forslagene under eller skriv navnet ditt dersom det er første gang du bestiller. Programmet husker deg til neste gang 😊":"Velg nummeret fra forslagene under eller skriv et nytt. Programmet husker det til neste gang.";
    if(sg.length){const g=document.createElement("div");g.className="opts sug";
     sg.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="opt"+(t===vals[q.k]?" sel":"");b.textContent=t;b.onclick=()=>{el.value=t;setTimeout(next,150)};g.appendChild(b)});
     a.appendChild(g);el.placeholder=q.sug==="navn"?"Eller skriv et nytt navn":"Eller skriv et nytt nummer"}}
