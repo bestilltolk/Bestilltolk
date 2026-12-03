@@ -105,7 +105,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .opt:disabled{color:#98a5b1;background:#f8fafb;cursor:not-allowed}
 .opt small{display:block;color:#98a5b1;font-size:12px}
 .dt{display:flex;gap:10px}.dt .field{text-align:center}
-.heart{color:#d62839;font-size:17px}.star{color:#f2b705;font-size:17px}.vlenke{color:#1a5fb4;text-decoration:underline;cursor:pointer}.vlenke:hover{color:#174b70}
+.heart{color:#d62839;font-size:17px}.star{color:#f2b705;font-size:17px}dialog.vdlg{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 32px);max-height:85vh;box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--ink)}dialog.vdlg::backdrop{background:rgba(20,35,50,.55)}.vdlg .vin{padding:24px 26px;overflow:auto;max-height:calc(85vh - 80px)}.vdlg h2{margin:0 0 6px}.vdlg ul{padding-left:20px;line-height:1.6;font-size:15px}.vdlg .vb{padding:14px 26px;border-top:1px solid var(--line);text-align:right}.vlenke{color:#1a5fb4;text-decoration:underline;cursor:pointer}.vlenke:hover{color:#174b70}
 .note2{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px;color:#46586a;margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{padding:7px 13px;border:1px solid #cfd8e0;border-radius:20px;background:#fff;font-size:14px;color:var(--ink)}
@@ -364,7 +364,7 @@ const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk
 const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],["Marokkansk","Marokko, Algerie, Tunisia"]],Somali:[["Maxaatiri","Standard somali"],["Maay","Af-Maay, sør i Somalia"]],Persisk:[["Dari","Afghansk persisk"],["Farsi","Iransk persisk"]],Kurdisk:[["Sorani","Irak og Iran"],["Kurmanji","Tyrkia og Syria"]]};
 const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
 const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
-const FAV_NOTE='Vi sender forespørselen først til tolkene du markerte som <b>favoritttolker</b> <span class="heart">&#9829;</span> før, og til tolkene du har gitt <b>best vurdering</b> <span class="star">&#9733;</span>. Er ingen av dem ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned.<br>Du markerer en tolk som favoritt og gir din vurdering i e-posten du får etter at oppdraget er utført.';
+const FAV_NOTE='Vi sender forespørselen først til tolkene du har markert som <b>favoritttolker</b> <span class="heart">&#9829;</span> og til tolkene du har gitt <b>best vurdering</b> <span class="star">&#9733;</span>. Er ingen av dem ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned.<br>Du markerer en tolk som favoritt og gir din vurdering i e-posten du får etter at oppdraget er utført.';
 const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking",LV1="Jeg legger inn videolenken nå",LV2="Jeg sender videolenken senere",LV3="Jeg trenger hjelp: Tolkeekspert lager videolenken for meg";
 function ifnoneTekst(v){const m=v.time?toMin(v.time.slice(6))-toMin(v.time.slice(0,5)):0,mx=m>0?Math.round((bill(m)+120)/60*PRIS):0;
  return "Vi spør først tolker i nærheten (ca. 30 minutters reise). Fremmøte er minimum 2 timer (1 time tolking + 1 time reise) til "+PRIS+" kr per time eks. mva. «Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+". Vi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
@@ -432,6 +432,8 @@ async function startTest(){stoppTest();const m=$("tmsg");m.textContent="";
   const l=()=>{an.getByteTimeDomainData(d);let mx=0;for(const b of d)mx=Math.max(mx,Math.abs(b-128));$("tniva").style.width=Math.min(100,mx*2.2)+"%";tRaf=requestAnimationFrame(l)};l()}catch(x){}}
 function visVilkar(){const e=$("vilkar");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}
 if(location.hash==="#vilkar")visVilkar();
+function vilkarDialog(){let d=$("vdlg");if(!d){d=document.createElement("dialog");d.id="vdlg";d.className="vdlg";d.innerHTML='<div class="vin"><h2>Vilkår</h2><p class="hint">Dette gjelder når du bestiller tolk hos oss.</p><ul>'+vilkarHtml()+'</ul></div><div class="vb"><button type="button" class="outline" id="vlukk">Lukk</button></div>';document.body.appendChild(d);$("vlukk").onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+ if(d.showModal)d.showModal();else visVilkar()}
 function skjulVilkar(){$("vilkar").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
 const vilkarHtml=()=>VILKAR.map(v=>"<li>"+v+"</li>").join("");
 const gyldigOrg=s=>{const d=String(s).replace(/\D/g,"");if(d.length!==9)return false;const w=[3,2,7,6,5,4,3,2];let t=0;for(let i=0;i<8;i++)t+=+d[i]*w[i];let k=11-t%11;if(k===11)k=0;return k!==10&&k===+d[8]};
@@ -805,7 +807,7 @@ function summary(){
  (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+(vals.method==="Fremmøtetolking"?' pluss reisetid (minimum 1 time), altså minimum '+fmtM(bill(m)+60)+'.':'.')+'</div>':"")+
  prisBoks()+
  '<div class="note2">'+(samme?SAMME_NOTE:FAV_NOTE)+'</div>'+
- '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar <a class="vlenke" href="./#vilkar" target="_blank" rel="noopener">vilkårene</a>, og at opplysningene brukes til å formidle tolk.</span></label>'+
+ '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar <a class="vlenke" href="./#vilkar" onclick="vilkarDialog();return false">vilkårene</a>, og at opplysningene brukes til å formidle tolk.</span></label>'+
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
  '<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>'+
  (TS_SITE&&!(konto&&SES)&&!(samme&&samme.t)?'<div id="ts_b" style="margin:12px 0"></div>':'')+
