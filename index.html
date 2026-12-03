@@ -29,6 +29,27 @@ section.info{padding:64px 8%;text-align:center}
 .tile{padding:26px;width:260px;border:1px solid var(--line);border-radius:10px;text-align:left}
 .tile h3{margin:0 0 8px;font-size:18px}
 .tile p{margin:0;font-size:15px}
+.tile{transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 1px 2px rgba(25,48,71,.05),0 10px 26px rgba(25,48,71,.06)}.tile:hover{transform:translateY(-3px);border-color:#b9d3e6;box-shadow:0 14px 32px rgba(25,48,71,.12)}
+.ti{width:46px;height:46px;border-radius:12px;background:#e6f1f9;display:flex;align-items:center;justify-content:center;margin-bottom:14px}.ti svg{width:24px;height:24px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:radial-gradient(ellipse at 50% 0,#e4f0f9 0,var(--soft) 62%)}.hero h1{letter-spacing:-.8px;font-weight:700}
+section.info{padding:84px 8%}.info h2{font-size:31px;letter-spacing:-.4px}.info p{line-height:1.65}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+@media(max-width:700px){section.info{padding:60px 6%}}
+.burger{display:none;background:none;border:0;padding:10px;cursor:pointer}.burger span{display:block;width:22px;height:2px;background:var(--blue);margin:5px 0;border-radius:2px}
+.cap{font-size:13px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin:34px 0 12px}
+.ic{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.ic button{width:170px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 8px 22px rgba(25,48,71,.07);transition:transform .2s,border-color .2s;cursor:pointer}.ic button:hover{transform:translateY(-3px);border-color:#b9d3e6}.ic svg{display:block;margin:0 auto 8px;width:36px;height:36px;padding:8px;border-radius:50%;background:#e6f1f9;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:40px 8%;border-bottom:1px solid var(--line)}.trust div{flex:1 1 230px;max-width:300px;text-align:center}.trust svg{width:68px;height:68px;padding:17px;border-radius:50%;background:#e6f1f9;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 12px}.trust b{display:block;font-size:16px}.trust span{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.ic button{transition:none}.ic button:hover{transform:none}}
+@media(max-width:700px){header{position:relative}.logo{font-size:20px}.logo svg{width:26px;height:26px}.burger{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 5% 14px;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(25,48,71,.1);z-index:20}nav.open{display:flex}nav a{font-size:16px;padding:13px 0;border-bottom:1px solid var(--line)}nav a:last-child{border:0;color:var(--blue);font-weight:600}.hero{padding:56px 20px 64px}.ic button{width:calc(50% - 6px);max-width:200px}}
+.lead{color:var(--mut)!important;margin-bottom:30px!important}
+.steps{display:flex;align-items:flex-start;justify-content:center;gap:10px;max-width:960px;margin:0 auto}.st{flex:1;max-width:270px}.st h3{margin:14px 0 6px;font-size:18px}.st p{margin:0;font-size:15px}.n{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:20px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px #e6f1f9}.line{flex:0 0 60px;height:2px;margin-top:24px;background:repeating-linear-gradient(90deg,#9cc3de 0 6px,transparent 6px 12px)}
+.wg{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;max-width:960px;margin:0 auto}.w{flex:1 1 250px;max-width:300px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 26px rgba(25,48,71,.06);text-align:left}.w svg{width:46px;height:46px;padding:11px;border-radius:12px;background:#e6f1f9;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.w h3{margin:14px 0 6px}.w p{margin:0;font-size:15px}
+.chipsr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:760px;margin:0 auto}.chipsr span{background:#fff;border:1px solid #c5d6e3;color:var(--blue);padding:9px 18px;border-radius:999px;font-weight:600;font-size:15px}.chipsr .more{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fq{max-width:680px;margin:0 auto;text-align:left}.fq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}.fq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}.fq summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}.fq details[open] summary::after{content:"–"}.fq p{margin:10px 0 0;color:#46586a;max-width:none}
+.jobb{background:linear-gradient(135deg,#123c5a,#1d618c);color:#fff;padding:56px 8%!important}.jb{display:flex;align-items:center;justify-content:space-between;gap:30px;max-width:900px;margin:0 auto;text-align:left}.jobb h2{margin:0 0 8px;color:#fff}.jobb p{color:#d6e6f2!important;margin:0!important;max-width:520px}.primary.light{background:#fff;color:var(--blue);white-space:nowrap}.primary.light:hover{background:#eaf3fa}
+footer.ft{text-align:left;padding:44px 8%}.fg{display:flex;gap:40px;flex-wrap:wrap;max-width:960px;margin:0 auto}.fg>div{flex:1 1 220px;line-height:1.8;color:#c9d7e3}.fg b{color:#fff}.fg a{color:#9fd0f0}
+.stickycta{display:none}
+@media(max-width:700px){.steps{flex-direction:column;align-items:center}.line{width:2px;height:26px;flex:none;margin:0;background:repeating-linear-gradient(180deg,#9cc3de 0 6px,transparent 6px 12px)}.jb{flex-direction:column;text-align:center}.stickycta{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:600;box-shadow:0 10px 28px rgba(16,42,61,.35)}footer.ft{padding-bottom:90px}}
 footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;font-size:14px}
 
 #booking{display:none;min-height:100vh}
@@ -97,7 +118,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .consent input{margin-top:4px;width:18px;height:18px}
 .done{text-align:center;padding-top:30px}
 .done h2{font-size:28px;margin:12px 0}
-@media(max-width:700px){header{padding:0 5%}nav{gap:14px}nav a{font-size:13px}.hero{padding:76px 20px}.q{font-size:25px}.row b{display:block}}
+@media(max-width:700px){header{padding:0 5%}.q{font-size:25px}.row b{display:block}}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .opt{padding:16px;border:1px solid #cfd8e0;border-radius:10px;background:#fff;text-align:left;color:var(--ink);font-size:16px}
 .opt:hover:not(:disabled){border-color:var(--blue)}
@@ -151,24 +172,49 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <div id="home">
 <header>
  <div class="logo" onclick="tilStart()" style="cursor:pointer" title="Til forsiden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
- <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
+ <button class="burger" aria-label="Meny" aria-expanded="false" onclick="var n=document.querySelector('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button><nav onclick="this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded',false)"><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
 </header>
 <div id="homebar" role="status"></div>
 <div class="hero">
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
  <p>Enkel tolkebestilling, tilpasset deg.</p>
  <button class="primary" onclick="openFlow('bestill')">Bestill tolk</button>
- <div class="alt"><button class="outline" onclick="openFlow('samme')">Bestill samme tolk igjen</button><button class="outline" onclick="openFlow('endre')">Endre et oppdrag</button><button class="outline" onclick="openFlow('avbestill')">Avbestill et oppdrag</button></div>
+ <div class="cap">Allerede kunde?</div>
+ <div class="ic">
+  <button onclick="openFlow('samme')"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.2-2.2A5 5 0 1 0 17 13"/></svg>Bestill samme tolk igjen</button>
+  <button onclick="openFlow('endre')"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Endre et oppdrag</button>
+  <button onclick="openFlow('avbestill')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7"/></svg>Avbestill et oppdrag</button>
+ </div>
 </div>
+<div class="trust">
+ <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Kun kvalifiserte tolker</b><span>Fra Nasjonalt tolkeregister</span></div>
+ <div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Bygget på kundenes tilbakemeldinger</b><span>Enkelt skjema, få steg</span></div>
+ <div><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Taushetsplikt og personvern</b><span>Minimal lagring av opplysninger</span></div>
+</div>
+<section class="info how" id="slik"><h2>Slik fungerer det</h2><p class="lead">Tre enkle steg, uten å måtte ringe rundt.</p>
+<div class="steps"><div class="st"><span class="n">1</span><h3>Fyll ut skjemaet</h3><p>Velg språk, tidspunkt og type tolking. Du kan bestille som gjest.</p></div><div class="line"></div>
+<div class="st"><span class="n">2</span><h3>Vi finner en tolk</h3><p>Forespørselen går til kvalifiserte tolker, favoritttolkene dine først.</p></div><div class="line"></div>
+<div class="st"><span class="n">3</span><h3>Du får bekreftelse</h3><p>Bekreftelsen kommer på e-post så snart en tolk har takket ja.</p></div></div></section>
 <section class="info" id="tjenester">
  <h2>Våre tolketjenester</h2>
  <div class="cards">
-  <div class="tile"><h3>Telefontolking</h3><p>Rask og fleksibel tolking på telefon.</p></div>
-  <div class="tile"><h3>Skjermtolking</h3><p>Tolk på video når du ikke kan møte opp.</p></div>
-  <div class="tile"><h3>Fremmøtetolking</h3><p>Tolk fysisk til stede.</p></div>
+  <div class="tile"><div class="ti"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4.2-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3z"/></svg></div><h3>Telefontolking</h3><p>Rask og fleksibel tolking på telefon.</p></div>
+  <div class="tile"><div class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Skjermtolking</h3><p>Tolk på video når du ikke kan møte opp.</p></div>
+  <div class="tile"><div class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg></div><h3>Fremmøtetolking</h3><p>Tolk fysisk til stede.</p></div>
  </div>
 </section>
-<section class="info" id="om" style="background:var(--soft)">
+<section class="info who" id="hvem" style="background:var(--soft)"><h2>Hvem vi hjelper</h2><p class="lead">Tolking der språk ellers står i veien.</p>
+<div class="wg"><div class="w"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.500-7 10-7 10z"/></svg><h3>Helse</h3><p>Legekontor, tannklinikker og andre helsetjenester.</p></div>
+<div class="w"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 19v-6M15 19v-6M3 19h18"/></svg><h3>Offentlig sektor</h3><p>Kommuner, skoler, barnehager og andre offentlige virksomheter.</p></div>
+<div class="w"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></svg><h3>Næringsliv</h3><p>Møter og samtaler hvor begge parter skal forstå hverandre.</p></div></div></section>
+<section class="info spr" id="sprak"><h2>Språk vi formidler</h2><p class="lead">Eksempler. Finner du ikke språket ditt, spør oss.</p>
+<div class="chipsr"><span>Arabisk</span><span>Somali</span><span>Tigrinja</span><span>Persisk</span><span>Kurdisk</span><span>Ukrainsk</span><span>Polsk</span><span>Engelsk</span><span>Tyrkisk</span><span>Russisk</span><span class="more">+ mange flere</span></div></section>
+<section class="info faq" id="faq" style="background:var(--soft)"><h2>Vanlige spørsmål</h2>
+<div class="fq"><details><summary>Må jeg opprette konto?</summary><p>Nei, du kan bestille som gjest. Med konto slipper du å fylle ut det samme hver gang.</p></details>
+<details><summary>Kan jeg velge en tolk jeg har brukt før?</summary><p>Ja. Marker tolken som favoritt, så sender vi forespørselen til favorittene dine først.</p></details>
+<details><summary>Hvordan endrer eller avbestiller jeg?</summary><p>Bruk «Endre et oppdrag» eller «Avbestill et oppdrag» øverst på forsiden.</p></details>
+<details><summary>Hva skjer med opplysningene mine?</summary><p>De brukes bare til å formidle tolk, og lagres ikke lenger enn nødvendig.</p></details></div></section>
+<section class="info" id="om">
  <h2>Om Tolkeekspert</h2>
  <p>Vi formidler tolketjenester til helsevesen, offentlig sektor og næringsliv. Du fyller ut ett enkelt skjema, så finner vi en tolk som snakker språket du trenger.</p>
 </section>
@@ -188,12 +234,10 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  <ul class="vilk" id="vilkarliste"></ul>
  <p><button class="outline" onclick="skjulVilkar()">Lukk</button></p>
 </section>
-<section class="info" id="jobbinfo">
- <h2>Jobb som tolk hos Tolkeekspert</h2>
- <p>Er du tolk i Nasjonalt tolkeregister? Vi trenger flere dyktige tolker. Oppdragene kommer som en forespørsel på e-post, og du velger selv hvilke du tar.</p>
- <p><button class="outline" onclick="openJobb()">Jeg er interessert</button></p>
-</section>
-<section class="info" id="kontakt" style="background:var(--soft)">
+<section class="info jobb" id="jobbinfo"><div class="jb"><div><h2>Gi andre en stemme</h2><p>Hver dag står mennesker i viktige samtaler uten ordene de trenger, hos legen, på skolen eller i møte med det offentlige. Som tolk sørger du for at de blir hørt og forstått.</p><p style="margin-top:10px!important">Vi søker deg som kan norsk og et annet språk godt, og som møter andre med ro og respekt. Vi samarbeider med tolker i Nasjonalt tolkeregister. Oppdragene kommer som en forespørsel på e-post, og du velger selv hvilke du tar.</p></div><button class="primary light" onclick="openJobb()">Jeg vil bli tolk</button></div></section>
+
+
+<section class="info" id="kontakt" >
  <h2>Kontakt oss</h2>
  <p>Spørsmål om tjenestene eller en bestilling? Send oss en melding, så svarer vi deg på e-post.</p>
  <div class="kf" id="k_skjema">
@@ -213,10 +257,8 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <p>Vi svarer deg på e-post så snart som mulig.</p>
  </div>
 </section>
-<footer>
- Tolkeekspert &nbsp;|&nbsp; Org.nr. 836 686 462 &nbsp;|&nbsp; Fredrikstad<br>
- Opplysningene du oppgir brukes bare til å formidle tolk, og lagres ikke lenger enn nødvendig.
-</footer>
+<footer class="ft"><div class="fg"><div><b>Tolkeekspert</b><br>Org.nr. 836 686 462<br>Fredrikstad</div><div><b>Snarveier</b><br><a href="#slik">Slik fungerer det</a><br><a href="#faq">Vanlige spørsmål</a><br><a href="#kontakt">Kontakt</a></div><div><b>Personvern</b><br>Opplysningene brukes bare til å formidle tolk, og lagres ikke lenger enn nødvendig.<br><a href="#" onclick="visVilkar();return false">Vilkår</a></div></div></footer>
+<button class="stickycta" onclick="openFlow('bestill')">Bestill tolk</button>
 </div>
 
 <div id="jobb" style="display:none">
