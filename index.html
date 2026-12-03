@@ -46,6 +46,17 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .auth button.lnk,.bookhead button.lnk{width:auto;border:0;background:none;color:var(--blue);text-decoration:underline;padding:6px;margin:0;font-size:14px}
 .auth .ferr{color:var(--err);font-size:14px;min-height:22px;margin:8px 0;text-align:left}
 #who{margin-left:14px}
+#kontolinje,#homebar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 5%;background:#eef4f9;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+#kontolinje .kl-act,#homebar .kl-act{display:flex;align-items:center;gap:4px}
+#kontolinje .kl-dot,#homebar .kl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e5b;margin-right:8px}
+.kbox{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;background:#fff}
+.kbox h2{font-size:17px;margin:0 0 6px}
+.kbox p{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.kbox .ok{color:#2e7d4f}
+.kdet{margin:8px 0 18px;font-size:14px;color:#7b8a98}
+.kdet summary{cursor:pointer;padding:6px 0}
+.auth button.slett{width:auto;color:#b3362d;border-color:#e3c3bf;padding:10px 16px;font-size:14px}
+#kontolinje button.lnk,#homebar button.lnk{width:auto;border:0;background:none;color:var(--blue);text-decoration:underline;padding:4px 8px;margin:0;font-size:14px;cursor:pointer}
 .sug{margin-bottom:14px}
 
 #wizard{display:none}
@@ -136,8 +147,9 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 <div id="home">
 <header>
  <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
- <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a></nav>
+ <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
 </header>
+<div id="homebar" role="status"></div>
 <div class="hero">
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
  <p>Enkel tolkebestilling, tilpasset deg.</p>
@@ -231,8 +243,39 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
  </div>
 </div>
 
+<div id="kontoside" style="display:none">
+ <div class="bookhead"><button class="logo" onclick="kontoHjem()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
+ <div class="auth" style="max-width:560px;text-align:left">
+  <h1>Min konto</h1>
+  <div class="kbox"><h2>Kontoopplysninger</h2><p id="k_info"></p></div>
+  <div class="kbox"><h2>Fakturaopplysninger</h2><p>Fylles ut for deg i neste bestilling.</p>
+   <label for="k_fe">Faktura-e-post</label><input class="field" id="k_fe" type="email" autocomplete="off">
+   <label for="k_ref">Referanse</label><input class="field" id="k_ref" autocomplete="off">
+   <div class="ferr" id="k_m1" role="alert"></div>
+   <button class="guest" onclick="lagreProfil()">Lagre</button></div>
+  <div class="kbox"><h2>Passord</h2>
+   <label for="k_pg">Nåværende passord</label><input class="field" id="k_pg" type="password" autocomplete="current-password">
+   <label for="k_pn">Nytt passord (minst 8 tegn)</label><input class="field" id="k_pn" type="password" autocomplete="new-password">
+   <label for="k_pn2">Gjenta nytt passord</label><input class="field" id="k_pn2" type="password" autocomplete="new-password">
+   <div class="ferr" id="k_m2" role="alert"></div>
+   <button class="guest" onclick="endrePw()">Endre passord</button></div>
+  <div class="kbox"><h2>Innlogging</h2>
+   <label class="consent" style="margin:6px 0 0"><input type="checkbox" id="k_husk" onchange="setHusk(this.checked)"><span>Husk meg på denne enheten i 30 dager</span></label>
+   <p>Er dette avkrysset, blir du ikke logget ut automatisk. Bruk det ikke på en delt datamaskin. Ellers logges du ut etter 30 minutter uten aktivitet, eller når du lukker nettleseren.</p>
+   <button onclick="loggUt()">Logg ut</button></div>
+  <div class="kbox"><h2>Lagrede navn og telefonnumre</h2><p>Vi husker kontaktpersoner og telefonnumre du har brukt i bestillinger, for å foreslå dem neste gang.</p>
+   <div class="ferr" id="k_m3" role="alert"></div>
+   <button onclick="rensHistorikk()">Fjern lagrede navn og telefonnumre</button></div>
+  <details class="kdet"><summary>Flere valg</summary>
+   <p>Sletter kontoen og alt vi har lagret på den. Bestillinger du allerede har sendt, påvirkes ikke.</p>
+   <button class="slett" onclick="slettKonto()">Slett konto</button></details>
+  <button class="lnk" onclick="kontoHjem()">Tilbake</button>
+ </div>
+</div>
+
 <div id="booking">
  <div class="bookhead"><button class="logo" onclick="goHome()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span id="headlabel">Bestill tolk</span><span id="who"></span></div></div>
+ <div id="kontolinje" role="status"></div>
 
  <div id="auth" class="auth">
   <div id="a0">
@@ -242,13 +285,14 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
    <button onclick="visA('a2')">Opprett konto</button>
    <button class="guest" onclick="startGuest()">Fortsett som gjest</button>
    <div class="note">Du trenger ikke konto for å bestille tolk.</div>
+   <div class="note" id="utmld" style="display:none;color:#b3362d;margin-top:10px">Du ble logget ut etter 30 minutter uten aktivitet.</div>
   </div>
   <div id="a9" style="display:none"><h1>Logger inn …</h1></div>
   <div id="a1" style="display:none">
    <h1>Logg inn</h1>
    <label for="l_e">E-post</label><input class="field" id="l_e" type="email" autocomplete="username">
    <label for="l_p">Passord</label><input class="field" id="l_p" type="password" autocomplete="current-password">
-   <label class="consent" style="margin:10px 0 0"><input type="checkbox" id="l_h" checked><span>Husk meg på denne enheten i 30 dager. Fjern haken på delt datamaskin.</span></label>
+   <label class="consent" style="margin:10px 0 0"><input type="checkbox" id="l_h"><span>Husk meg på denne enheten i 30 dager. Bruk ikke dette på en delt datamaskin.</span></label>
    <div class="ferr" id="e1" role="alert"></div>
    <button class="guest" onclick="loggInn()">Logg inn</button>
    <button class="lnk" onclick="visA('a3')">Glemt passord?</button> <button class="lnk" onclick="visA('a0')">Tilbake</button>
@@ -413,7 +457,7 @@ function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnst
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
-function visA(id){["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
+function visA(id){if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
 function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const r=await api({a:"logg",e,p});if(!r.ok)return $("e1").textContent=r.melding||"Noe gikk galt.";inn(r)}
@@ -426,18 +470,38 @@ async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e
  if(!tsOk("ts_r"))return $("e2").textContent="Vent til sikkerhetssjekken er ferdig, og prøv igjen.";
  $("e2").textContent="Sender kode …";const r=await api({a:"registrer",_ts:tsTok.ts_r,e,p,firma:f,org:o,_h:$("r_h").value});if(!r.ok){tsReset("ts_r");return $("e2").textContent=r.melding||"Noe gikk galt."}
  $("r_b").style.display="none";$("r_k2").style.display="block";$("e2").textContent="Vi har sendt en kode til "+e+". Skriv den inn under.";$("r_k").focus()}
-async function bekreft(){husk=true;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";inn(r)}
+async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";inn(r)}
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
  $("e3").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("e3").textContent="Hvis adressen har en konto, har vi sendt en kode på e-post."}
 async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
 function loggUt(){glemS();location.reload()}
+function kmsg(id,t,ok){const e=$(id);e.textContent=t;e.className="ferr"+(ok?" ok":"")}
+function utloptKonto(){glemS();location.reload()}
+function visKonto(){if(!(konto&&SES))return;["home","booking","jobb"].forEach(x=>$(x).style.display="none");$("kontoside").style.display="block";
+ $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
+ let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2","k_m3"].forEach(x=>kmsg(x,""));window.scrollTo(0,0)}
+function kontoHjem(){$("kontoside").style.display="none";$("home").style.display="block";oppdaterHome();window.scrollTo(0,0)}
+async function lagreProfil(){kmsg("k_m1","Lagrer …");const r=await api({a:"lagreprofil",s:SES,fe:$("k_fe").value.trim(),ref:$("k_ref").value.trim()});
+ if(r.utlopt)return utloptKonto();if(!r.ok)return kmsg("k_m1",r.melding||"Noe gikk galt.");konto=r.profil;kmsg("k_m1","Lagret.",true)}
+async function endrePw(){const g=$("k_pg").value,n=$("k_pn").value,n2=$("k_pn2").value;
+ if(!g||!n)return kmsg("k_m2","Fyll ut nåværende og nytt passord.");if(n.length<8)return kmsg("k_m2","Det nye passordet må ha minst 8 tegn.");
+ if(n!==n2)return kmsg("k_m2","Passordene er ikke like. Skriv det samme nye passordet i begge feltene.");
+ kmsg("k_m2","Lagrer …");const r=await api({a:"endrepw",s:SES,gammel:g,ny:n});if(r.utlopt)return utloptKonto();
+ if(!r.ok)return kmsg("k_m2",r.melding||"Noe gikk galt.");["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");kmsg("k_m2","Passordet er endret.",true)}
+function setHusk(v){husk=v;lagreS(SES);try{(v?sessionStorage:localStorage).removeItem("bt_s")}catch(e){}}
+async function rensHistorikk(){if(!confirm("Fjerne lagrede kontaktpersoner og telefonnumre? Du må skrive dem inn på nytt i neste bestilling."))return;
+ const r=await api({a:"rens",s:SES});if(r.utlopt)return utloptKonto();kmsg("k_m3",r.ok?"Fjernet.":(r.melding||"Noe gikk galt."),!!r.ok)}
+(async()=>{const s0=hentS();if(!s0)return;const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome()}else if(r&&r.utlopt)glemS()})();
+const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
+setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
+ if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();location.reload()}},30000);
 async function slettKonto(){if(!confirm("Slette kontoen din? Lagrede opplysninger fjernes. Bestillinger du allerede har sendt, påvirkes ikke."))return;
  const r=await api({a:"slett",s:SES});if(r.ok){glemS();location.reload()}else alert(r.melding||"Noe gikk galt.")}
 function startKonto(){vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe,reference:konto.ref};
  Object.keys(m).forEach(k=>{if(m[k])vals[k]=m[k]});
- $("who").innerHTML=esc(konto.firma)+' · <button class="lnk" onclick="loggUt()">Logg ut</button><button class="lnk" onclick="slettKonto()">Slett konto</button>';
+ $("who").innerHTML="";
  startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
- $("headlabel").textContent="Bestill tolk";$("auth").style.display="none";$("wizard").style.display="block";render()}
+ $("headlabel").textContent="Bestill tolk";$("auth").style.display="none";$("wizard").style.display="block";render();kontolinje()}
 function ferdig(t,x){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
  s.innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">&#10003;</div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p><button class="primary" onclick="location.reload()">Til forsiden</button></div>';
  document.querySelector(".layout").style.display="block";$("stack").style.display="none"}
@@ -484,7 +548,7 @@ function startSamme(data,id,e,t){
  $("auth").style.display="none";$("wizard").style.display="block";
  const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
 const SAMME_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til samme tolk som sist, dersom tolken er tilgjengelig. Er tolken ikke det, spør vi andre kvalifiserte tolker.';
-function goHome(){$("booking").style.display="none";$("home").style.display="block"}
+function goHome(){$("booking").style.display="none";$("home").style.display="block";oppdaterHome();window.scrollTo(0,0)}
 // ---------- Kontaktskjema ----------
 const kontaktStart=Date.now();
 async function sendKontakt(){
@@ -522,7 +586,15 @@ async function sendJobb(){
  if(r.ok){$("j_skjema").style.display="none";$("j_takk").style.display="block";window.scrollTo(0,0)}
  else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
-function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render()}
+function startGuest(){startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render();kontolinje()}
+function radHtml(){return '<span><span class="kl-dot"></span>Innlogget som <b>'+esc(konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span>'}
+function kontolinje(){const b=$("kontolinje");if(modus!=="bestill"||$("wizard").style.display==="none"){b.style.display="none";return}
+ b.style.display="flex";
+ if(konto&&SES)b.innerHTML=radHtml();
+ else b.innerHTML='<span>Du bestiller som gjest.</span><span class="kl-act"><button class="lnk" onclick="tilInnlogging()">Logg inn eller opprett konto</button></span>'}
+function oppdaterHome(){const h=$("homebar"),n=$("navlogin");if(konto&&SES){h.innerHTML=radHtml();h.style.display="flex";n.style.display="none"}else{h.style.display="none";n.style.display=""}}
+function openLogin(){openFlow("bestill");visA("a1")}
+function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
 function render(){
  const L=act();let q=L[i];
