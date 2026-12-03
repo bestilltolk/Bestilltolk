@@ -146,7 +146,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 
 <div id="home">
 <header>
- <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
+ <div class="logo" onclick="tilStart()" style="cursor:pointer" title="Til forsiden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
  <nav><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
 </header>
 <div id="homebar" role="status"></div>
@@ -216,7 +216,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 </div>
 
 <div id="jobb" style="display:none">
- <div class="bookhead"><button class="logo" onclick="jobbHjem()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Jobb som tolk</span></div></div>
+ <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Jobb som tolk</span></div></div>
  <div class="auth" style="max-width:560px;text-align:left" id="j_skjema">
   <h1 style="font-size:28px">Er du interessert i å jobbe som tolk hos Tolkeekspert?</h1>
   <p>Så hyggelig at du er interessert i å jobbe som tolk hos Tolkeekspert! Fyll ut skjemaet, så tar vi kontakt med deg hvis vi får behov for en ny tolk i språket ditt. Du forplikter deg ikke til noe.</p>
@@ -244,7 +244,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 </div>
 
 <div id="kontoside" style="display:none">
- <div class="bookhead"><button class="logo" onclick="kontoHjem()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
+ <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
  <div class="auth" style="max-width:560px;text-align:left">
   <h1>Min konto</h1>
   <div class="kbox"><h2>Kontoopplysninger</h2><p id="k_info"></p></div>
@@ -274,7 +274,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 </div>
 
 <div id="booking">
- <div class="bookhead"><button class="logo" onclick="goHome()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span id="headlabel">Bestill tolk</span><span id="who"></span></div></div>
+ <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span id="headlabel">Bestill tolk</span><span id="who"></span></div></div>
  <div id="kontolinje" role="status"></div>
 
  <div id="auth" class="auth">
@@ -290,8 +290,8 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
   <div id="a9" style="display:none"><h1>Logger inn …</h1></div>
   <div id="a1" style="display:none">
    <h1>Logg inn</h1>
-   <label for="l_e">E-post</label><input class="field" id="l_e" type="email" autocomplete="username">
-   <label for="l_p">Passord</label><input class="field" id="l_p" type="password" autocomplete="current-password">
+   <label for="l_e">E-post</label><input class="field" id="l_e" type="email" autocomplete="username" oninput="this.dataset.brukt=1">
+   <label for="l_p">Passord</label><input class="field" id="l_p" type="password" autocomplete="current-password" oninput="this.dataset.brukt=1">
    <label class="consent" style="margin:10px 0 0"><input type="checkbox" id="l_h"><span>Husk meg på denne enheten i 30 dager. Bruk ikke dette på en delt datamaskin.</span></label>
    <div class="ferr" id="e1" role="alert"></div>
    <button class="guest" onclick="loggInn()">Logg inn</button>
@@ -457,7 +457,7 @@ function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnst
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
-let pinget=false;function visA(id){if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
+let pinget=false;function visA(id){if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
 function inn(r){SES=r.s;lagreS(SES);konto=r.profil;startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const r=await api({a:"logg",e,p});if(!r.ok)return $("e1").textContent=r.melding||"Noe gikk galt.";inn(r)}
@@ -475,6 +475,7 @@ async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textCo
  $("e3").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("e3").textContent="Hvis adressen har en konto, har vi sendt en kode på e-post."}
 async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
 function loggUt(){glemS();location.reload()}
+function tilStart(){location.href=location.pathname}   // ny, ren side: alt som er skrevet og påbegynt nullstilles. Innloggingen beholdes.
 function kmsg(id,t,ok){const e=$(id);e.textContent=t;e.className="ferr"+(ok?" ok":"")}
 function utloptKonto(){glemS();location.reload()}
 function visKonto(){if(!(konto&&SES))return;["home","booking","jobb"].forEach(x=>$(x).style.display="none");$("kontoside").style.display="block";
