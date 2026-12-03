@@ -105,7 +105,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .opt:disabled{color:#98a5b1;background:#f8fafb;cursor:not-allowed}
 .opt small{display:block;color:#98a5b1;font-size:12px}
 .dt{display:flex;gap:10px}.dt .field{text-align:center}
-.heart{color:#d62839;font-size:17px}
+.heart{color:#d62839;font-size:17px}.star{color:#f2b705;font-size:17px}.vlenke{color:#1a5fb4;text-decoration:underline;cursor:pointer}.vlenke:hover{color:#174b70}
 .note2{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px;color:#46586a;margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{padding:7px 13px;border:1px solid #cfd8e0;border-radius:20px;background:#fff;font-size:14px;color:var(--ink)}
@@ -364,7 +364,7 @@ const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk
 const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],["Marokkansk","Marokko, Algerie, Tunisia"]],Somali:[["Maxaatiri","Standard somali"],["Maay","Af-Maay, sør i Somalia"]],Persisk:[["Dari","Afghansk persisk"],["Farsi","Iransk persisk"]],Kurdisk:[["Sorani","Irak og Iran"],["Kurmanji","Tyrkia og Syria"]]};
 const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
 const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
-const FAV_NOTE='<span class="heart">&#9829;</span> Vi sender forespørselen først til dine <b>favorittolker</b>, og til tolkene du har gitt best vurdering. Er de ikke ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned. Du velger favoritter og gir stjerner i tilbakemeldingen du får etter oppdraget.';
+const FAV_NOTE='Vi sender forespørselen først til tolkene du markerte som <b>favoritttolker</b> <span class="heart">&#9829;</span> før, og til tolkene du har gitt <b>best vurdering</b> <span class="star">&#9733;</span>. Er ingen av dem ledige, spør vi andre tolker. Tolker du har vurdert lavere, prioriteres ned.<br>Du markerer en tolk som favoritt og gir din vurdering i e-posten du får etter at oppdraget er utført.';
 const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking",LV1="Jeg legger inn videolenken nå",LV2="Jeg sender videolenken senere",LV3="Jeg trenger hjelp: Tolkeekspert lager videolenken for meg";
 function ifnoneTekst(v){const m=v.time?toMin(v.time.slice(6))-toMin(v.time.slice(0,5)):0,mx=m>0?Math.round((bill(m)+120)/60*PRIS):0;
  return "Vi spør først tolker i nærheten (ca. 30 minutters reise). Fremmøte er minimum 2 timer (1 time tolking + 1 time reise) til "+PRIS+" kr per time eks. mva. «Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+". Vi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
@@ -431,6 +431,7 @@ async function startTest(){stoppTest();const m=$("tmsg");m.textContent="";
  try{const A=window.AudioContext||window.webkitAudioContext;tCtx=new A();const an=tCtx.createAnalyser();an.fftSize=256;tCtx.createMediaStreamSource(tStr).connect(an);const d=new Uint8Array(an.frequencyBinCount);
   const l=()=>{an.getByteTimeDomainData(d);let mx=0;for(const b of d)mx=Math.max(mx,Math.abs(b-128));$("tniva").style.width=Math.min(100,mx*2.2)+"%";tRaf=requestAnimationFrame(l)};l()}catch(x){}}
 function visVilkar(){const e=$("vilkar");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}
+if(location.hash==="#vilkar")visVilkar();
 function skjulVilkar(){$("vilkar").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
 const vilkarHtml=()=>VILKAR.map(v=>"<li>"+v+"</li>").join("");
 const gyldigOrg=s=>{const d=String(s).replace(/\D/g,"");if(d.length!==9)return false;const w=[3,2,7,6,5,4,3,2];let t=0;for(let i=0;i<8;i++)t+=+d[i]*w[i];let k=11-t%11;if(k===11)k=0;return k!==10&&k===+d[8]};
@@ -500,7 +501,7 @@ function kontoHjem(){$("kontoside").style.display="none";$("home").style.display
 async function lagreProfil(){kmsg("k_m1","Lagrer …");const r=await api({a:"lagreprofil",s:SES,fe:$("k_fe").value.trim(),ref:$("k_ref").value.trim()});
  if(r.utlopt)return utloptKonto();if(!r.ok)return kmsg("k_m1",r.melding||"Noe gikk galt.");konto=r.profil;kmsg("k_m1","Lagret.",true)}
 async function endrePw(){const g=$("k_pg").value,n=$("k_pn").value,n2=$("k_pn2").value;
- if(!g||!n)return kmsg("k_m2","Fyll ut nåværende og nytt passord.");if(n===g)return kmsg("k_m2","Det nye passordet må være et annet enn det gamle.");if(n.length<8)return kmsg("k_m2","Det nye passordet må ha minst 8 tegn.");
+ if(!g||!n)return kmsg("k_m2","Fyll ut nåværende og nytt passord.");if(n.length<8)return kmsg("k_m2","Det nye passordet må ha minst 8 tegn.");
  if(n!==n2)return kmsg("k_m2","Passordene er ikke like. Skriv det samme nye passordet i begge feltene.");
  kmsg("k_m2","Lagrer …");const r=await api({a:"endrepw",s:SES,gammel:g,ny:n});if(r.utlopt)return utloptKonto();
  if(!r.ok)return kmsg("k_m2",r.melding||"Noe gikk galt.");["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");kmsg("k_m2","Passordet er endret.",true)}
@@ -800,12 +801,11 @@ function summary(){
  if(modus==="avbestill")return summaryAvb();if(modus==="endre")return summaryEndre();
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  const m=vals.time?toMin(vals.time.slice(6))-toMin(vals.time.slice(0,5)):0;
- s.innerHTML='<h2>Nesten ferdig</h2><p class="hint">Kontroller svarene dine på kortene. Klikk på et kort for å endre det.</p>'+
+ s.innerHTML='<h2>Nesten ferdig</h2><p class="hint">Kontroller svarene du har gitt i boksene. Du kan enkelt rette noe ved å trykke på boksen du vil endre.</p>'+
  (m?'<div class="note2">Tolketid '+fmtM(m)+'. Faktureres som '+fmtM(bill(m))+(vals.method==="Fremmøtetolking"?' pluss reisetid (minimum 1 time), altså minimum '+fmtM(bill(m)+60)+'.':'.')+'</div>':"")+
  prisBoks()+
  '<div class="note2">'+(samme?SAMME_NOTE:FAV_NOTE)+'</div>'+
- '<div class="note2"><b>Vilkår</b><ul class="vilk2">'+vilkarHtml()+'</ul></div>'+
- '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar vilkårene, og at opplysningene brukes til å formidle tolk.</span></label>'+
+ '<label class="consent"><input type="checkbox" id="ok1"><span>Jeg har lest og godtar <a class="vlenke" href="./#vilkar" target="_blank" rel="noopener">vilkårene</a>, og at opplysningene brukes til å formidle tolk.</span></label>'+
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
  '<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>'+
  (TS_SITE&&!(konto&&SES)&&!(samme&&samme.t)?'<div id="ts_b" style="margin:12px 0"></div>':'')+
