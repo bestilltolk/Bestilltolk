@@ -460,7 +460,7 @@ function tsOk(id){return !TS_SITE||!!tsTok[id]}
 function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
 async function api(o){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
- try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json()}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
+ try{const t0=performance.now(),r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(o)})).json();if(r&&r._t){let m=document.getElementById("tidmaling");if(!m){m=document.createElement("div");m.id="tidmaling";m.style.cssText="position:fixed;bottom:8px;left:8px;right:8px;z-index:99;background:#222;color:#fff;font:13px monospace;padding:8px;border-radius:8px";document.body.appendChild(m)}m.textContent="Innlogging totalt "+Math.round(performance.now()-t0)+" ms. Server: "+r._t}return r}catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}}
 function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e){e.value="";delete e.dataset.brukt}});
  document.querySelectorAll(".pwrap").forEach(w=>{const i=w.querySelector("input"),b=w.querySelector("button");if(i&&b&&i.type!=="password")b.click()});
  if($("r_k2"))$("r_k2").style.display="none";if($("r_b"))$("r_b").style.display="";if($("g2"))$("g2").style.display="none";["e1","e2","e3"].forEach(x=>{if($(x))$(x).textContent=""})}
