@@ -200,9 +200,13 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 @media(max-width:760px){.kbw{flex:none}.kbw .av{margin-right:8px}}
 .kbw{display:flex;align-items:center;min-width:0;flex:0 1 auto}.klay{display:grid;grid-template-columns:260px minmax(0,640px);gap:26px;justify-content:center;max-width:980px;margin:0 auto;padding:36px 20px 60px;align-items:start}.klay .auth.kmain{max-width:none;margin:0;padding:0;text-align:left}
 .ksp{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 14px 14px}
-.kspp{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:10px}.kspp .av.big{margin:0 auto}.kspp b{display:block;margin-top:12px;font-size:16px;color:var(--ink);overflow-wrap:anywhere}.kspp small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
+.kspp{text-align:center;padding-bottom:6px;margin-bottom:8px}.kspp .av.big{margin:0 auto}.kspp b{display:block;margin-top:12px;font-size:16px;color:var(--ink);overflow-wrap:anywhere}.kspp small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
 .ksm{display:flex;flex-direction:column;gap:2px}.ksm button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--ink);cursor:pointer}.ksm button:hover{background:#f1f6fa}.ksm button i{width:8px;height:8px;border-radius:50%;background:#9fb6c7;flex:none}.ksm button.on{background:#e4eef6;color:#14496e}.ksm button.on i{background:#14496e}.ksm button.red{color:#b5304a}
 @media(max-width:820px){.klay{grid-template-columns:1fr;padding:12px 4% 50px;gap:14px}.ksp{top:64px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 10px;flex-wrap:nowrap;overflow:hidden;border-radius:14px}.kspp{display:flex;align-items:center;gap:8px;text-align:left;border:0;margin:0;padding:0;flex:0 0 auto;max-width:38%;min-width:0}.kspp .av.big{width:38px;height:38px;margin:0}.kspp .av.big svg{width:21px;height:21px}.kspp .av.big svg.lg{width:23px;height:23px}.kspp .av.big .nv{font-size:10px}.kspp b{margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kspp>div{min-width:0}.kspp small{display:none}.ksm{flex-direction:row;overflow-x:auto;flex:1 1 0;min-width:0;gap:6px}.ksm button{white-space:nowrap;border:1px solid var(--line);padding:7px 12px;font-size:13px}.ksm button i{display:none}}
+.ko{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0;text-align:left;box-shadow:0 8px 24px rgba(16,42,61,.06)}.ko h3{margin:0 0 6px;font-size:20px;color:var(--ink)}.ko>p{color:var(--mut);margin:0 0 16px;font-size:15px;line-height:1.55}
+.ko ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}.ko li{display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--ink)}.ko li span{width:34px;height:34px;border-radius:10px;background:#e4eef6;color:#14496e;display:flex;align-items:center;justify-content:center;flex:none}.ko li svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ko .kb1{display:block;width:100%;border:0;border-radius:12px;padding:14px 18px;font:700 15.5px inherit;background:#14496e;color:#fff;cursor:pointer}.ko .kn{color:var(--mut);font-size:12.5px;line-height:1.5;margin-top:12px}
+#r_fra{background:#eaf6ef;border:1px solid #bfe0cc;color:#245c3b;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 12px;text-align:left}
 .kbs{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.kbs b{color:var(--ink)}
 .kbn{display:flex;gap:8px;align-items:center;flex:none}
 .kbn button{width:auto;height:auto;min-height:0;margin:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border-radius:999px;padding:9px 16px;background:#fff;color:#18496e;border:1.5px solid #b9ccdb}
@@ -442,6 +446,7 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
    <button class="lnk" onclick="visA('a3')">Glemt passord?</button> <button class="lnk" onclick="visA('a0')">Tilbake</button>
   </div>
   <div id="a2" style="display:none">
+   <div id="r_fra" style="display:none">Opplysningene fra bestillingen din er fylt inn. Du trenger bare å velge et passord.</div>
    <h1>Opprett konto</h1>
    <p>Fyll inn én gang. Så slipper du det neste gang.</p>
    <label for="r_f">Firma eller etat</label><input class="field" id="r_f" autocomplete="organization">
@@ -449,7 +454,7 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
    <label for="r_e">E-post</label><input class="field" id="r_e" type="email" autocomplete="username">
    <label for="r_p">Passord (minst 8 tegn)</label><input class="field" id="r_p" type="password" autocomplete="new-password">
    <label for="r_p2">Gjenta passordet</label><input class="field" id="r_p2" type="password" autocomplete="new-password">
-   <div class="note" style="margin:12px 0 0">Vi lagrer firmanavn, org.nr., e-post og navn og telefonnummer du har brukt i bestillinger, bare for å fylle ut neste bestilling. Du kan slette kontoen når som helst.</div>
+   <div class="note" style="margin:12px 0 0">Vi lagrer firmanavn, org.nr., e-post, faktura-e-post, referanse og kontaktnavn og telefonnummer du har brukt i bestillinger, bare for å foreslå dem neste gang du bestiller. Du kan slette kontoen når som helst.</div>
    <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="r_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
    <div id="ts_r" style="margin:10px 0"></div>
    <div class="ferr" id="e2" role="alert"></div>
@@ -514,7 +519,7 @@ const Q=[
  {k:"email",auto:1,l:"E-post",t:"E-post",h:"Vi sender bekreftelsen hit.",p:"din@epost.no",r:1,type:"email"},
  {k:"phone",l:"Telefon",t:"Telefonnummer",h:"Et nummer vi kan nå deg på.",p:"Telefonnummer",r:1,type:"tel",sug:"tlf"},
  {k:"invoiceemail",auto:1,l:"Faktura-e-post",t:"Faktura-e-post",h:"Valgfritt. Lar du feltet stå tomt, sender vi fakturaen til e-postadressen din.",p:"faktura@firma.no",type:"email"},
- {k:"reference",l:"Referanse",t:"Deres referanse",h:"Valgfritt. For eksempel bestillernummer, ansvarssted eller avdeling. Offentlige virksomheter bør oppgi referanse, ellers kan fakturaen bli avvist.",p:"Referanse",type:"text"},
+ {k:"reference",l:"Referanse",t:"Deres referanse",h:"Valgfritt. For eksempel bestillernummer, ansvarssted eller avdeling. Offentlige virksomheter bør oppgi referanse, ellers kan fakturaen bli avvist.",p:"Referanse",type:"text",sug:"ref"},
  {k:"ponr",l:"Bestillingsnr.",t:"Bestillingsnummer",h:"Valgfritt. Skriv bestillingsnummer hvis arbeidsgiveren din krever at det står på fakturaen.",p:"Bestillingsnummer",type:"text"},
  {k:"language",l:"Språk",t:"Hvilket språk trenger du tolk i?",h:"Velg språk. Dialekt og fagfelt åpnes ett og ett.",r:1,type:"flyt",note:FAV_NOTE},
  {k:"dialect",l:"Ønsket dialekt",r:1,type:"auto",show:v=>!!DIAL[v.language]},
@@ -618,10 +623,23 @@ function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e"
  document.querySelectorAll("input[type=password]").forEach(inp=>{const w=document.createElement("div");w.className="pwrap";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
   const b=document.createElement("button");b.type="button";b.className="pweye";b.setAttribute("aria-label","Vis passord");b.innerHTML=ON;
   b.onclick=()=>{const vis=inp.type==="password";inp.type=vis?"text":"password";b.innerHTML=vis?OFF:ON;b.setAttribute("aria-label",vis?"Skjul passord":"Vis passord")};w.appendChild(b)})})();
-let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="")}
+let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="");if(id==="a0")KFG=false;{const n=$("r_fra");if(n)n.style.display=KFG&&id==="a2"?"block":"none"}}
 function inn(r){SES=r.s;konto=r.profil;lagreS(SES);startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const fd=startFremdrift("fd1");const r=await api({a:"logg",e,p});if(!r.ok){stoppFremdrift(fd,false);return $("e1").textContent=r.melding||"Noe gikk galt."}await stoppFremdrift(fd,true);inn(r)}
+var KFG=false,GJEST=null;
+function kontoTilbud(){const v=vals||{};if(!(v.company&&v.orgnr&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email||"")))return"";
+ GJEST={firma:v.company,org:v.orgnr,epost:v.email,fe:v.invoiceemail||"",ref:v.reference||"",navn:v.contact||"",tlf:v.phone||""};
+ const I=(p)=>'<span><svg viewBox="0 0 24 24">'+p+'</svg></span>';
+ return '<div class="ko"><h3>Opprett konto på under ett minutt</h3><p>Vi har allerede opplysningene dine fra bestillingen. Du trenger bare å velge et passord, så er kontoen klar.</p><ul>'
+ +'<li>'+I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+'Firmaopplysningene dine fylles ut for deg neste gang</li>'
+ +'<li>'+I('<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>')+'Navn, telefonnummer og referanse foreslås, så du slipper å skrive dem</li>'
+ +'<li>'+I('<path d="M4 6h16M4 12h16M4 18h10"/>')+'Oversikt over bestillingene dine og status på hver av dem</li>'
+ +'<li>'+I('<path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/>')+'Bestill samme tolk igjen med ett trykk</li>'
+ +'</ul><button class="kb1" onclick="gjestKonto()">Opprett konto med disse opplysningene</button>'
+ +'<div class="kn">Du kan slette kontoen når som helst. Vi lagrer bare firmaopplysninger, kontaktnavn, telefonnummer og referanse, ikke detaljer om selve oppdraget.</div></div>'}
+function gjestKonto(){const g=GJEST;if(!g)return;KFG=true;nullstillAuth();$("wizard").style.display="none";$("auth").style.display="block";$("headlabel").textContent="Opprett konto";visA("a2");
+ $("r_f").value=g.firma;$("r_o").value=g.org;$("r_e").value=g.epost;window.scrollTo(0,0);setTimeout(()=>{const p=$("r_p");if(p)p.focus()},50)}
 async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e=$("r_e").value.trim(),p=$("r_p").value;
  if(!f)return $("e2").textContent="Skriv firmanavn.";
  if(!gyldigOrg(o))return $("e2").textContent="Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
@@ -629,9 +647,9 @@ async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e
  if(p.length<8)return $("e2").textContent="Passordet må ha minst 8 tegn.";
  if(p!==$("r_p2").value)return $("e2").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";
  if(!tsOk("ts_r"))return $("e2").textContent="Vent til sikkerhetssjekken er ferdig, og prøv igjen.";
- $("e2").textContent="Sender kode …";const r=await api({a:"registrer",_ts:tsTok.ts_r,e,p,firma:f,org:o,_h:$("r_h").value});if(!r.ok){tsReset("ts_r");return $("e2").textContent=r.melding||"Noe gikk galt."}
+ $("e2").textContent="Sender kode …";const r=await api({a:"registrer",_ts:tsTok.ts_r,e,p,firma:f,org:o,_h:$("r_h").value,...(KFG&&GJEST?{fe:GJEST.fe,ref:GJEST.ref,navn:GJEST.navn,tlf:GJEST.tlf}:{})});if(!r.ok){tsReset("ts_r");return $("e2").textContent=r.melding||"Noe gikk galt."}
  $("r_b").style.display="none";$("r_k2").style.display="block";$("e2").textContent="Vi har sendt en kode til "+e+". Skriv den inn under.";$("r_k").focus()}
-async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";inn(r)}
+async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";if(KFG){KFG=false;GJEST=null;SES=r.s;konto=r.profil;lagreS(SES);oppdaterHome();visKonto()}else inn(r)}
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
  $("e3").textContent="";$("g_m").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("g_m").textContent="Dersom e-postadressen er registrert hos oss, har vi sendt en kode på e-post."}
 async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
@@ -759,7 +777,7 @@ async function slettKonto(){const b=$("sl_b");b.disabled=true;b.textContent="Sle
  const r=await api({a:"slett",s:SES,tilb:$("sl_t").value.trim()});
  if(r.ok){glemS();SES="";konto=null;$("sl_inn").style.display="none";$("sl_ferdig").style.display="";window.scrollTo(0,0)}
  else if(r.utlopt)utloptKonto();else{b.disabled=false;b.textContent="Ja, slett kontoen min";$("sl_m").textContent=r.melding||"Noe gikk galt. Prøv igjen."}}
-function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe,reference:konto.ref};
+function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe};
  Object.keys(m).forEach(k=>{if(m[k])vals[k]=m[k]});
  $("who").innerHTML="";
  startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
@@ -908,11 +926,11 @@ function render(){
  }else{
   const el=document.createElement(q.type==="textarea"?"textarea":"input");if(q.type==="textarea")el.rows=4;else el.type=q.type;
   el.className="field";el.id="cur";el.setAttribute("aria-label",q.t);if(q.p)el.placeholder=q.p;el.value=vals[q.k]||"";
-  const sg=q.sug&&konto?konto[q.sug]||[]:[];
-  if(q.sug&&konto){$("hint").textContent=q.sug==="navn"?"Velg navnet ditt fra forslagene under eller skriv navnet ditt dersom det er første gang du bestiller. Programmet husker deg til neste gang 😊":"Velg nummeret fra forslagene under eller skriv et nytt. Programmet husker det til neste gang.";
+  const sg=q.sug&&konto?(q.sug==="ref"?(konto.ref?[konto.ref]:[]):konto[q.sug]||[]):[];
+  if(q.sug&&konto){if(q.sug!=="ref")$("hint").textContent=q.sug==="navn"?"Velg navnet ditt fra forslagene under eller skriv navnet ditt dersom det er første gang du bestiller. Programmet husker deg til neste gang 😊":"Velg nummeret fra forslagene under eller skriv et nytt. Programmet husker det til neste gang.";
    if(sg.length){const g=document.createElement("div");g.className="opts sug";
     sg.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="opt"+(t===vals[q.k]?" sel":"");b.textContent=t;b.onclick=()=>{el.value=t;setTimeout(next,150)};g.appendChild(b)});
-    a.appendChild(g);el.placeholder=q.sug==="navn"?"Eller skriv et nytt navn":"Eller skriv et nytt nummer"}}
+    a.appendChild(g);el.placeholder=q.sug==="navn"?"Eller skriv et nytt navn":q.sug==="ref"?"Eller skriv en ny referanse":"Eller skriv et nytt nummer"}}
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.type!=="textarea"){e.preventDefault();next()}});
   a.appendChild(el);
   if(q.chips){const c=document.createElement("div");c.className="chips";
@@ -1083,7 +1101,7 @@ async function send(){
    else await fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error()});
   }
   await stoppFremdrift(fd2,true);
-  $("sum").innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">✓</div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p>'+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+ordTilbKnapp()+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+  $("sum").innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">✓</div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p>'+(konto&&SES?'':kontoTilbud())+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+ordTilbKnapp()+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";
  }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
