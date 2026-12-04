@@ -198,7 +198,12 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;flex:none;vertical-align:middle;margin-right:9px;background:linear-gradient(145deg,#1b6fa8,#14496e);box-shadow:0 2px 6px rgba(16,42,61,.2)}.av svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.av svg.lg{width:23px;height:23px;stroke:none}.av .nv{font:800 10px/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:.02em}
 .av.big{width:76px;height:76px;margin:0 0 10px;box-shadow:0 4px 10px rgba(16,42,61,.18)}.av.big svg{width:42px;height:42px}.av.big svg.lg{width:46px;height:46px}.av.big .nv{font-size:19px}
 @media(max-width:760px){.kbw{flex:none}.kbw .av{margin-right:8px}}
-.kbw{display:flex;align-items:center;min-width:0;flex:0 1 auto}.kbs{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.kbs b{color:var(--ink)}
+.kbw{display:flex;align-items:center;min-width:0;flex:0 1 auto}.klay{display:grid;grid-template-columns:260px minmax(0,640px);gap:26px;justify-content:center;max-width:980px;margin:0 auto;padding:36px 20px 60px;align-items:start}.klay .auth.kmain{max-width:none;margin:0;padding:0;text-align:left}
+.ksp{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 14px 14px}
+.kspp{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:10px}.kspp .av.big{margin:0 auto}.kspp b{display:block;margin-top:12px;font-size:16px;color:var(--ink);overflow-wrap:anywhere}.kspp small{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;overflow-wrap:anywhere}
+.ksm{display:flex;flex-direction:column;gap:2px}.ksm button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--ink);cursor:pointer}.ksm button:hover{background:#f1f6fa}.ksm button i{width:8px;height:8px;border-radius:50%;background:#9fb6c7;flex:none}.ksm button.on{background:#e4eef6;color:#14496e}.ksm button.on i{background:#14496e}.ksm button.red{color:#b5304a}
+@media(max-width:820px){.klay{grid-template-columns:1fr;padding:12px 4% 50px;gap:14px}.ksp{top:64px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 10px;flex-wrap:nowrap;overflow:hidden;border-radius:14px}.kspp{display:flex;align-items:center;gap:8px;text-align:left;border:0;margin:0;padding:0;flex:0 0 auto;max-width:38%;min-width:0}.kspp .av.big{width:38px;height:38px;margin:0}.kspp .av.big svg{width:21px;height:21px}.kspp .av.big svg.lg{width:23px;height:23px}.kspp .av.big .nv{font-size:10px}.kspp b{margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kspp>div{min-width:0}.kspp small{display:none}.ksm{flex-direction:row;overflow-x:auto;flex:1 1 0;min-width:0;gap:6px}.ksm button{white-space:nowrap;border:1px solid var(--line);padding:7px 12px;font-size:13px}.ksm button i{display:none}}
+.kbs{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.kbs b{color:var(--ink)}
 .kbn{display:flex;gap:8px;align-items:center;flex:none}
 .kbn button{width:auto;height:auto;min-height:0;margin:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border-radius:999px;padding:9px 16px;background:#fff;color:#18496e;border:1.5px solid #b9ccdb}
 .kbn button:hover{border-color:#18496e}.kbn button.on{background:#e4eef6;border-color:#18496e}
@@ -331,7 +336,7 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
 <div id="kontoside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
  <div class="kbar"></div>
- <div class="auth" style="max-width:560px;text-align:left">
+ <div class="klay"><aside class="ksp"></aside><div class="auth kmain">
   <h1>Min konto</h1>
   <div class="kbox"><h2>Kontoopplysninger</h2><p id="k_info"></p></div>
   <div class="kbox"><h2>Mine bestillinger</h2><p>Se status på alle bestillingene dine, tidligere oppdrag og din vurdering.</p><button onclick="visOrdre()">Se mine bestillinger</button></div>
@@ -350,7 +355,7 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
   <div class="kbox kfare"><h2>Slett konto</h2><p>Fjerner kontoen din og opplysningene vi har lagret på den.</p>
    <button class="slett" onclick="visSlett()">Slett konto</button></div>
   <button class="lnk" onclick="kontoHjem()">Tilbake</button>
- </div>
+ </div></div>
 </div>
 
 
@@ -373,7 +378,7 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
 <div id="pwside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
  <div class="kbar"></div>
- <div class="auth" style="max-width:560px;text-align:left">
+ <div class="klay"><aside class="ksp"></aside><div class="auth kmain">
   <h1>Endre passord</h1>
   <div class="kbox">
    <label for="k_pg">Nåværende passord</label><input class="field" id="k_pg" type="password" autocomplete="current-password">
@@ -382,12 +387,12 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
    <div class="ferr" id="k_m2" role="alert"></div>
    <button class="guest" onclick="endrePw()">Lagre nytt passord</button></div>
   <button class="lnk" onclick="visKonto()">Tilbake til Min konto</button>
- </div>
+ </div></div>
 </div>
 <div id="slettside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
  <div class="kbar"></div>
- <div class="auth" style="max-width:560px;text-align:left">
+ <div class="klay"><aside class="ksp"></aside><div class="auth kmain">
   <div id="sl_inn">
   <h1>Vil du slette kontoen din?</h1>
   <div class="kbox">
@@ -408,7 +413,7 @@ body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
    <p style="font-size:15px;line-height:1.6">Takk for at du brukte Tolkeekspert. Du er velkommen tilbake når du trenger tolk.</p>
    <button class="guest" onclick="location.reload()">Til forsiden</button>
   </div>
- </div>
+ </div></div>
 </div>
 <div id="booking">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><button class="lnk" id="tilOrdre" style="display:none" onclick="visOrdre()">← Mine bestillinger</button><span id="headlabel">Bestill tolk</span><span id="who"></span></div></div>
@@ -635,9 +640,13 @@ function tilStart(){location.href=location.pathname}   // ny, ren side: alt som 
 function kmsg(id,t,ok){const e=$(id);e.textContent=t;e.className="ferr"+(ok?" ok":"")}
 function utloptKonto(){glemS();location.reload()}
 const SIDER=["home","booking","jobb","kontoside","pwside","slettside","ordresside"];
-function visSide(id){ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";kbarFyll(id);window.scrollTo(0,0)}
+const KSP_AKT={kontoside:"konto",pwside:"pw",slettside:"slett"};
+function kspFyll(id){const a=KSP_AKT[id];if(!a||!(konto&&SES))return;const e=document.querySelector("#"+id+" .ksp");if(!e)return;const b=(k,t,f,c)=>'<button class="'+(a===k?"on ":"")+(c||"")+'" onclick="'+f+'"><i></i>'+t+'</button>';
+ e.innerHTML='<div class="kspp">'+avHtml(true)+'<div><b>'+esc(konto.firma)+'</b><small>'+esc(konto.epost)+'</small></div></div><div class="ksm">'+b("konto","Kontoopplysninger","visKonto()")+b("ord","Mine bestillinger","visOrdre()")+b("fak","Fakturaopplysninger","kspFak()")+b("pw","Endre passord","visPassord()")+b("slett","Slett konto","visSlett()","red")+'</div>'}
+function kspFak(){if($("kontoside").style.display!=="block")visKonto();const d=document.querySelector(".kdet");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}
+function visSide(id){const hl=$("hentLast");if(hl)hl.style.display="none";ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";kbarFyll(id);kspFyll(id);window.scrollTo(0,0)}
 function visKonto(){if(!(konto&&SES))return;visSide("kontoside");
- $("k_info").innerHTML=avHtml(true)+"<br><b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
+ $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
  let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2"].forEach(x=>kmsg(x,""));{const d=document.querySelector(".kdet");if(d)d.open=false}}
 
 let FRA_ORD=false;const ordTilb=v=>{FRA_ORD=!!v;const b=$("tilOrdre");if(b)b.style.display=v?"":"none"};const ordTilbKnapp=()=>FRA_ORD?'<button class="outline" style="margin-bottom:10px" onclick="visOrdre()">Tilbake til Mine bestillinger</button>':"";
@@ -686,12 +695,13 @@ async function ordreSamme(k){const o=ORD[k];if(!o)return;$("o_m").textContent="H
  const r=await api({a:"samme",id:o.id,e:konto.epost});
  if(!r.ok){$("o_m").textContent=r.melding||"Noe gikk galt. Prøv igjen.";return}
  $("o_m").textContent="";visSide("booking");ordTilb(true);startSamme(r.data,o.id,konto.epost,o.t)}
+function hentLast(v){let e=$("hentLast");if(!e){e=document.createElement("p");e.id="hentLast";e.style.cssText="text-align:center;color:var(--mut);padding:40px 0;font-size:15px";e.textContent="Henter oppdraget …";$("wizard").parentNode.insertBefore(e,$("wizard"))}e.style.display=v?"block":"none"}
 async function ordreHandling(m,k){const o=ORD[k];if(!o)return;$("o_m").textContent="Henter oppdraget …";
  visSide("booking");ordTilb(true);modus=m;samme=null;vals={jobid:o.id,jobmail:konto.epost};i=0;editing=false;lastK=null;
- $("headlabel").textContent=m==="endre"?"Endre et oppdrag":"Avbestill et oppdrag";$("auth").style.display="none";$("wizard").style.display="block";
- const r=await finn();
+ $("headlabel").textContent=m==="endre"?"Endre et oppdrag":"Avbestill et oppdrag";$("auth").style.display="none";$("wizard").style.display="none";hentLast(true);
+ const r=await finn();hentLast(false);
  if(!r.ok){visSide("ordresside");$("o_m").textContent=r.melding||"Fant ikke oppdraget.";return}
- fant=r;$("o_m").textContent="";
+ fant=r;$("o_m").textContent="";$("wizard").style.display="block";
  if(m==="avbestill")return summary();
  i=act().findIndex(q=>q.k!=="jobid"&&q.k!=="jobmail");render()}
 
