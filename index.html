@@ -116,7 +116,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .row b{color:var(--mut);font-weight:500;display:inline-block;min-width:150px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 4px;font-size:14px;color:#46586a}
 .consent input{margin-top:4px;width:18px;height:18px}
-.tb{margin:30px auto 26px;max-width:520px;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}.tb h3{margin:0 0 6px;font-size:18px;color:var(--ink)}.tb p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#46586a}.tb textarea{min-height:96px;resize:vertical}.tb .tbf{font-size:12.5px;color:var(--mut);margin:8px 0 12px}.tb button.outline{width:100%}.tbok{text-align:center;padding:10px 0 4px}.tbok b{display:block;font-size:20px;color:var(--blue);margin:6px 0 4px}.tbok span{font-size:14px;color:var(--mut)}.tbok i{font-style:normal;font-size:30px;color:var(--blue)}
+.tb{margin:30px auto 26px;max-width:520px;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}.tb h3{margin:0 0 6px;font-size:18px;color:var(--ink)}.tb p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#46586a}.tb textarea{min-height:96px;resize:vertical}.tbc{display:flex;gap:10px;align-items:flex-start;margin:12px 0 8px;font-size:14.5px;color:var(--ink);cursor:pointer}.tbc input{width:18px;height:18px;margin-top:2px;flex:none}#tb_ew{margin:0 0 6px}.tb .tbf{font-size:12.5px;color:var(--mut);margin:8px 0 12px}.tb button.outline{width:100%}.tbok{text-align:center;padding:10px 0 4px}.tbok b{display:block;font-size:20px;color:var(--blue);margin:6px 0 4px}.tbok span{font-size:14px;color:var(--mut)}.hj,.tbok b .hj{color:#9b2335;font-size:.8em}.tbok i{font-style:normal;font-size:30px;color:var(--blue)}
 .done{text-align:center;padding-top:30px}
 .done h2{font-size:28px;margin:12px 0}
 @media(max-width:700px){header{padding:0 5%}.q{font-size:25px}.row b{display:block}}
@@ -526,7 +526,7 @@ const QE=QA.concat([
  Object.assign({},Q.find(q=>q.k==="date"),{l:"Ny dato",t:"Ny dato",h:"Skriv dag, måned og år, eller velg et raskt valg."}),
  Object.assign({},Q.find(q=>q.k==="time"),{l:"Nytt tidspunkt",t:"Nytt tidspunkt",h:"Fra og til hvilket klokkeslett? Skriv for eksempel 11:23 og 12:45."})
 ]);
-function openFlow(m){nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
+let FLOW0=0;function openFlow(m){FLOW0=performance.now();nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
  samme=null;$("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":m==="samme"?"Bestill samme tolk igjen":"Avbestill et oppdrag";
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
@@ -586,7 +586,7 @@ function visPassord(){if(!(konto&&SES))return;visSide("pwside");["k_pg","k_pn","
 function slKnapp(){$("sl_k").textContent=$("sl_t").value.trim()?"Send tilbakemelding og behold kontoen":"Nei, behold kontoen"}
 async function beholdKonto(){const t=$("sl_t").value.trim();if(!t)return visKonto();const b=$("sl_k");b.disabled=true;b.textContent="Sender …";
  const r=await api({a:"tilbakemelding",s:SES,tilb:t});b.disabled=false;
- if(r.ok){$("sl_m").style.color="#2e7d4f";$("sl_m").textContent="Takk for tilbakemeldingen! Kontoen din er beholdt.";b.disabled=true;setTimeout(()=>{$("sl_m").style.color="";b.disabled=false;visKonto()},1800)}
+ if(r.ok){$("sl_m").style.color="#2e7d4f";$("sl_m").innerHTML="Takk for tilbakemeldingen <span class=\"hj\" aria-hidden=\"true\">♥</span> Kontoen din er beholdt.";b.disabled=true;setTimeout(()=>{$("sl_m").style.color="";b.disabled=false;visKonto()},1800)}
  else if(r.utlopt)utloptKonto();else{slKnapp();$("sl_m").textContent=r.melding||"Noe gikk galt. Prøv igjen."}}
 function visSlett(){if(!(konto&&SES))return;visSide("slettside");$("sl_inn").style.display="";$("sl_ferdig").style.display="none";$("sl_t").value="";$("sl_m").textContent="";slKnapp()}
 function kontoHjem(){visSide("home");oppdaterHome()}
@@ -617,10 +617,12 @@ function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto
  startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
  $("headlabel").textContent="Bestill tolk";$("auth").style.display="none";$("wizard").style.display="block";render();kontolinje()}
 let TBK="Bestilling";
-function tbBoks(k){TBK=k;return '<div class="tb" id="tb"><h3>Vi bygger Tolkeekspert for deg</h3><p>Hvordan opplevde du tjenesten og prosessen? Fortell oss hva som fungerte, og hva vi kan gjøre enklere. Tilbakemeldingen din former neste versjon av nettsiden.</p><label for="tb_t" style="position:absolute;left:-9999px">Din tilbakemelding</label><textarea class="field" id="tb_t" maxlength="1000" placeholder="Skriv gjerne noen ord (valgfritt)" oninput="$(\'tb_b\').disabled=!this.value.trim()"></textarea><div class="tbf">Tilbakemeldingen er anonym. Ikke skriv navn, helseopplysninger eller andre sensitive personopplysninger.</div><button class="outline" id="tb_b" disabled onclick="sendTb()">Send tilbakemelding</button><div class="kerr" id="tb_e" role="alert"></div></div>'}
-async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;const b=$("tb_b");b.disabled=true;b.textContent="Sender …";$("tb_e").textContent="";
- const r=await api({a:"tilbfritt",k:TBK,tilb:t});
- if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Vi bygger nettsiden for deg!</b><span>Takk for at du deler. Tilbakemeldingen din hjelper oss å gjøre tjenesten bedre.</span></div>';
+function tbBoks(k){TBK=k;return '<div class="tb" id="tb"><h3>Vi bygger tjenestene våre for deg</h3><p>Hvordan opplevde du tjenesten og prosessen? Fortell oss hva som fungerte, og hva vi kan gjøre enklere. Vi bygger om tjenestene våre basert på tilbakemeldinger fra kundene.</p><label for="tb_t" style="position:absolute;left:-9999px">Din tilbakemelding</label><textarea class="field" id="tb_t" maxlength="1000" placeholder="Skriv gjerne noen ord (valgfritt)" oninput="$(\'tb_b\').disabled=!this.value.trim()"></textarea><label class="tbc"><input type="checkbox" id="tb_c" onchange="$(\'tb_ew\').style.display=this.checked?\'block\':\'none\'"> <span>Ja, Tolkeekspert kan kontakte meg om tilbakemeldingen min.</span></label><div id="tb_ew" style="display:none"><input class="field" id="tb_e2" type="email" autocomplete="email" maxlength="120" placeholder="Din e-postadresse" value="'+esc((konto&&konto.epost)||"")+'"></div><div class="tbf">Uten avkrysning er tilbakemeldingen anonym. Ikke skriv helseopplysninger eller andre sensitive opplysninger.</div><button class="outline" id="tb_b" disabled onclick="sendTb()">Send tilbakemelding</button><div class="kerr" id="tb_e" role="alert"></div></div>'}
+async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;
+ const ek=$("tb_c").checked,em=ek?$("tb_e2").value.trim():"";if(ek&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$("tb_e").textContent="Skriv inn en gyldig e-postadresse, eller fjern avkrysningen.";return}
+ const b=$("tb_b");b.disabled=true;b.textContent="Sender …";$("tb_e").textContent="";
+ const r=await api({a:"tilbfritt",k:TBK,tilb:t,e:em});
+ if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Tusen takk for tilbakemeldingen! <span class="hj" aria-hidden="true">♥</span></b><span>Vi leser alle tilbakemeldinger. Neste gang du bestiller hos oss, har vi kanskje justert tjenesten akkurat slik du foreslo.'+(em?' Vi tar kontakt på e-post hvis vi vil høre mer.':'')+'</span></div>';
  else{b.disabled=false;b.textContent="Send tilbakemelding";$("tb_e").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen."}}
 function ferdig(t,x,k){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
  s.innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">&#10003;</div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+tbBoks(k||"Endring")+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
@@ -933,7 +935,7 @@ async function send(){
    else await fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error()});
   }
   await stoppFremdrift(fd2,true);
-  $("sum").innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">✓</div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><p class="hint" style="font-size:12px">'+esc(window.__tid||"")+' | total '+Math.round(performance.now()-t0s)+' ms</p>'+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+  $("sum").innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">✓</div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><p class="hint" style="font-size:12px">'+esc(window.__tid||"")+' | '+(SES?'konto':'gjest')+' | utfylling '+Math.round((t0s-FLOW0)/1000)+' s | innsending '+Math.round(performance.now()-t0s)+' ms</p>'+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";
  }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
