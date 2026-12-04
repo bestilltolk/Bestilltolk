@@ -191,6 +191,22 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .orow{display:grid;grid-template-columns:96px 1fr 1fr .8fr 112px 250px;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink)}.orow.hd{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5d7487;font-weight:700;border-bottom:2px solid #b9ccdb}.orow small{display:block;color:var(--mut);font-size:12.5px}.orow .oa{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end}.orow .oa button{white-space:nowrap}.orow .oa button{padding:6px 10px;font-size:13px}
 .olist{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 @media(max-width:760px){.orow.hd{display:none}.orow{grid-template-columns:1fr auto;gap:4px 10px;padding:14px}.orow .oa{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap}.orow .c3,.orow .c4{grid-column:1/-1;color:var(--mut)}.octl select{flex:1 1 150px}}
+
+.kdet summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;list-style:none;color:#18496e;font-weight:600;font-size:14.5px;border:1.5px solid #b9ccdb;border-radius:999px;padding:9px 16px;background:#fff}.kdet summary::-webkit-details-marker{display:none}.kdet summary:after{content:"▾";font-size:12px}.kdet[open] summary:after{content:"▴"}.kdet summary:hover{border-color:#18496e}.kdet[open] summary{margin-bottom:14px}
+.kbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.kb{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:10px 6%;max-width:1200px;margin:0 auto}
+.av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;flex:none;vertical-align:middle;margin-right:9px;background:linear-gradient(145deg,#1b6fa8,#14496e);box-shadow:0 2px 6px rgba(16,42,61,.2)}.av svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.av svg.lg{width:23px;height:23px;stroke:none}.av .nv{font:800 10px/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:.02em}
+.av.big{width:76px;height:76px;margin:0 0 10px;box-shadow:0 4px 10px rgba(16,42,61,.18)}.av.big svg{width:42px;height:42px}.av.big svg.lg{width:46px;height:46px}.av.big .nv{font-size:19px}
+@media(max-width:760px){.kbw{flex:none}.kbw .av{margin-right:8px}}
+.kbw{display:flex;align-items:center;min-width:0;flex:0 1 auto}.kbs{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.kbs b{color:var(--ink)}
+.kbn{display:flex;gap:8px;align-items:center;flex:none}
+.kbn button{width:auto;height:auto;min-height:0;margin:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border-radius:999px;padding:9px 16px;background:#fff;color:#18496e;border:1.5px solid #b9ccdb}
+.kbn button:hover{border-color:#18496e}.kbn button.on{background:#e4eef6;border-color:#18496e}
+.kbn button.kbp{background:#18496e;color:#fff;border-color:#18496e}.kbn button.kbu{border-color:transparent;color:#6b7c8b;font-weight:500}
+body[data-kb="B"] .kbn button:not(.kbp){border:0;border-radius:0;background:none;padding:10px 6px;border-bottom:2.5px solid transparent;margin:0 4px}
+body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
+@media(max-width:760px){.kb{padding:8px 4%;flex-wrap:nowrap}.kbs{display:none}.kbn{overflow-x:auto;width:auto;flex:1 1 0;min-width:0;padding-bottom:2px;-webkit-overflow-scrolling:touch}.kbn button{padding:8px 13px;font-size:13.5px}}
+#homebar button.lnk{border:1.5px solid #b9ccdb;border-radius:999px;background:#fff;color:#18496e;font-weight:600;text-decoration:none;padding:6px 14px}#homebar button.lnk:hover{border-color:#18496e}
 .fremdrift{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:10px 0 0;display:none}.fremdrift i{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}</style>
 </head>
 <body>
@@ -314,24 +330,23 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 
 <div id="kontoside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
+ <div class="kbar"></div>
  <div class="auth" style="max-width:560px;text-align:left">
   <h1>Min konto</h1>
   <div class="kbox"><h2>Kontoopplysninger</h2><p id="k_info"></p></div>
   <div class="kbox"><h2>Mine bestillinger</h2><p>Se status på alle bestillingene dine, tidligere oppdrag og din vurdering.</p><button onclick="visOrdre()">Se mine bestillinger</button></div>
   <div class="kbox"><h2>Fakturaopplysninger</h2><p>Fylles ut for deg i neste bestilling.</p>
+   <details class="kdet"><summary>Endre fakturaopplysninger</summary>
    <label for="k_fe">Faktura-e-post</label><input class="field" id="k_fe" type="email" autocomplete="off">
    <label for="k_ref">Referanse</label><input class="field" id="k_ref" autocomplete="off">
    <div class="ferr" id="k_m1" role="alert"></div>
-   <button class="guest" onclick="lagreProfil()">Lagre</button></div>
+   <button class="guest" onclick="lagreProfil()">Lagre</button></details></div>
   <div class="kbox"><h2>Passord</h2><p>Her kan du velge et nytt passord.</p>
    <button onclick="visPassord()">Endre passord</button></div>
   <div class="kbox"><h2>Innlogging</h2>
    <label class="consent" style="margin:6px 0 0"><input type="checkbox" id="k_husk" onchange="setHusk(this.checked)"><span>Husk meg på denne enheten i 30 dager</span></label>
    <p>Er dette avkrysset, blir du ikke logget ut automatisk. Bruk det ikke på en delt datamaskin. Ellers logges du ut etter 30 minutter uten aktivitet, eller når du lukker nettleseren.</p>
    <button onclick="loggUt()">Logg ut</button></div>
-  <div class="kbox"><h2>Lagrede navn og telefonnumre</h2><p>Vi husker kontaktpersoner og telefonnumre du har brukt i bestillinger, for å foreslå dem neste gang.</p>
-   <div class="ferr" id="k_m3" role="alert"></div>
-   <button onclick="rensHistorikk()">Fjern lagrede navn og telefonnumre</button></div>
   <div class="kbox kfare"><h2>Slett konto</h2><p>Fjerner kontoen din og opplysningene vi har lagret på den.</p>
    <button class="slett" onclick="visSlett()">Slett konto</button></div>
   <button class="lnk" onclick="kontoHjem()">Tilbake</button>
@@ -341,11 +356,12 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 
 <div id="ordresside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="6" height="14" rx="3"/><rect x="31" y="30" width="6" height="30" rx="3"/><rect x="42" y="24" width="6" height="42" rx="3"/><rect x="53" y="30" width="6" height="30" rx="3"/><rect x="64" y="38" width="6" height="14" rx="3"/></g></svg><span class="lw">Tolke<b>ekspert</b></span></button></div>
+ <div class="kbar"></div>
  <div class="auth ordw">
   <h1>Mine bestillinger</h1>
   <p class="lead2">Følg bestillingene dine, se tidligere oppdrag og bestill samme tolk igjen.</p>
   <div class="octl"><input id="o_q" type="search" placeholder="Søk i språk, tolk eller oppdragsnummer" aria-label="Søk" oninput="ovQ(this.value)">
-   <select id="o_s" aria-label="Sorter" onchange="ovS(this.value)"><option value="std">Sorter: Dato (standard)</option><option value="dato_n">Dato, nyeste først</option><option value="dato_e">Dato, eldste først</option><option value="sprak">Språk A–Å</option><option value="metode">Tolkemetode</option><option value="status">Status</option><option value="tolk">Tolk A–Å</option></select>
+   <select id="o_s" aria-label="Sorter" onchange="ovS(this.value)"><option value="std">Sorter: Nyeste først</option><option value="dato_e">Eldste først</option><option value="sprak">Språk A–Å</option><option value="metode">Tolkemetode</option><option value="status">Status</option><option value="tolk">Tolk A–Å</option></select>
    <div class="ovs" role="group" aria-label="Visning"><button id="ov_kort" onclick="ovV('kort')">Kort</button><button id="ov_liste" onclick="ovV('liste')">Liste</button></div></div>
   <p class="nb"><span class="ast">*</span> Viser bestillinger lagt inn med kontoens e-postadresse. Bestiller en kollega med en annen kontakt-e-post, vises den ikke her.</p>
   <div class="ferr" id="o_m" role="alert"></div>
@@ -356,6 +372,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 
 <div id="pwside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
+ <div class="kbar"></div>
  <div class="auth" style="max-width:560px;text-align:left">
   <h1>Endre passord</h1>
   <div class="kbox">
@@ -369,6 +386,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 </div>
 <div id="slettside" style="display:none">
  <div class="bookhead"><button class="logo" onclick="tilStart()" aria-label="Tolkeekspert"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></button><div><span>Min konto</span></div></div>
+ <div class="kbar"></div>
  <div class="auth" style="max-width:560px;text-align:left">
   <div id="sl_inn">
   <h1>Vil du slette kontoen din?</h1>
@@ -617,22 +635,27 @@ function tilStart(){location.href=location.pathname}   // ny, ren side: alt som 
 function kmsg(id,t,ok){const e=$(id);e.textContent=t;e.className="ferr"+(ok?" ok":"")}
 function utloptKonto(){glemS();location.reload()}
 const SIDER=["home","booking","jobb","kontoside","pwside","slettside","ordresside"];
-function visSide(id){ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";window.scrollTo(0,0)}
+function visSide(id){ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";kbarFyll(id);window.scrollTo(0,0)}
 function visKonto(){if(!(konto&&SES))return;visSide("kontoside");
- $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
- let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2","k_m3"].forEach(x=>kmsg(x,""))}
+ $("k_info").innerHTML=avHtml(true)+"<br><b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(konto.org)+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
+ let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2"].forEach(x=>kmsg(x,""));{const d=document.querySelector(".kdet");if(d)d.open=false}}
 
 let FRA_ORD=false;const ordTilb=v=>{FRA_ORD=!!v;const b=$("tilOrdre");if(b)b.style.display=v?"":"none"};const ordTilbKnapp=()=>FRA_ORD?'<button class="outline" style="margin-bottom:10px" onclick="visOrdre()">Tilbake til Mine bestillinger</button>':"";
 let ORD=[],OV={vis:"kort",sort:"std",q:"",nK:25,nT:25};
 try{if(localStorage.getItem("bt_ov")==="liste")OV.vis="liste"}catch(e){}
 const datoNo=x=>String(x||"").split("-").reverse().join(".");
 const stj=n=>{n=Math.round(n);return "★".repeat(n)+"☆".repeat(5-n)};
-const STKL={"Tolk bekreftet":"s-bek","Søker tolk":"s-sok","Avbestilt":"s-avb","Gjennomført":"s-ok"};
-const erKom=o=>!!o.kanEndre||o.status==="Søker tolk"||o.status==="Under behandling";
-async function visOrdre(){if(!(konto&&SES))return;visSide("ordresside");$("o_m").textContent="";OV.nK=25;OV.nT=25;$("o_liste").innerHTML='<p class="otom">Henter bestillingene dine …</p>';ovKnapper();
- const r=await api({a:"mine",s:SES});if(r.utlopt)return utloptKonto();
- if(!r.ok){$("o_liste").innerHTML="";$("o_m").textContent=r.melding||"Noe gikk galt. Prøv igjen.";return}
- ORD=(r.liste||[]).map((o,k)=>Object.assign(o,{k:k}));tegnOrdre()}
+const STKL={"Tolk bekreftet":"s-bek","Søker tolk":"s-sok","Avbestilt":"s-avb","Ikke gjennomført":"s-avb","Gjennomført":"s-ok"};
+const erKom=o=>!!o.kanEndre;
+let ORD_P=null,ORD_OK=false;
+function hentOrdre(){if(ORD_P)return ORD_P;ORD_P=(async()=>{try{const r=await api({a:"mine",s:SES});if(r&&r.ok){ORD=(r.liste||[]).map((o,k)=>Object.assign(o,{k:k}));ORD_OK=true}return r}finally{ORD_P=null}})();return ORD_P}
+async function visOrdre(){if(!(konto&&SES))return;visSide("ordresside");$("o_m").textContent="";OV.nK=25;OV.nT=25;ovKnapper();
+ if(ORD_OK){tegnOrdre();$("o_m").style.color="#7b8c9b";$("o_m").textContent="Oppdaterer …"}else $("o_liste").innerHTML='<p class="otom">Henter bestillingene dine …</p>';
+ const r=await hentOrdre();$("o_m").style.color="";
+ if(r&&r.utlopt)return utloptKonto();
+ if($("ordresside").style.display==="none")return;
+ if(!r||!r.ok){if(!ORD_OK)$("o_liste").innerHTML="";$("o_m").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen.";return}
+ $("o_m").textContent="";tegnOrdre()}
 function ovKnapper(){$("ov_kort").classList.toggle("on",OV.vis==="kort");$("ov_liste").classList.toggle("on",OV.vis==="liste")}
 function ovV(v){OV.vis=v;try{localStorage.setItem("bt_ov",v)}catch(e){}ovKnapper();tegnOrdre()}
 function ovS(v){OV.sort=v;OV.nK=25;OV.nT=25;tegnOrdre()}
@@ -641,7 +664,7 @@ function ovMer(g){if(g==="k")OV.nK+=25;else OV.nT+=25;tegnOrdre()}
 const dk=o=>o.dato+" "+o.kl;
 function ovSorter(l,kom){const s=OV.sort,tx=(a,b)=>String(a).localeCompare(String(b),"nb");
  const f={dato_n:(a,b)=>dk(b).localeCompare(dk(a)),dato_e:(a,b)=>dk(a).localeCompare(dk(b)),sprak:(a,b)=>tx(a.sprak,b.sprak)||dk(b).localeCompare(dk(a)),metode:(a,b)=>tx(a.metode,b.metode)||dk(b).localeCompare(dk(a)),status:(a,b)=>tx(a.status,b.status)||dk(b).localeCompare(dk(a)),tolk:(a,b)=>tx(a.tolk||"zz",b.tolk||"zz")||dk(b).localeCompare(dk(a))};
- return l.sort(f[s]||(kom?f.dato_e:f.dato_n))}
+ return l.sort(f[s]||f.dato_n)}
 function ordKnapper(o,l){const kn=[];
  if(o.kanSamme&&!o.kanEndre)kn.push('<button class="outline" onclick="ordreSamme('+o.k+')">'+(l?'Samme tolk igjen':'Bestill samme tolk igjen')+'</button>');
  if(o.kanEndre){kn.push('<button class="sek" onclick="ordreHandling(\'endre\','+o.k+')">Endre</button>');kn.push('<button class="sek" onclick="ordreHandling(\'avbestill\','+o.k+')">Avbestill</button>')}
@@ -671,6 +694,32 @@ async function ordreHandling(m,k){const o=ORD[k];if(!o)return;$("o_m").textConte
  fant=r;$("o_m").textContent="";
  if(m==="avbestill")return summary();
  i=act().findIndex(q=>q.k!=="jobid"&&q.k!=="jobmail");render()}
+
+const KB_AKT={kontoside:"konto",pwside:"konto",slettside:"konto",ordresside:"ord"};
+function kbarFyll(id){if(!(konto&&SES))return;const a=KB_AKT[id]||"";const b=(k,t,f,x)=>'<button'+(a===k?' class="on"':'')+' onclick="'+f+'">'+t+'</button>';
+ const h='<div class="kb"><div class="kbw">'+avHtml()+'<span class="kbs">Innlogget som <b>'+esc(konto.firma)+'</b></span></div><div class="kbn" role="navigation" aria-label="Hurtigvalg">'+b("home","Forside","kontoHjem()")+b("ord","Mine bestillinger","visOrdre()")+b("konto","Min konto","visKonto()")+'<button class="kbp" onclick="openFlow(\'bestill\')">Bestill tolk</button><button class="kbu" onclick="loggUt()">Logg ut</button></div></div>';
+ document.querySelectorAll(".kbar").forEach(e=>e.innerHTML=h)}
+const AV_IKON={nav:"NAV",tann:'<path d="M12 5.600C10.600 4.400 9.200 4 8 4 5.800 4 4.200 5.800 4.200 8.200c0 2.600 1 4 1.500 6 .5 2 .6 4.600 1.600 5.800.7.9 1.700.5 2-.6.3-1.200.5-3.300 1.200-4.100.5-.5 1.100-.6 1.500-.6s1 .1 1.500.6c.7.8.9 2.900 1.200 4.100.3 1.100 1.300 1.500 2 .6 1-1.200 1.100-3.800 1.600-5.800.5-2 1.500-3.400 1.500-6C19.800 5.800 18.200 4 16 4c-1.200 0-2.600.4-4 1.600z"/>',
+ vekt:'<path d="M12 3.500v17M7.500 20.500h9M4.500 7h15"/><path d="M4.500 7L2.200 13a3.100 3.100 0 0 0 4.600 0zM19.500 7L17.200 13a3.100 3.100 0 0 0 4.600 0z"/>',
+ politi:'<path d="M12 3l7 3v5.200c0 4.300-2.900 7.800-7 9.800-4.100-2-7-5.500-7-9.800V6z"/><path d="M12 8.200l1.100 2.200 2.400.3-1.700 1.700.4 2.400-2.200-1.200-2.200 1.200.4-2.400-1.700-1.700 2.400-.3z"/>',
+ lege:'<path d="M9.500 4h5v5.500H20v5h-5.500V20h-5v-5.500H4v-5h5.500z"/>',
+ skole:'<path d="M2.500 9.500L12 5l9.500 4.500L12 14z"/><path d="M6.500 11.700v4.300c0 1.400 2.500 2.800 5.500 2.800s5.500-1.400 5.500-2.800v-4.300M21.500 9.500v5.500"/>',
+ barnevern:'<circle cx="8" cy="7.500" r="2.600"/><path d="M3.300 20v-4.500a4.700 4.700 0 0 1 9.400 0V20"/><circle cx="17.200" cy="11.500" r="2"/><path d="M14.200 20v-2.800a3 3 0 0 1 6 0V20"/>',
+ sykehus:'<path d="M4.500 20.500V7L12 3.500 19.500 7v13.500M3 20.500h18M12 8.500v5M9.500 11h5M10 20.500v-3.500h4v3.500"/>',
+ kommune:'<path d="M3 9.500L12 4l9 5.500M5 10v8.500M9.300 10v8.500M14.700 10v8.500M19 10v8.500M3 20.500h18"/>',
+ helse:'<path d="M12 20.200S4.800 16 4.800 10.200A4.100 4.100 0 0 1 12 7.600a4.100 4.100 0 0 1 7.200 2.600c0 5.800-7.200 10-7.200 10z"/><path d="M7.500 12h2.300l1.400-2.600 1.900 4.300 1.200-1.700H17"/>',
+ globus:'<circle cx="12" cy="12" r="8.800"/><path d="M3.200 12h17.600M12 3.200c3.200 3.200 3.200 14.400 0 17.600M12 3.200c-3.200 3.200-3.200 14.400 0 17.600"/>',
+ psykolog:'<path d="M12 4a6.500 6.500 0 0 0-4.500 11.200c.6.600 1 1.300 1 2.200V19h6v-1.600c0-.9.400-1.600 1-2.200A6.500 6.500 0 0 0 12 4z"/><path d="M10 19.500v1M14 19.500v1M12 8v4M10 10h4"/>',
+ fysio:'<circle cx="13" cy="5" r="2"/><path d="M9 21l2-6 3 2v4M11 15l-1-5 4-2 3 3 3 1M10 10L6 12"/>',
+ apotek:'<rect x="3.500" y="9" width="17" height="6.500" rx="3.250" transform="rotate(-35 12 12)"/><path d="M9.500 8.800l5 6.400"/>',
+ bank:'<path d="M3 20.500h18M5 17V10M9.300 17V10M14.700 17V10M19 17V10M3 9l9-5 9 5z"/><circle cx="12" cy="7.300" r="1"/>',
+ bygg:'<path d="M4 20h16M6 20v-5h12v5M3 15h18M8 15V9l8-4v10"/><path d="M12 15V9"/>',
+ eiendom:'<path d="M3.500 11L12 4l8.500 7M5.500 9.500V20h13V9.500M10 20v-5.500h4V20"/>',
+ mat:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.500 5-2.500 8h2.500v10"/>',
+ tolk:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.500h5"/>'};
+const AV_FARGE={tann:["#0fa3a3","#0b7a86"],vekt:["#6b4bb8","#4a2f8f"],politi:["#2a4f9e","#16336b"],lege:["#d6414f","#a62432"],nav:["#e0572b","#b53a14"],sykehus:["#1f8fd1","#0f64a0"],skole:["#e39a1c","#b87100"],barnevern:["#e0709b","#b84576"],kommune:["#4b6a88","#2f4a64"],helse:["#e2506a","#b5304a"],psykolog:["#7a5cc7","#573ba1"],fysio:["#2aa05f","#177a44"],apotek:["#2db37c","#168a5a"],globus:["#2a9d8f","#1a6f75"],bank:["#3f7d4e","#285c36"],bygg:["#e07b1a","#b05a00"],eiendom:["#7a8c3a","#566620"],mat:["#c9663a","#9b4620"]};
+const AV_STD='<svg viewBox="0 0 100 100" class="lg"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#fff"/><g fill="#1b6fa8"><rect x="20" y="38" width="6" height="14" rx="3"/><rect x="31" y="30" width="6" height="30" rx="3"/><rect x="42" y="24" width="6" height="42" rx="3"/><rect x="53" y="30" width="6" height="30" rx="3"/><rect x="64" y="38" width="6" height="14" rx="3"/></g></svg>';
+function avHtml(big){const k=konto&&konto.sym;const ik=k&&AV_IKON[k];const f=ik&&AV_FARGE[k];const st=f?' style="background:linear-gradient(145deg,'+f[0]+','+f[1]+')"':'';const inner=!ik?AV_STD:(k==="nav"?'<span class="nv">NAV</span>':'<svg viewBox="0 0 24 24">'+ik+'</svg>');return '<span class="av'+(big?' big':'')+'"'+st+' aria-hidden="true">'+inner+'</span>'}
 function visPassord(){if(!(konto&&SES))return;visSide("pwside");["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");kmsg("k_m2","")}
 function slKnapp(){$("sl_k").textContent=$("sl_t").value.trim()?"Send tilbakemelding og behold kontoen":"Nei, behold kontoen"}
 async function beholdKonto(){const t=$("sl_t").value.trim();if(!t)return visKonto();const b=$("sl_k");b.disabled=true;b.textContent="Sender …";
@@ -798,12 +847,12 @@ async function sendJobb(){
  else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 function startGuest(){tsMount("ts_pre");startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render();kontolinje()}
-function radHtml(n){return '<span><span class="kl-dot"></span>Innlogget som <b>'+esc(n||konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span>'}
+function radHtml(n){return '<span>'+avHtml()+'Innlogget som <b>'+esc(n||konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span>'}
 function kontolinje(){const b=$("kontolinje");if(modus!=="bestill"||$("wizard").style.display==="none"){b.style.display="none";return}
  b.style.display="flex";
  if(konto&&SES)b.innerHTML=radHtml();
  else b.innerHTML='<span>Du bestiller som gjest.</span><span class="kl-act"><button class="lnk" onclick="tilInnlogging()">Logg inn eller opprett konto</button></span>'}
-function oppdaterHome(){const h=$("homebar"),n=$("navlogin");if(konto&&SES){h.innerHTML=radHtml();h.style.display="flex";n.style.display="none"}else{h.style.display="none";n.style.display=""}}
+function oppdaterHome(){const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";n.style.display="none"}else{h.style.display="none";n.style.display=""}}
 function openLogin(){openFlow("bestill");visA("a1")}
 function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
