@@ -116,6 +116,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .row b{color:var(--mut);font-weight:500;display:inline-block;min-width:150px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 4px;font-size:14px;color:#46586a}
 .consent input{margin-top:4px;width:18px;height:18px}
+.tb{margin:30px auto 26px;max-width:520px;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}.tb h3{margin:0 0 6px;font-size:18px;color:var(--ink)}.tb p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#46586a}.tb textarea{min-height:96px;resize:vertical}.tb .tbf{font-size:12.5px;color:var(--mut);margin:8px 0 12px}.tb button.outline{width:100%}.tbok{text-align:center;padding:10px 0 4px}.tbok b{display:block;font-size:20px;color:var(--blue);margin:6px 0 4px}.tbok span{font-size:14px;color:var(--mut)}.tbok i{font-style:normal;font-size:30px;color:var(--blue)}
 .done{text-align:center;padding-top:30px}
 .done h2{font-size:28px;margin:12px 0}
 @media(max-width:700px){header{padding:0 5%}.q{font-size:25px}.row b{display:block}}
@@ -615,8 +616,14 @@ function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto
  $("who").innerHTML="";
  startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
  $("headlabel").textContent="Bestill tolk";$("auth").style.display="none";$("wizard").style.display="block";render();kontolinje()}
-function ferdig(t,x){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
- s.innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">&#10003;</div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p><button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+let TBK="Bestilling";
+function tbBoks(k){TBK=k;return '<div class="tb" id="tb"><h3>Vi bygger Tolkeekspert for deg</h3><p>Hvordan opplevde du tjenesten og prosessen? Fortell oss hva som fungerte, og hva vi kan gjøre enklere. Tilbakemeldingen din former neste versjon av nettsiden.</p><label for="tb_t" style="position:absolute;left:-9999px">Din tilbakemelding</label><textarea class="field" id="tb_t" maxlength="1000" placeholder="Skriv gjerne noen ord (valgfritt)" oninput="$(\'tb_b\').disabled=!this.value.trim()"></textarea><div class="tbf">Tilbakemeldingen er anonym. Ikke skriv navn, helseopplysninger eller andre sensitive personopplysninger.</div><button class="outline" id="tb_b" disabled onclick="sendTb()">Send tilbakemelding</button><div class="kerr" id="tb_e" role="alert"></div></div>'}
+async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;const b=$("tb_b");b.disabled=true;b.textContent="Sender …";$("tb_e").textContent="";
+ const r=await api({a:"tilbfritt",k:TBK,tilb:t});
+ if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Vi bygger nettsiden for deg!</b><span>Takk for at du deler. Tilbakemeldingen din hjelper oss å gjøre tjenesten bedre.</span></div>';
+ else{b.disabled=false;b.textContent="Send tilbakemelding";$("tb_e").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen."}}
+function ferdig(t,x,k){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
+ s.innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">&#10003;</div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+tbBoks(k||"Endring")+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
  document.querySelector(".layout").style.display="block";$("stack").style.display="none"}
 async function finn(){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
@@ -635,7 +642,7 @@ async function sendAvb(){
  const b=$("send");b.disabled=true;b.textContent="Avbestiller …";
  try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"avbestill",id:vals.jobid,e:vals.jobmail})})).json();
   if(!r.ok)throw new Error(r.melding||"");
-  ferdig("Oppdraget er avbestilt","Du får en avbestillingsbekreftelse på e-post."+(r.gebyr?" Siden avbestillingen skjedde mindre enn 24 timer før starttidspunktet, faktureres du for hele oppdraget.":""));
+  ferdig("Oppdraget er avbestilt","Du får en avbestillingsbekreftelse på e-post."+(r.gebyr?" Siden avbestillingen skjedde mindre enn 24 timer før starttidspunktet, faktureres du for hele oppdraget.":""),"Avbestilling");
  }catch(e){b.disabled=false;b.textContent="Bekreft avbestilling";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
 function summaryEndre(){
@@ -926,7 +933,7 @@ async function send(){
    else await fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error()});
   }
   await stoppFremdrift(fd2,true);
-  $("sum").innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">✓</div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><p class="hint" style="font-size:12px">'+esc(window.__tid||"")+' | total '+Math.round(performance.now()-t0s)+' ms</p><button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+  $("sum").innerHTML='<div class="done"><div style="font-size:44px;color:var(--blue)">✓</div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><p class="hint" style="font-size:12px">'+esc(window.__tid||"")+' | total '+Math.round(performance.now()-t0s)+' ms</p>'+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";
  }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
