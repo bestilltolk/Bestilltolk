@@ -194,7 +194,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 
 .kdet summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;list-style:none;color:#18496e;font-weight:600;font-size:14.5px;border:1.5px solid #b9ccdb;border-radius:999px;padding:9px 16px;background:#fff}.kdet summary::-webkit-details-marker{display:none}.kdet summary:after{content:"▾";font-size:12px}.kdet[open] summary:after{content:"▴"}.kdet summary:hover{border-color:#18496e}.kdet[open] summary{margin-bottom:14px}
 .kbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.kb{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:10px 6%;max-width:1200px;margin:0 auto}
+.kb{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:10px 28px}
 .av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;flex:none;vertical-align:middle;margin-right:9px;background:linear-gradient(145deg,#1b6fa8,#14496e);box-shadow:0 2px 6px rgba(16,42,61,.2)}.av svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.av svg.lg{width:23px;height:23px;stroke:none}.av .nv{font:800 10px/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:.02em}
 .av.big{width:76px;height:76px;margin:0 0 10px;box-shadow:0 4px 10px rgba(16,42,61,.18)}.av.big svg{width:42px;height:42px}.av.big svg.lg{width:46px;height:46px}.av.big .nv{font-size:19px}
 @media(max-width:760px){.kbw{flex:none}.kbw .av{margin-right:8px}}
@@ -212,6 +212,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 :focus-visible{outline:3px solid #2b8fd0;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0;margin:-1px}
+#hint{white-space:pre-line}
 .hlab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 0}
 .chips.dchs,.chips.tchs{gap:8px;margin-top:8px}
 .dchs .chip{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;min-width:64px;padding:8px 12px;border-radius:12px;border-width:1.5px;font-weight:600;cursor:pointer}
@@ -223,8 +224,8 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .brst{font-size:14px;margin:8px 0 0;min-height:0}.brst:empty{display:none}.brst.ok{color:#1f5a37}.brst.no{color:#7a4200}.brst .tk{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#e3f4ea;color:#2e7d4f;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-right:6px}
 .adrl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.adrl:empty{display:none}.adrl button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}.adrl button:hover,.adrl button:focus-visible{border-color:#6fa3c8;background:#f3f8fc;outline:2px solid #6fa3c8;outline-offset:1px}
 .adrl button svg{width:15px;height:15px;fill:none;stroke:var(--mut);stroke-width:1.8;vertical-align:-2px;margin-right:8px}
-.kwx{display:inline-flex;align-items:center;gap:5px;background:#e9f1f7;border-radius:999px;padding:2px 10px 2px 6px;font-size:12.5px;font-weight:700;color:#14496e;margin-right:9px;white-space:nowrap;vertical-align:middle}.kwx svg{width:17px;height:17px}
-.ktip{font-size:13px;color:var(--ink);padding:0 5% 9px;max-width:1200px;margin:-2px auto 0;line-height:1.6}.ktip .kmet{color:var(--mut);font-size:11.5px;margin-left:8px;white-space:nowrap}
+.kwx{display:inline-flex;align-items:center;gap:7px;background:#e9f1f7;border-radius:999px;padding:4px 14px 4px 8px;font-size:14px;color:#14496e;margin-right:12px;white-space:nowrap}.kwx svg{width:28px;height:28px}.kwx b{font-size:16px;font-weight:800}
+.ktip{font-size:13.5px;color:var(--ink);padding:0 28px 10px;margin-top:-2px;line-height:1.6;display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}.ktip .kmet{color:var(--mut);font-size:11.5px;margin-left:10px;white-space:nowrap}
 @media(max-width:760px){.ktip{display:none!important}}
 .kbs{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.kbs b{color:var(--ink)}
 .kbn{display:flex;gap:8px;align-items:center;flex:none}
@@ -528,10 +529,10 @@ const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk
 const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],["Marokkansk","Marokko, Algerie, Tunisia"]],Somali:[["Maxaatiri","Standard somali"],["Maay","Af-Maay, sør i Somalia"]],Persisk:[["Dari","Afghansk persisk"],["Farsi","Iransk persisk"]],Kurdisk:[["Sorani","Irak og Iran"],["Kurmanji","Tyrkia og Syria"]]};
 const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
 const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
-const FAV_NOTE='Har du en tolk du er fornøyd med, kan du gi tolken en <b>vurdering</b> i e-posten du får etter oppdraget. Neste gang prøver vi å sende forespørselen til tolken din først. Er tolken ikke ledig, spør vi andre kvalifiserte tolker.';
+const FAV_NOTE='Får du en tolk du blir fornøyd med, kan du gi tolken en <b>vurdering</b> i e-posten du får etter oppdraget. Neste gang prøver vi å sende forespørselen til favoritttolken din først. Er tolken ikke ledig, spør vi andre kvalifiserte tolker.';
 const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking",LV1="Jeg legger inn videolenken nå",LV2="Jeg sender videolenken senere",LV3="Jeg trenger hjelp: Tolkeekspert lager videolenken for meg";
 function ifnoneTekst(v){const m=v.time?toMin(v.time.slice(6))-toMin(v.time.slice(0,5)):0,mx=m>0?Math.round((bill(m)+120)/60*PRIS):0;
- return "Vi spør først tolker i nærheten (ca. 30 minutters reise). Fremmøte er minimum 2 timer (1 time tolking + 1 time reise) til "+PRIS+" kr per time eks. mva. «Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+". Vi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
+ return "Vi spør først tolker i nærheten, innen ca. 30 minutters reise. Velg hva vi skal gjøre hvis ingen av dem kan.\n\n«Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+".\n\nVi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
 const Q=[
  {k:"contact",l:"Kontaktperson",t:"Kontaktperson",h:"Hvem bestiller?",p:"Ditt navn",r:1,type:"text",sug:"navn"},
  {k:"orgnr",auto:1,l:"Org.nr.",t:"Organisasjonsnummer",h:"Brukes til fakturering. Vi henter navnet på virksomheten fra Enhetsregisteret.",p:"9 siffer",r:1,type:"text"},
@@ -551,7 +552,7 @@ const Q=[
  {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Begynn å skrive adressen, så kommer forslag du kan trykke på. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene.",r:1,type:"date"},
  {k:"time",l:"Tidspunkt",t:"Fra og til hvilket klokkeslett?",h:"Trykk på starttid og hvor lenge oppdraget varer, eller skriv klokkeslettene selv, for eksempel 11:23 og 12:45.",r:1,type:"time"},
- {k:"ifnone",l:"Hvis ingen i nærheten",t:"Hva gjør vi hvis ingen tolk i nærheten kan ta oppdraget?",hf:v=>ifnoneTekst(v),r:1,type:"choice",o:[IFN1,IFN2,IFN3],show:v=>v.method==="Fremmøtetolking"},
+ {k:"ifnone",l:"Hvis ingen i nærheten",t:"Hvis ingen tolk i nærheten er ledig, hva skal vi gjøre?",hf:v=>ifnoneTekst(v),r:1,type:"choice",o:[IFN1,IFN2,IFN3],show:v=>v.method==="Fremmøtetolking"},
  {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
 ];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
@@ -1022,10 +1023,10 @@ function vaerTekst(v){const s=(v.s12||v.s1||""),t=v.t,st=esc(v.sted);let x;
  const ns=nesteIdag();return x+(ns?" Du har oppdrag i dag kl. "+ns+".":"")}
 function vaerVis(){const v=VAER;document.querySelectorAll(".kbar").forEach(b=>{const t=b.querySelector(".ktip");if(!t)return;
  if(!v){t.hidden=true;return}
- t.innerHTML='<span class="kwx" title="Været i '+esc(v.sted)+' nå">'+vaerIkon(v.s1)+'<span class="sr">Været i '+esc(v.sted)+': </span>'+v.t+'°</span>'+vaerTekst(v)+'<span class="kmet">Værdata: MET Norway</span>';t.hidden=false})}
+ t.innerHTML='<span class="kwx" title="Været i '+esc(v.sted)+' nå">'+vaerIkon(v.s1)+'<span class="sr">Været nå: </span><b>'+v.t+'°</b>'+esc(v.sted)+'</span><span>'+vaerTekst(v)+'</span>'+'<span class="kmet">Værdata: MET Norway</span>';t.hidden=false})}
 async function vaerHent(){if(VAER||VAER_HENTER||!(konto&&SES))return;
- try{const c=JSON.parse(sessionStorage.getItem("bt_vaer")||"null");if(c&&c.f===konto.org&&Date.now()-c.at<1800000){VAER=c.v;vaerVis();return}}catch(e){}
- VAER_HENTER=true;try{const r=await api({a:"vaer",s:SES});if(r&&r.ok&&r.sted&&typeof r.t==="number"){VAER=r;try{sessionStorage.setItem("bt_vaer",JSON.stringify({f:konto.org,at:Date.now(),v:r}))}catch(e){}vaerVis()}}catch(e){}VAER_HENTER=false}
+ try{const c=JSON.parse(sessionStorage.getItem("bt_vaer2")||"null");if(c&&c.f===konto.org&&Date.now()-c.at<1800000){VAER=c.v;vaerVis();return}}catch(e){}
+ VAER_HENTER=true;try{const r=await api({a:"vaer",s:SES});if(r&&r.ok&&r.sted&&typeof r.t==="number"){VAER=r;try{sessionStorage.setItem("bt_vaer2",JSON.stringify({f:konto.org,at:Date.now(),v:r}))}catch(e){}vaerVis()}}catch(e){}VAER_HENTER=false}
 function render(){kontolinje();
  const L=act();let q=L[i];
  if(q.type==="auto"){i=L.findIndex(x=>x.type==="flyt");q=L[i]}   // dialekt og fagfelt redigeres i språkflyten
@@ -1209,7 +1210,7 @@ function prisBoks(){if(!vals.date||!vals.time)return"";const m=toMin(vals.time.s
  if(akuttNu())L.push(["Akutt tillegg (bestilt mindre enn 24 timer før oppstart)",280]);
  const sum=L.reduce((t,x)=>t+x[1],0);
  return '<div class="note2"><b>Pris</b><table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:14px">'+L.map(x=>'<tr><td style="padding:3px 0">'+x[0]+'</td><td style="text-align:right;white-space:nowrap">'+kr(x[1])+'</td></tr>').join("")+
-  '<tr><td style="padding-top:6px;border-top:1px solid #cfd8e0"><b>'+(fre?'Fra (minimum 2 timer), eks. mva':'Sum eks. mva')+'</b></td><td style="padding-top:6px;border-top:1px solid #cfd8e0;text-align:right;white-space:nowrap"><b>'+kr(sum)+'</b></td></tr></table>'+
+  '<tr><td style="padding-top:6px;border-top:1px solid #cfd8e0"><b>'+(fre?'Fra (minimum 2 timer), eks. mva':'Sum eks. mva')+'</b></td><td style="padding-top:6px;border-top:1px solid #cfd8e0;text-align:right;white-space:nowrap"><b>'+kr(sum)+'</b></td></tr></table>'+(fre?'<div style="font-size:13px;color:var(--mut);margin-top:6px">Fremmøte er minimum 2 timer: 1 time tolking og 1 time reise, til '+kr(PRIS)+' per time eks. mva.</div>':'')+
   (fre?'<p style="margin:8px 0 0">Reisetid utover 1 time kommer i tillegg, per påbegynt halvtime, til samme timepris. Vanlige reiseutlegg er inkludert.</p>':'')+'</div>'}
 function akuttNu(){if(!vals.date||!vals.time)return false;const st=new Date(vals.date+"T"+vals.time.slice(0,5)+":00");return st-new Date()<24*3600000}
 function summary(){
