@@ -74,7 +74,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .auth button.lnk,.bookhead button.lnk{width:auto;border:0;background:none;color:var(--blue);text-decoration:underline;padding:6px;margin:0;font-size:14px}
 .auth .ferr{color:var(--err);font-size:14px;min-height:22px;margin:8px 0;text-align:left}
 #who{margin-left:14px}
-#kontolinje,#homebar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 5%;background:#eef4f9;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+#kontolinje,#homebar{display:none;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 28px;background:#eef4f9;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
 #kontolinje .kl-act,#homebar .kl-act{display:flex;align-items:center;gap:4px}
 #kontolinje .kl-dot,#homebar .kl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9e5b;margin-right:8px}
 .pwrap{position:relative}
@@ -225,8 +225,8 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .adrl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.adrl:empty{display:none}.adrl button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}.adrl button:hover,.adrl button:focus-visible{border-color:#6fa3c8;background:#f3f8fc;outline:2px solid #6fa3c8;outline-offset:1px}
 .adrl button svg{width:15px;height:15px;fill:none;stroke:var(--mut);stroke-width:1.8;vertical-align:-2px;margin-right:8px}
 .kwx{display:inline-flex;align-items:center;gap:7px;background:#e9f1f7;border-radius:999px;padding:4px 14px 4px 8px;font-size:14px;color:#14496e;margin-right:12px;white-space:nowrap}.kwx svg{width:28px;height:28px}.kwx b{font-size:16px;font-weight:800}
-.ktip{font-size:13.5px;color:var(--ink);padding:0 28px 10px;margin-top:-2px;line-height:1.6;display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}.ktip .kmet{color:var(--mut);font-size:11.5px;margin-left:10px;white-space:nowrap}
-@media(max-width:760px){.ktip{display:none!important}}
+.ktip{font-size:13.5px;color:var(--ink);padding:0 28px 10px;margin-top:-2px;line-height:1.6;display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}.ktip.kw{flex-basis:100%;padding:0;margin:0}.ktip .kmet{color:var(--mut);font-size:11.5px;margin-left:10px;white-space:nowrap}
+@media(max-width:760px){.kbar .ktip{display:none!important}.ktip.kw{font-size:13px}.ktip.kw .kmet{margin-left:0}}
 .kbs{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.kbs b{color:var(--ink)}
 .kbn{display:flex;gap:8px;align-items:center;flex:none}
 .kbn button{width:auto;height:auto;min-height:0;margin:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;border-radius:999px;padding:9px 16px;background:#fff;color:#18496e;border:1.5px solid #b9ccdb}
@@ -899,12 +899,12 @@ async function sendJobb(){
  else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 function startGuest(){tsMount("ts_pre");startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render();kontolinje()}
-function radHtml(n){return '<span>'+avHtml()+'Innlogget som <b>'+esc(n||konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span>'}
+function radHtml(n){return '<span>'+avHtml()+hilsen()+', <b>'+esc(n||konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span><div class="ktip kw" hidden></div>'}
 function kontolinje(){const b=$("kontolinje");if($("wizard").style.display==="none"||(modus!=="bestill"&&!(konto&&SES))){b.style.display="none";return}
  b.style.display="flex";
- if(konto&&SES)b.innerHTML=radHtml();
+ if(konto&&SES){b.innerHTML=radHtml();vaerVis();vaerHent()}
  else b.innerHTML='<span>Du bestiller som gjest.</span><span class="kl-act"><button class="lnk" onclick="tilInnlogging()">Logg inn eller opprett konto</button></span>'}
-function oppdaterHome(){const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";n.style.display="none"}else{h.style.display="none";n.style.display=""}}
+function oppdaterHome(){const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";vaerVis();vaerHent();n.style.display="none"}else{h.style.display="none";n.style.display=""}}
 function openLogin(){openFlow("bestill");visA("a1")}
 function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
@@ -1021,7 +1021,7 @@ function vaerTekst(v){const s=(v.s12||v.s1||""),t=v.t,st=esc(v.sted);let x;
  else if(/clearsky|fair/.test(s))x=new Date().getHours()>=18?"Klart vær i "+st+" i kveld.":"Fint vær i "+st+" i dag.";
  else x=(/partly/.test(s)?"Delvis skyet":"Overskyet")+" i "+st+" i dag.";
  const ns=nesteIdag();return x+(ns?" Du har oppdrag i dag kl. "+ns+".":"")}
-function vaerVis(){const v=VAER;document.querySelectorAll(".kbar").forEach(b=>{const t=b.querySelector(".ktip");if(!t)return;
+function vaerVis(){const v=VAER;document.querySelectorAll(".ktip").forEach(t=>{
  if(!v){t.hidden=true;return}
  t.innerHTML='<span class="kwx" title="Været i '+esc(v.sted)+' nå">'+vaerIkon(v.s1)+'<span class="sr">Været nå: </span><b>'+v.t+'°</b>'+esc(v.sted)+'</span><span>'+vaerTekst(v)+'</span>'+'<span class="kmet">Værdata: MET Norway</span>';t.hidden=false})}
 async function vaerHent(){if(VAER||VAER_HENTER||!(konto&&SES))return;
