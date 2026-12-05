@@ -128,6 +128,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .sum h2{font-size:27px;margin:0 0 6px}
 .row{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .row b{color:var(--mut);font-weight:500;display:inline-block;min-width:150px}
+.relhint{font-size:12.5px;color:var(--mut);margin:14px 0 0;text-align:center}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 4px;font-size:14px;color:#46586a}
 .consent input{margin-top:4px;width:18px;height:18px}
 .tb{margin:30px auto 26px;max-width:520px;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}.tb h3{margin:0 0 6px;font-size:18px;color:var(--ink)}.tb p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:#46586a}.tb textarea{min-height:96px;resize:vertical}.tbc{display:flex;gap:10px;align-items:flex-start;margin:12px 0 8px;font-size:14.5px;color:var(--ink);cursor:pointer}.tbc input{width:18px;height:18px;margin-top:2px;flex:none}#tb_ew{margin:0 0 6px}.tb .tbf{font-size:12.5px;color:var(--mut);margin:8px 0 12px}.tb button.outline{width:100%}.tbok{text-align:center;padding:10px 0 4px}.tbok b{display:block;font-size:20px;color:var(--blue);margin:6px 0 4px}.tbok span{font-size:14px;color:var(--mut)}.hj,.tbok b .hj{color:#9b2335;font-size:.8em}.tbok i{font-style:normal;font-size:30px;color:var(--blue)}
@@ -216,7 +217,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 #r_fra{background:#eaf6ef;border:1px solid #bfe0cc;color:#245c3b;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 12px;text-align:left}
 
 /* ---------- Kvalitetsdetaljer ---------- */
-.okc svg{width:40px;height:40px;fill:none;stroke:#2e7d4f;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:tegnHake .5s .25s cubic-bezier(.65,0,.35,1) forwards}
+.okc svg{width:40px;height:40px;fill:none;stroke:#2e7d4f;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:tegnHake 1.2s .55s cubic-bezier(.45,0,.25,1) forwards}
 .okc{animation:sirkelInn .45s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes tegnHake{to{stroke-dashoffset:0}}@keyframes sirkelInn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 button,.primary,.sek,.opt,.chip{transition:transform .12s ease,background-color .15s,border-color .15s,color .15s,box-shadow .15s}
@@ -385,6 +386,7 @@ kbd{font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--li
 .bmk .ja{background:#14496e;color:#fff;border:0}.bmk .nei{background:none;border:0;color:var(--mut)}
 
 /* Ett kort, ikke to: knappen i kortet arver ikke vanlig knappestil */
+.ord.xk{border-left-width:4px}.k-s-sok{border-left-color:#7fb0d8!important}.k-s-bek{border-left-color:#2f9e73!important}.k-s-ok{border-left-color:#1f7a4d!important}.k-s-rod{border-left-color:#d9534f!important}.k-s-svar{border-left-color:#e0a100!important}.k-s-avb{border-left-color:#c3ccd4!important}
 .ord.xk>.xoh{border:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
 
 /* Statusmerket står ikke tett inntil språket */
@@ -722,7 +724,7 @@ img{filter:brightness(.95)}
   <div id="sl_ferdig" style="display:none">
    <h1>Kontoen er slettet</h1>
    <p style="font-size:15px;line-height:1.6">Takk for at du brukte Tolkeekspert. Du er velkommen tilbake når du trenger tolk.</p>
-   <button class="guest" onclick="location.reload()">Til forsiden</button>
+   <button class="guest" onclick="(window.__ut=true,location.reload())">Til forsiden</button>
   </div>
  </div></div>
 </div>
@@ -800,6 +802,7 @@ img{filter:brightness(.95)}
       <button class="back" id="backBtn" onclick="prev()">← Tilbake</button>
       <button class="next" onclick="next()">Fortsett</button>
      </div>
+     <p class="relhint">Last ikke siden på nytt (F5) mens du bestiller. Da mister du alt du har fylt ut.</p>
     </div>
     <div id="sum" class="sum" style="display:none"></div>
    </div>
@@ -997,10 +1000,10 @@ async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").va
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
  $("e3").textContent="";$("g_m").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("g_m").textContent="Dersom e-postadressen er registrert hos oss, har vi sendt en kode på e-post."}
 async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
-function loggUt(){glemS();location.reload()}
-function tilStart(){location.href=location.pathname}   // ny, ren side: alt som er skrevet og påbegynt nullstilles. Innloggingen beholdes.
+function loggUt(){glemS();(window.__ut=true,location.reload())}
+function tilStart(){window.__ut=true;location.href=location.pathname}   // ny, ren side: alt som er skrevet og påbegynt nullstilles. Innloggingen beholdes.
 function kmsg(id,t,ok){const e=$(id);e.textContent=t;e.className="ferr"+(ok?" ok":"")}
-function utloptKonto(){glemS();location.reload()}
+function utloptKonto(){glemS();(window.__ut=true,location.reload())}
 const SIDER=["home","booking","jobb","kontoside","pwside","slettside","ordresside"];
 const KSP_AKT={kontoside:"konto",pwside:"pw",slettside:"slett"};
 function kspFyll(id){const a=KSP_AKT[id];if(!a||!(konto&&SES))return;const e=document.querySelector("#"+id+" .ksp");if(!e)return;const b=(k,t,f,c)=>'<button class="'+(a===k?"on ":"")+(c||"")+'" onclick="'+f+'"><i></i>'+t+'</button>';
@@ -1053,7 +1056,7 @@ const TREKANT='<svg class="trek" viewBox="0 0 24 24" aria-hidden="true"><path d=
 function svarBoks(o){const s=o.svar;return '<div class="osvar"><div><b>Bekreft varigheten</b><span>Tolken oppga kl. '+esc(s.tolk)+' (bestilt '+esc(s.bestilt)+')'+(s.fakt?', faktureres '+esc(s.fakt):'')+'. Svar innen '+esc(s.frist)+'. Svarer du ikke, fakturerer vi tiden tolken har oppgitt.</span></div><div class="osk"><a class="primary" href="'+esc(s.url)+'&b=ja" target="_blank" rel="noopener">Ja, det stemmer</a><a class="sek" href="'+esc(s.url)+'&b=nei" target="_blank" rel="noopener">Nei, rett tidspunktet</a></div></div>'}
 function ordKort(o){const v=vurdTxt(o),open=XOPEN.has(o.id);
  const tl=o.ute&&o.gmlTolk?'<span class="xgml"><s>'+esc(o.gmlTolk)+'</s><em>Møtte ikke opp</em></span>':(o.tolk?'<span class="ot">Tolk: '+esc(o.tolk)+'</span>':'');
- return '<div class="ord xk'+(o.status==="Avbestilt"?' av':'')+(o.svar?' svar':'')+(open?' open':'')+'" id="ok_'+esc(o.id)+'"><button class="xoh" aria-expanded="'+open+'" onclick="xAapne(\''+esc(o.id)+'\')"><span class="xt"><span class="oh"><b>'+esc(o.sprak)+'</b><span class="os '+(o.svar?'s-svar':(STKL[o.status]||""))+'">'+(o.svar?TREKANT+'Trenger svar':esc(o.status))+'</span></span>'+
+ return '<div class="ord xk k-'+(o.svar?'s-svar':(STKL[o.status]||'s-x'))+(o.status==="Avbestilt"?' av':'')+(o.svar?' svar':'')+(open?' open':'')+'" id="ok_'+esc(o.id)+'"><button class="xoh" aria-expanded="'+open+'" onclick="xAapne(\''+esc(o.id)+'\')"><span class="xt"><span class="oh"><b>'+esc(o.sprak)+'</b><span class="os '+(o.svar?'s-svar':(STKL[o.status]||""))+'">'+(o.svar?TREKANT+'Trenger svar':esc(o.status))+'</span></span>'+
   '<span class="om">'+datoNo(o.dato)+' kl. '+esc(o.kl)+' · '+esc(o.metode)+' · #'+esc(o.id)+'</span>'+tl+(v?'<span class="ov">'+v+'</span>':'')+'</span><svg class="xchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
   '<div class="xob"><div><div class="xin">'+xBody(o)+'</div></div></div></div>'}
 const XOPEN=new Set();
@@ -1253,7 +1256,7 @@ let ETTER="";(()=>{try{const p=new URLSearchParams(location.search);if(p.has("mi
 (async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(!konto){$("homebar").innerHTML=radHtml(n0||"");$("homebar").style.display="flex";$("navlogin").style.display="none";vaerVis()}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}}else{if(r&&r.utlopt)glemS();oppdaterHome();if(ETTER==="mine")openLogin()}})();
 const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
 setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
- if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();location.reload()}},30000);
+ if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();(window.__ut=true,location.reload())}},30000);
 async function slettKonto(){const b=$("sl_b");b.disabled=true;b.textContent="Sletter …";
  const r=await api({a:"slett",s:SES,tilb:$("sl_t").value.trim()});
  if(r.ok){glemS();SES="";konto=null;$("sl_inn").style.display="none";$("sl_ferdig").style.display="";window.scrollTo(0,0)}
@@ -1272,7 +1275,7 @@ async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;
  if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Tusen takk for tilbakemeldingen! <span class="hj" aria-hidden="true">♥</span></b><span>Vi leser alle tilbakemeldinger. Neste gang du bestiller hos oss, har vi kanskje justert tjenesten akkurat slik du foreslo.'+(em?' Vi tar kontakt på e-post hvis vi vil høre mer.':'')+'</span></div>';
  else{b.disabled=false;b.textContent="Send tilbakemelding";$("tb_e").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen."}}
 function ferdig(t,x,k){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
- s.innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+tbBoks(k||"Endring")+ordTilbKnapp()+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+ s.innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+tbBoks(k||"Endring")+ordTilbKnapp()+'<button class="primary" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
  document.querySelector(".layout").style.display="block";$("stack").style.display="none";window.scrollTo(0,0)}
 async function finn(){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
@@ -1285,7 +1288,7 @@ function summaryAvb(){
  s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
  '<div class="note2"><b>'+(fant.gebyr?"Oppdraget starter om mindre enn 24 timer. Du vil bli fakturert for hele oppdraget.":"Avbestillingen er kostnadsfri.")+'</b><br>Vilkår: avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget.</div>'+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
- '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():location.reload()">Avbryt</button><button class="next" id="send" onclick="sendAvb()">Bekreft avbestilling</button></div>';
+ '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():(window.__ut=true,location.reload())">Avbryt</button><button class="next" id="send" onclick="sendAvb()">Bekreft avbestilling</button></div>';
 }
 async function sendAvb(){
  const b=$("send");b.disabled=true;b.textContent="Avbestiller …";
@@ -1302,7 +1305,7 @@ function summaryEndre(){
  'Vi sender forespørselen først til tolken som har oppdraget. Takker hun ja til nytt tidspunkt innen rimelig tid, flyttes oppdraget uten kostnad. Kan hun ikke, eller svarer hun ikke, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.'+(fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Kan ikke tolken ta nytt tidspunkt, faktureres det opprinnelige oppdraget for hele avtalt tid.</b>':"")
  :'Ingen tolk har takket ja til oppdraget ennå. Vi sender ny forespørsel til tolkene på det nye tidspunktet, og det opprinnelige oppdraget avbestilles uten kostnad.')+'</div>'+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
- '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():location.reload()">Avbryt</button><button class="next" id="send" onclick="sendEndre()">Send endring</button></div>';
+ '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():(window.__ut=true,location.reload())">Avbryt</button><button class="next" id="send" onclick="sendEndre()">Send endring</button></div>';
 }
 async function sendEndre(){
  const b=$("send");b.disabled=true;b.textContent="Sender …";
@@ -1731,6 +1734,9 @@ function feilFor(q,R){const v=R.v;if(R.err)return R.err;
 /* Feilmeldingen forsvinner så snart svaret er rettet (sjekkes mens kunden skriver eller trykker) */
 function errSjekk(){const e=$("err");if(!e||!e.textContent||e.textContent==="Sjekker …")return;const q=act()[i];if(!q)return;let m;try{m=feilFor(q,read(q))}catch(x){return}
  if(!m){e.textContent="";document.querySelectorAll("#qbox .bad").forEach(x=>x.classList.remove("bad"))}}
+document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.id==="ok2")){const a=$("ok1"),b=$("ok2"),m=$("err2");if(a&&b&&m&&a.checked&&b.checked&&/krysse/.test(m.textContent))m.textContent=""}});
+window.__sendt=false;window.__ut=false;
+window.addEventListener("beforeunload",e=>{const b=$("booking");if(window.__sendt||window.__ut||!b||b.style.display!=="block")return;if(!Object.keys(vals||{}).length)return;e.preventDefault();e.returnValue=""});
 document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#qbox"))setTimeout(errSjekk,30)});
@@ -1789,7 +1795,7 @@ function summary(){
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
  '<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>'+
   '<div class="fremdrift" id="fd2" style="margin:14px 0 0"><i></i></div><div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
- '<div class="actions"><button class="back" onclick="editing=true;i=act().length-1;render()">← Rediger</button><button class="next" id="send" onclick="send()">Send bestilling</button></div>';
+ '<div class="actions"><button class="back" onclick="editing=true;i=act().length-1;render()">← Rediger</button><button class="next" id="send" onclick="send()">Send bestilling</button></div><p class="relhint">Last ikke siden på nytt (F5). Da mister du alt du har fylt ut.</p>';
  if(TS_SITE&&!(konto&&SES)&&!(samme&&samme.t))tsMount("ts_pre");
 }
 async function send(){
@@ -1809,9 +1815,9 @@ async function send(){
    if(gs){const tx=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify(data)})).text();if(!/^ok/.test(tx))throw new Error(tx);window.__tid=tx;try{fetch(SUBMIT_URL,{method:"POST",keepalive:true,body:JSON.stringify({a:"utsend"})}).catch(()=>{})}catch(e){}}
    else await fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw new Error()});
   }
-  await stoppFremdrift(fd2,true);
+  await stoppFremdrift(fd2,true);window.__sendt=true;
   KAL={dato:vals.date,kl:vals.time,sprak:vals.language==="Annet"?(vals.otherlang||"Annet"):vals.language,metode:vals.method,sted:vals.method==="Fremmøtetolking"?(vals.place||""):""};
-  $("sum").innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><button class="sek kalb" onclick="lagKal(KAL)">'+KAL_IK+'Legg i kalenderen</button>'+(konto&&SES?'':kontoTilbud())+(konto&&SES?folgBoks():'')+bmKort()+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+(konto&&SES?'':ordTilbKnapp())+'<button class="'+(konto&&SES?'outline':'primary')+'" onclick="location.reload()">Til forsiden</button></div>';
+  $("sum").innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><button class="sek kalb" onclick="lagKal(KAL)">'+KAL_IK+'Legg i kalenderen</button>'+(konto&&SES?'':kontoTilbud())+(konto&&SES?folgBoks():'')+bmKort()+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+(konto&&SES?'':ordTilbKnapp())+'<button class="'+(konto&&SES?'outline':'primary')+'" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";window.scrollTo(0,0);
  }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
