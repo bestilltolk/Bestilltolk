@@ -386,6 +386,8 @@ kbd{font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--li
 .bmk .ja{background:#14496e;color:#fff;border:0}.bmk .nei{background:none;border:0;color:var(--mut)}
 
 /* Ett kort, ikke to: knappen i kortet arver ikke vanlig knappestil */
+.calv{display:grid;gap:10px}.calb{display:block;width:100%;box-sizing:border-box;text-align:center;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#14496e;font:700 15px inherit;text-decoration:none;cursor:pointer}.calb:hover{border-color:#9fbfd6;background:#f3f8fc}
+@media (prefers-color-scheme:dark){html .calb{background:#15283a;border-color:#2c4963;color:#a8d6f5}html .ko li span{color:#8cc8f2!important}}
 .ord.xk{border-left-width:4px}.k-s-sok{border-left-color:#7fb0d8!important}.k-s-bek{border-left-color:#2f9e73!important}.k-s-ok{border-left-color:#1f7a4d!important}.k-s-rod{border-left-color:#d9534f!important}.k-s-svar{border-left-color:#e0a100!important}.k-s-avb{border-left-color:#c3ccd4!important}
 .ord.xk>.xoh{border:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
 
@@ -961,9 +963,9 @@ async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$
  $("e1").textContent="Logger inn …";const fd=startFremdrift("fd1");const r=await api({a:"logg",e,p});if(!r.ok){stoppFremdrift(fd,false);return $("e1").textContent=r.melding||"Noe gikk galt."}await stoppFremdrift(fd,true);inn(r)}
 var KFG=false,GJEST=null;
 /* Takkesiden: kort «Finn oss raskt» */
-function bmKort(){if(!bmVis())return"";return '<div class="bm bmrad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><div><b>Finn oss raskt når du trenger tolk igjen</b><span>Når det haster, skal du slippe å lete. Legg Tolkeekspert i bokmerkelinjen, så er vi alltid ett klikk unna.</span><div class="bmk"><button type="button" class="ja" onclick="bmLegg(this.closest(\'.bmrad\'))">Legg til</button><button type="button" class="nei" onclick="bmSett(\'nei\');this.closest(\'.bmrad\').remove()">Ikke nå</button></div></div></div>'}
+function bmKort(){if(!bmVis())return"";return '<div class="bm bmrad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><div><b>Finn oss raskt når du trenger tolk igjen</b><span>Når det haster, skal du slippe å lete. Legg Tolkeekspert i bokmerkelinjen, så er vi alltid ett klikk unna.</span><div class="bmk"><button type="button" class="ja" onclick="bmLegg(this.closest(\'.bmrad\'))">Slik gjør du</button><button type="button" class="nei" onclick="bmSett(\'nei\');this.closest(\'.bmrad\').remove()">Ikke nå</button></div></div></div>'}
 /* «Finn oss raskt»: snarvei (Chrome/Edge) eller veiledning for bokmerke. Nettlesere tillater ikke at en side legger seg selv i bokmerkene. */
-let BM_P=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BM_P=e});addEventListener("appinstalled",()=>{bmSett("ja");document.querySelectorAll(".bmrad,.bmlnk").forEach(x=>x.remove())});
+let BM_P=null;   // ingen installasjonsdialog: kunden skal bare få en enkel veiledning
 const bmSett=v=>{try{localStorage.setItem("bt_bm",v)}catch(e){}};
 function bmVis(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return false;return !localStorage.getItem("bt_bm")}catch(e){return true}}
 async function bmLegg(b){if(BM_P){const p=BM_P;BM_P=null;p.prompt();try{const v=await p.userChoice;if(v&&v.outcome==="accepted"){bmSett("ja");if(b&&b.classList.contains("bmrad"))b.remove();return}}catch(e){}}
@@ -1375,6 +1377,16 @@ function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du
 
 /* Kalender (.ics) */
 function lagKal(o){const d=String(o.dato||"").slice(0,10),m=String(o.kl||"").match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!m)return;
+ const dd=d.replace(/-/g,""),L=(h,mi)=>dd+"T"+p2(h)+mi+"00",I=(h,mi)=>d+"T"+p2(h)+":"+mi+":00",q=encodeURIComponent;
+ const sum="Tolk: "+(o.sprak||"")+(o.metode?" ("+o.metode+")":""),bes=(o.id?"Oppdragsnr. "+o.id+". ":"")+"Bestilt via Tolkeekspert.",sted=o.sted||"";
+ const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+q(sum)+"&dates="+L(m[1],m[2])+"/"+L(m[3],m[4])+"&details="+q(bes)+"&location="+q(sted)+"&ctz=Europe%2FOslo";
+ const ol=b=>"https://"+b+"/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject="+q(sum)+"&startdt="+q(I(m[1],m[2]))+"&enddt="+q(I(m[3],m[4]))+"&body="+q(bes)+"&location="+q(sted);
+ const apple=/iPhone|iPad|Macintosh/.test(navigator.userAgent);KALO=o;
+ let dl=$("kaldlg");if(!dl){dl=document.createElement("dialog");dl.id="kaldlg";dl.className="vdlg bmdlg";document.body.appendChild(dl)}
+ dl.innerHTML='<div class="vin"><h2>Legg i kalenderen</h2><p class="hint" style="margin:0 0 12px">Velg kalenderen du bruker. Oppdraget åpnes i kalenderen, og du trykker lagre der.</p><div class="calv"><a class="calb" href="'+g+'" target="_blank" rel="noopener">Google Kalender</a><a class="calb" href="'+ol("outlook.live.com")+'" target="_blank" rel="noopener">Outlook.com</a><a class="calb" href="'+ol("outlook.office.com")+'" target="_blank" rel="noopener">Outlook på jobb (Microsoft 365)</a>'+(apple?'<button type="button" class="calb" onclick="lagIcs(KALO)">Apple Kalender</button>':'')+'</div></div><div class="vb"><button class="outline" onclick="this.closest(\'dialog\').close()">Lukk</button></div>';
+ try{dl.showModal()}catch(e){dl.setAttribute("open","")}}
+let KALO=null;
+function lagIcs(o){const d=String(o.dato||"").slice(0,10),m=String(o.kl||"").match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!m)return;
  const dd=d.replace(/-/g,""),t=(h,mi)=>dd+"T"+p2(h)+mi+"00",e=x=>String(x||"").replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
  const sum="Tolk: "+(o.sprak||"")+(o.metode?" ("+o.metode+")":""),bes=(o.id?"Oppdragsnr. "+o.id+"\n":"")+"Bestilt via Tolkeekspert.";
  const now=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
