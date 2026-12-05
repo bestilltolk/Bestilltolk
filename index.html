@@ -231,7 +231,7 @@ button:not(:disabled):active,.opt:active,.chip:active{transform:scale(.97)}
 .tomt{text-align:center;padding:26px 10px}.tomt h3{margin:0 0 6px;font-size:19px}.tomt p{color:var(--mut);margin:0 auto 16px;max-width:380px}.tomt .primary{width:auto;display:inline-block}
 .nettmld{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:300;background:#102a3d;color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;pointer-events:none;max-width:92vw;text-align:center}
 .nettmld.vis{opacity:1;transform:translateX(-50%)}.nettmld.ok{background:#1f6b3e}
-.note2 table,#o_liste,.done,.prisrad,.okort,.orad{font-variant-numeric:tabular-nums}
+.note2 table,.om,.prisrad,.okort,.orad,.orow{font-variant-numeric:tabular-nums}
 @media print{
  header,nav,.kbar,#homebar,#kontolinje,.skip,footer,.nettmld,.knapper,.kbn,button,.primary,.sek,#tabs,.ktip,.ksp,.hlab,.chips{display:none!important}
  body{background:#fff!important;color:#000!important;font-size:12pt}
@@ -288,7 +288,7 @@ button:not(:disabled):active,.opt:active,.chip:active{transform:scale(.97)}
 .xinfo{font-size:14px;background:#eef5fb;border:1px solid #c7dbea;border-radius:10px;padding:10px 12px;margin-bottom:12px}
 .xtlf{font-size:14px;margin:0 0 12px}.xtlf a{color:var(--blue);font-weight:600}
 @media(max-width:600px){.xgrid{grid-template-columns:1fr}.xacts{grid-template-columns:1fr 1fr}}
-@media (prefers-color-scheme:dark){.xact,.xopt,.xfav,.xbkft{background:#15283a;border-color:#2c4963;color:var(--ink)}.xact.on{background:#1c3a52}.xact svg{stroke:#8cc8f2}.xpanel{background:#122232}.xlive{background:#2a1418;border-color:#5c2a33}.xlive h4,.xlive p{color:#f2b8c0}.xbkft{border-color:#5c2a33}.xny{background:#173a29;border-color:#24563b}.xny b,.xny .xsmall{color:#9fe3b8}.xprog,.xinfo{background:#1c3045;border-color:#2c4963}.xwarn{background:#3a2e12;color:#f2c76b}.xok{background:#173a29;border-color:#24563b;color:#9fe3b8}.xlaas{background:#1c3045;color:#c4d3df}.xgml em{background:#1c3045;color:#a7b7c6}.xopt.on{background:#2f7bb5;border-color:#2f7bb5;color:#fff}.os.s-rod{background:#3a1a20;color:#f2a0ad}.xs button:not(.on){color:#3b5469!important}.xfav:not(.on) .xh2{color:#3b5469!important}.xgml s{color:#9aa8b5!important}.xdisk{color:#c3b0ba!important}.kbu[onclick="loggUt()"],.nb{color:#a9b8c5!important}.ogr-dag{color:#f2a0ad!important}.bm{background:#132634!important}.bm>svg{background:#3a2e12!important;stroke:#f2c76b!important}.bmk .ja{background:#2f7bb5!important}.bmlnk{color:#9fd0f0!important}.sbr{box-shadow:none}.sli li>svg,.folg>svg{background:#1c3a52!important;stroke:#8cc8f2!important}.sfon{border-color:#0a141c;box-shadow:none}.scta{background:#2f7bb5!important}.folg{background:#13283a!important}section.info.selv{background:#0f1c27!important}.xact.red{color:#f2a0ad!important}.xact.red svg{stroke:#f2a0ad!important}.xfav.on{background:#2a1820;border-color:#7a3a46}.xfav.on .xh2{color:#ff5a6e}}
+@media (prefers-color-scheme:dark){.xact,.xopt,.xfav,.xbkft{background:#15283a;border-color:#2c4963;color:var(--ink)}.xact.on{background:#1c3a52}.xact svg{stroke:#8cc8f2}.xpanel{background:#122232}.xlive{background:#2a1418;border-color:#5c2a33}.xlive h4,.xlive p{color:#f2b8c0}.xbkft{border-color:#5c2a33}.xny{background:#173a29;border-color:#24563b}.xny b,.xny .xsmall{color:#9fe3b8}.xprog,.xinfo{background:#1c3045;border-color:#2c4963}.xwarn{background:#3a2e12;color:#f2c76b}.xok{background:#173a29;border-color:#24563b;color:#9fe3b8}.xlaas{background:#1c3045;color:#c4d3df}.xgml em{background:#1c3045;color:#a7b7c6}.xopt.on{background:#2f7bb5;border-color:#2f7bb5;color:#fff}.os.s-rod{background:#3a1a20;color:#f2a0ad}.xs button:not(.on){color:#3b5469!important}.xfav:not(.on) .xh2{color:#3b5469!important}.xgml s{color:#9aa8b5!important}.xdisk{color:#c3b0ba!important}.kbu[onclick="loggUt()"],.nb{color:#a9b8c5!important}.ogr-dag{color:#f2a0ad!important}html .ktip{color:#dfe8ef!important;border-top-color:rgba(255,255,255,.06)!important;background:linear-gradient(90deg,#16293a,#132433 45%,#112030)!important}.ktip .vtx b{color:#fff!important}.ktip .kmet{color:#9fb0bf!important}.ktip .vsk{background:linear-gradient(90deg,#1c3347 25%,#24405a 50%,#1c3347 75%)!important;background-size:200% 100%!important}html .vx-sol,html .vx-delvis{background:linear-gradient(90deg,#3a2d14,#2a2a22 38%,#152635)!important}html .vx-regn,html .vx-torden,html .vx-sludd{background:linear-gradient(90deg,#14283b,#152a3c 40%,#122333)!important}html .vx-sno{background:linear-gradient(90deg,#1b3046,#1a2e42 40%,#152738)!important}html .vx-natt,html .vx-skynatt{background:linear-gradient(90deg,#141c33,#152036 45%,#132233)!important}.vf-cl{background:#9fb4c8!important;opacity:.25!important}.vf-sol::after{opacity:.45}.vf-sol{opacity:.7}.vf-sn{color:#cfe2f2!important}.vf-dr{background:rgba(160,200,235,.45)!important}.vf-st{background:#e8eefc!important}.vf-lyn{background:#cfe0ff!important}html .kbar{background:rgba(15,28,39,.72)!important}html .ovs{background:#132634!important}html .ovpil{background:#2f4a62!important;box-shadow:none!important}html .ovs button{color:#a8c4da!important}html .ovs button.on{color:#fff!important}@media(hover:hover){.ord.xk:not(.open):hover{border-color:#3d6584!important;box-shadow:0 14px 30px rgba(0,0,0,.35)!important}}.bm{background:#132634!important}.bm>svg{background:#3a2e12!important;stroke:#f2c76b!important}.bmk .ja{background:#2f7bb5!important}.bmlnk{color:#9fd0f0!important}.sbr{box-shadow:none}.sli li>svg,.folg>svg{background:#1c3a52!important;stroke:#8cc8f2!important}.sfon{border-color:#0a141c;box-shadow:none}.scta{background:#2f7bb5!important}.folg{background:#13283a!important}section.info.selv{background:#0f1c27!important}.xact.red{color:#f2a0ad!important}.xact.red svg{stroke:#f2a0ad!important}.xfav.on{background:#2a1820;border-color:#7a3a46}.xfav.on .xh2{color:#ff5a6e}}
 /* Universell utforming */
 .skip{position:absolute;left:12px;top:-60px;z-index:999;background:#14496e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
 :focus-visible{outline:3px solid #2b8fd0;outline-offset:2px}
@@ -383,6 +383,76 @@ kbd{font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--li
 .bmk{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .bmk button{width:auto;margin:0;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
 .bmk .ja{background:#14496e;color:#fff;border:0}.bmk .nei{background:none;border:0;color:var(--mut)}
+
+/* Ett kort, ikke to: knappen i kortet arver ikke vanlig knappestil */
+.ord.xk>.xoh{border:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+
+/* Statusmerket står ikke tett inntil språket */
+.ord.xk .oh{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 8px}
+/* iPhone: ingen grå blink ved trykk, ingen tekstforstørring ved rotering, ingen zoom i felt, vinduer blar ikke siden bak */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:700px){.octl input,.octl select{font-size:16px}}
+dialog,dialog .vin{overscroll-behavior:contain}
+
+/* ===== v70: værstripe ===== */
+.ktip{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px;height:38px;padding:0 28px;margin:0;position:relative;overflow:hidden;font-size:13.5px;line-height:1.3;color:#1f3a50;border-top:1px solid rgba(23,75,112,.08);background:linear-gradient(90deg,#e6edf3,#eef3f7 45%,#f5f8fa);transition:background .6s}
+.ktip[hidden]{display:flex!important}
+#homebar .ktip.kw{flex-basis:auto;width:calc(100% + 56px);margin:10px -28px -10px;padding:0 28px;font-size:13.5px}
+.ktip .vik{display:inline-flex;flex:none;position:relative;z-index:1}.ktip .vik svg{width:24px;height:24px}
+.ktip .vtx{position:relative;z-index:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:vinn .5s ease both}.ktip .vtx b{font-size:14.5px;font-weight:800;color:#14304a}
+.ktip .kmet{position:relative;z-index:1;margin-left:auto;padding-left:12px;font-size:11.5px;color:#5f6f80;white-space:nowrap}
+.ktip .vsk{display:block;height:10px;width:min(420px,60%);border-radius:5px;background:linear-gradient(90deg,#dbe5ed 25%,#eaf0f5 50%,#dbe5ed 75%);background-size:200% 100%;animation:skin 1.2s linear infinite}
+@keyframes vinn{from{opacity:0}to{opacity:1}}
+.vfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vx-sol{background:linear-gradient(90deg,#ffeccb,#fff6e6 38%,#f7f9fb)}.vx-delvis{background:linear-gradient(90deg,#fdf0dc,#eef3f8 45%,#f6f9fb)}
+.vx-natt{background:linear-gradient(90deg,#dfe5f2,#ebeff7 45%,#f5f7fb)}.vx-skynatt{background:linear-gradient(90deg,#e0e5ee,#eceff4 45%,#f5f7fa)}
+.vx-sky{background:linear-gradient(90deg,#e1e7ed,#edf1f5 45%,#f6f8fa)}.vx-take{background:linear-gradient(90deg,#e6e9ec,#eff1f3 50%,#f7f8f9)}
+.vx-regn{background:linear-gradient(90deg,#d8e4ef,#e8eff6 40%,#f4f7fa)}.vx-torden{background:linear-gradient(90deg,#d5dce6,#e6ebf1 40%,#f2f5f8)}
+.vx-sno,.vx-sludd{background:linear-gradient(90deg,#e7f0f8,#f2f6fb 40%,#fafcfe)}
+.vf-sn{position:absolute;top:-14px;display:block;color:#7fa6c6;animation:snfall linear infinite,snsway ease-in-out infinite alternate}.vf-sn svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@keyframes snfall{from{transform:translateY(0) rotate(0)}to{transform:translateY(58px) rotate(120deg)}}
+@keyframes snsway{from{margin-left:-5px}to{margin-left:5px}}
+.vf-dr{position:absolute;top:-10px;width:1.5px;height:7px;border-radius:2px;background:rgba(70,110,145,.38);animation:drfall linear infinite}
+@keyframes drfall{from{transform:translateY(0)}to{transform:translateY(54px)}}
+.vf-cl{position:absolute;left:-200px;height:22px;border-radius:50%;background:#fff;filter:blur(7px);animation:cldrift linear infinite}
+@keyframes cldrift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 400px))}}
+.vf-sol{position:absolute;left:-40px;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.55) 0 18%,rgba(255,214,140,.25) 34%,transparent 62%)}
+.vf-sol::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,196,90,.18) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 66%);mask:radial-gradient(circle,#000 20%,transparent 66%);animation:solrot 80s linear infinite}
+.vf-sol.liten{transform:scale(.75)}
+@keyframes solrot{to{transform:rotate(360deg)}}
+.vf-st{position:absolute;width:2px;height:2px;border-radius:50%;background:#7d8fb5;animation:stglimt 4s ease-in-out infinite}
+@keyframes stglimt{0%,100%{opacity:.25}50%{opacity:.9}}
+.vf-lyn{position:absolute;inset:0;background:#fff;opacity:0;animation:lyn 11s ease-out infinite}
+@keyframes lyn{0%,91%,100%{opacity:0}92%{opacity:.55}94%{opacity:0}95%{opacity:.35}97%{opacity:0}}
+@media(max-width:760px){.ktip{height:50px;padding:0 16px;font-size:13px}#homebar .ktip.kw{width:calc(100% + 56px);margin:10px -28px -10px;padding:0 28px}.ktip .vtx{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ktip .kmet{font-size:10.5px;max-width:52px;white-space:normal;text-align:right;line-height:1.2}.kbar .ktip{display:none!important}}
+@media(prefers-reduced-motion:reduce){.vfx *,.vfx *::after{animation:none!important}.vf-cl{left:auto;right:10%}}
+@media print{.ktip{display:none!important}}
+.ktip:not([hidden]){animation:none!important}
+/* ===== v70: små detaljer ===== */
+@media(hover:hover){.ord.xk:not(.open){transition:transform .2s cubic-bezier(.2,.9,.3,1),box-shadow .2s,border-color .2s}.ord.xk:not(.open):hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(16,42,61,.12);border-color:#b8cfe0}}
+.skel{min-height:86px}
+#o_m{min-height:20px}
+.ovs{position:relative;background:#eef2f6;border:0;padding:3px;border-radius:11px}
+.ovs button{position:relative;z-index:1;background:none!important;height:36px;border-radius:8px;color:#4a6276!important;font-weight:600}
+.ovs button.on{color:#14304a!important}
+.ovpil{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(16,42,61,.14);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.ovs.l .ovpil{transform:translateX(100%)}
+.field:focus,.octl input:focus,.octl select:focus,textarea:focus{outline:none;border-color:#2b8fd0;box-shadow:0 0 0 4px rgba(43,143,208,.18)}
+#toast{position:fixed;left:50%;top:14px;z-index:200;transform:translate(-50%,-120%);max-width:min(560px,calc(100% - 32px));background:rgba(28,40,52,.94);color:#fff;border-radius:16px;padding:11px 18px;font-size:14.5px;font-weight:600;line-height:1.4;display:flex;gap:10px;align-items:flex-start;box-shadow:0 12px 34px rgba(0,0,0,.22);transition:transform .45s cubic-bezier(.2,.9,.3,1.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#toast.vis{transform:translate(-50%,0)}
+#toast i{flex:none;width:20px;height:20px;border-radius:50%;background:#34c759;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;margin-top:1px}
+.sideinn{animation:sideinn .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sideinn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kbar{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom-color:transparent!important;transition:border-color .2s,box-shadow .2s}
+.kbar.skygge{border-bottom-color:rgba(16,42,61,.10)!important;box-shadow:0 6px 18px rgba(16,42,61,.05)}
+.kbw{position:relative}
+.kbt{position:absolute;left:44px;top:50%;transform:translateY(-35%);opacity:0;font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;transition:opacity .2s,transform .2s;pointer-events:none}
+.kbar.tit .kbt{opacity:1;transform:translateY(-50%)}
+.kbar.tit .kbs{opacity:0}.kbs{transition:opacity .2s}
+.fi{opacity:0;transform:translateY(16px)}.fi.fi-vis{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1)}
+@media(max-width:600px){dialog.vdlg{margin:auto 0 0;width:100%;max-width:none;max-height:88vh;border-radius:18px 18px 0 0;animation:ark .38s cubic-bezier(.2,.9,.3,1.04)}dialog.vdlg::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#cfd8e0;margin:8px auto 0}}
+@keyframes ark{from{transform:translateY(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.sideinn,dialog.vdlg{animation:none}.fi{opacity:1;transform:none}#toast{transition:none}.ovpil{transition:none}}
 </style>
 <style>/* ---------- Mørk modus (følger innstillingen på enheten) ---------- */
 @media (prefers-color-scheme:dark){
@@ -581,7 +651,7 @@ img{filter:brightness(.95)}
   <p class="lead2">Følg bestillingene dine, se tidligere oppdrag og bestill samme tolk igjen.</p>
   <div class="octl"><input id="o_q" type="search" placeholder="Søk i språk, tolk eller oppdragsnummer" aria-label="Søk" oninput="ovQ(this.value)">
    <select id="o_s" aria-label="Sorter" onchange="ovS(this.value)"><option value="std">Sorter: Nyeste først</option><option value="dato_e">Eldste først</option><option value="sprak">Språk A–Å</option><option value="metode">Tolkemetode</option><option value="status">Status</option><option value="tolk">Tolk A–Å</option></select>
-   <div class="ovs" role="group" aria-label="Visning"><button id="ov_kort" onclick="ovV('kort')">Kort</button><button id="ov_liste" onclick="ovV('liste')">Liste</button></div></div>
+   <div class="ovs" role="group" aria-label="Visning"><span class="ovpil" aria-hidden="true"></span><button id="ov_kort" onclick="ovV('kort')">Kort</button><button id="ov_liste" onclick="ovV('liste')">Liste</button></div></div>
   <p class="nb"><span class="ast">*</span> Viser bestillinger lagt inn med kontoens e-postadresse. Bestiller en kollega med en annen kontakt-e-post, vises den ikke her.</p>
   <div class="ferr" id="o_m" role="alert"></div>
   <div id="o_liste"></div>
@@ -887,7 +957,12 @@ const KSP_AKT={kontoside:"konto",pwside:"pw",slettside:"slett"};
 function kspFyll(id){const a=KSP_AKT[id];if(!a||!(konto&&SES))return;const e=document.querySelector("#"+id+" .ksp");if(!e)return;const b=(k,t,f,c)=>'<button class="'+(a===k?"on ":"")+(c||"")+'" onclick="'+f+'"><i></i>'+t+'</button>';
  e.innerHTML='<div class="kspp">'+avHtml(true)+'<div><b>'+esc(konto.firma)+'</b><small>'+esc(konto.epost)+'</small></div></div>'}
 function kspFak(){if($("kontoside").style.display!=="block")visKonto();const d=document.querySelector(".kdet");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}
-function visSide(id){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";const hl=$("hentLast");if(hl)hl.style.display="none";ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";kbarFyll(id);kspFyll(id);window.scrollTo(0,0)}
+function visSide(id){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";const hl=$("hentLast");if(hl)hl.style.display="none";ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";sideInn($(id));kbarFyll(id);kspFyll(id);window.scrollTo(0,0);kbarTittel()}
+function sideInn(e){if(!e||matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.classList.remove("sideinn");void e.offsetWidth;e.classList.add("sideinn")}
+/* Frostet statuslinje: skygge når man blar, og sidens tittel glir inn i linjen når overskriften er ute av syne */
+function kbarTittel(){document.querySelectorAll(".kbar").forEach(k=>{const side=k.closest("[id]");if(!side||side.style.display==="none")return;const h=side.querySelector("h1");const y=window.scrollY>4;k.classList.toggle("skygge",y);
+ const t=h&&h.getBoundingClientRect().bottom<k.getBoundingClientRect().bottom+4;k.classList.toggle("tit",!!t);const w=k.querySelector(".kbw");if(w&&h){let s=w.querySelector(".kbt");if(!s){s=document.createElement("span");s.className="kbt";s.setAttribute("aria-hidden","true");w.appendChild(s)}s.textContent=h.textContent}})}
+addEventListener("scroll",()=>{if(!kbarTittel._r){kbarTittel._r=requestAnimationFrame(()=>{kbarTittel._r=0;kbarTittel()})}},{passive:true});
 function visKonto(){if(!(konto&&SES))return;visSide("kontoside");try{const f=matchMedia("(display-mode: standalone)").matches||localStorage.getItem("bt_bm")==="ja";document.querySelectorAll(".bmlnk").forEach(x=>x.style.display=f?"none":"")}catch(e){}
  $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(fmtOrg(String(konto.org||"")))+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
  let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2"].forEach(x=>kmsg(x,""));{const d=document.querySelector(".kdet");if(d)d.open=false}}
@@ -909,7 +984,7 @@ async function visOrdre(){if(!(konto&&SES))return;visSide("ordresside");$("o_m")
  if($("ordresside").style.display==="none")return;
  if(!r||!r.ok){if(!ORD_OK)$("o_liste").innerHTML="";$("o_m").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen.";return}
  $("o_m").textContent="";tegnOrdre()}
-function ovKnapper(){$("ov_kort").classList.toggle("on",OV.vis==="kort");$("ov_liste").classList.toggle("on",OV.vis==="liste")}
+function ovKnapper(){$("ov_kort").classList.toggle("on",OV.vis==="kort");$("ov_liste").classList.toggle("on",OV.vis==="liste");const o=document.querySelector(".ovs");if(o)o.classList.toggle("l",OV.vis==="liste")}
 function ovV(v){OV.vis=v;try{localStorage.setItem("bt_ov",v)}catch(e){}ovKnapper();tegnOrdre()}
 function ovS(v){OV.sort=v;OV.nK=25;OV.nT=25;tegnOrdre()}
 function ovQ(v){OV.q=String(v||"").trim().toLowerCase();OV.nK=25;OV.nT=25;tegnOrdre()}
@@ -990,7 +1065,11 @@ function xStj(b){const v=+b.dataset.v;b.parentNode.querySelectorAll("button").fo
 function xFav(b){b.classList.toggle("on");const n=b.dataset.n;b.querySelector("b").textContent=b.classList.contains("on")?n+" er favoritttolken din":"Legg "+n+" til som favoritt"}
 function xFak(b,v){xVelg(b);const p=b.closest(".xpanel");p.dataset.v=v;p.querySelectorAll(".xfv").forEach(x=>x.style.display=(x.dataset.v===v||(x.dataset.v==="fri"&&v!=="ref"))?"block":"none");xMeld(p,"","")}
 function xKlage(b){xVelg(b);const p=b.closest(".xpanel"),an=b.textContent==="Annet";p.dataset.kat=b.textContent;p.querySelector(".xkl").innerHTML=an?'Hva gjelder klagen? <span class="xreq">*</span>':'Beskriv gjerne hva som skjedde'}
-function xMeld(p,feil,ok){const f=p.querySelector(".xfeil"),o=p.querySelector(".xok");if(f){f.textContent=feil;f.style.display=feil?"block":"none"}if(o){o.textContent=ok?"✓ "+ok:"";o.style.display=ok?"block":"none"}}
+function xMeld(p,feil,ok){const f=p.querySelector(".xfeil"),o=p.querySelector(".xok");if(f){f.textContent=feil;f.style.display=feil?"block":"none"}if(o)o.style.display="none";if(ok)toast(ok)}
+/* Kort bekreftelse som glir inn øverst. Leses også opp av skjermleser. */
+function toast(t){let e=$("toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");e.setAttribute("aria-live","polite");document.body.appendChild(e)}
+ clearTimeout(e._t);e.innerHTML='<i aria-hidden="true">✓</i><span></span>';e.querySelector("span").textContent=t;e.classList.remove("vis");void e.offsetWidth;e.classList.add("vis");
+ e._t=setTimeout(()=>e.classList.remove("vis"),Math.min(7000,Math.max(2600,t.length*65)))}
 async function xSend(id,data,b,okTxt,etter){const p=b.closest(".xpanel,.xlive");xMeld(p,"","");b.disabled=true;const t=b.textContent;b.textContent="Sender …";
  try{const r=await api(Object.assign({a:"ordre",s:SES,id:id},data));if(r&&r.utlopt)return utloptKonto();
   if(!r||!r.ok){xMeld(p,(r&&r.melding)||"Noe gikk galt. Prøv igjen.","");return}
@@ -1067,7 +1146,7 @@ async function ordreHandling(m,k){const o=ORD[k];if(!o)return;$("o_m").textConte
 
 const KB_AKT={kontoside:"konto",pwside:"konto",slettside:"konto",ordresside:"ord"};
 function kbarFyll(id){if(!(konto&&SES))return;const a=KB_AKT[id]||"";const b=(k,t,f,x)=>'<button'+(a===k?' class="on"':'')+' onclick="'+f+'">'+t+'</button>';
- const h='<div class="kb"><div class="kbw">'+avHtml()+'<span class="kbs">'+hilsen()+', <b>'+esc(konto.firma)+'</b></span></div><div class="kbn" role="navigation" aria-label="Hurtigvalg">'+b("home","Forside","kontoHjem()")+b("ord","Mine bestillinger","visOrdre()")+b("konto","Min konto","visKonto()")+'<button class="kbp" onclick="openFlow(\'bestill\')">Bestill tolk</button><button class="kbu" onclick="loggUt()">Logg ut</button></div></div><div class="ktip" hidden></div>';
+ const h='<div class="kb"><div class="kbw">'+avHtml()+'<span class="kbs">'+hilsen()+', <b>'+esc(konto.firma)+'</b></span></div><div class="kbn" role="navigation" aria-label="Hurtigvalg">'+b("home","Forside","kontoHjem()")+b("ord","Mine bestillinger","visOrdre()")+b("konto","Min konto","visKonto()")+'<button class="kbp" onclick="openFlow(\'bestill\')">Bestill tolk</button><button class="kbu" onclick="loggUt()">Logg ut</button></div></div><div class="ktip"></div>';
  document.querySelectorAll(".kbar").forEach(e=>e.innerHTML=h);vaerVis();vaerHent()}
 const AV_IKON={nav:"NAV",tann:'<path d="M12 5.600C10.600 4.400 9.200 4 8 4 5.800 4 4.200 5.800 4.200 8.200c0 2.600 1 4 1.500 6 .5 2 .6 4.600 1.600 5.800.7.9 1.700.5 2-.6.3-1.200.5-3.300 1.200-4.100.5-.5 1.100-.6 1.500-.6s1 .1 1.500.6c.7.8.9 2.900 1.200 4.100.3 1.100 1.300 1.500 2 .6 1-1.200 1.100-3.800 1.600-5.800.5-2 1.500-3.400 1.500-6C19.800 5.800 18.200 4 16 4c-1.200 0-2.600.4-4 1.600z"/>',
  vekt:'<path d="M12 3.500v17M7.500 20.500h9M4.500 7h15"/><path d="M4.500 7L2.200 13a3.100 3.100 0 0 0 4.600 0zM19.500 7L17.200 13a3.100 3.100 0 0 0 4.600 0z"/>',
@@ -1111,6 +1190,10 @@ async function rensHistorikk(){const b=document.querySelector("[onclick='rensHis
  if(!rensKlar){rensKlar=setTimeout(()=>{rensKlar=0;b.textContent="Fjern lagrede navn og telefonnumre"},6000);b.textContent="Trykk en gang til for å bekrefte";return}
  clearTimeout(rensKlar);rensKlar=0;b.textContent="Fjern lagrede navn og telefonnumre";
  const r=await api({a:"rens",s:SES});if(r.utlopt)return utloptKonto();kmsg("k_m3",r.ok?"Fjernet.":(r.melding||"Noe gikk galt."),!!r.ok)}
+/* Seksjonene på forsiden toner rolig inn når man blar (bare de som er under skjermkanten ved lasting) */
+addEventListener("DOMContentLoaded",()=>{try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+ const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("fi-vis");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ document.querySelectorAll("#home section.info").forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add("fi");io.observe(e)}})}catch(e){}});
 /* Lenke fra e-post: ?mine=1 åpner Mine bestillinger, ?konto=ny&e=epost åpner «Opprett konto» med e-posten fylt inn */
 let ETTER="";(()=>{try{const p=new URLSearchParams(location.search);if(p.has("mine")||p.get("konto")==="ny"){ETTER="mine";history.replaceState(null,"",location.pathname)}
  if(p.get("konto")==="ny")addEventListener("load",async()=>{if(konto&&SES)return;const id=p.get("id"),em=p.get("e")||"";let d=null;
@@ -1118,7 +1201,7 @@ let ETTER="";(()=>{try{const p=new URLSearchParams(location.search);if(p.has("mi
   if(d&&d.company&&d.orgnr){GJEST={firma:d.company,org:d.orgnr,epost:d.email||em,fe:d.invoiceemail||"",ref:d.reference||"",navn:d.contact||"",tlf:d.phone||""};openFlow("bestill");gjestKonto()}
   else{openFlow("bestill");visA("a2");const e=$("r_e");if(e)e.value=em}});
  else if(p.has("mine")&&!hentS())addEventListener("load",()=>openLogin())}catch(e){}})();
-(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(n0&&!konto){$("homebar").innerHTML=radHtml(n0);$("homebar").style.display="flex";$("navlogin").style.display="none"}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}}else{if(r&&r.utlopt)glemS();if(ETTER==="mine")openLogin()}})();
+(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(!konto){$("homebar").innerHTML=radHtml(n0||"");$("homebar").style.display="flex";$("navlogin").style.display="none";vaerVis()}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}}else{if(r&&r.utlopt)glemS();oppdaterHome();if(ETTER==="mine")openLogin()}})();
 const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
 setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
  if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();location.reload()}},30000);
@@ -1224,7 +1307,7 @@ async function sendJobb(){
  else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 function startGuest(){tsMount("ts_pre");startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render();kontolinje()}
-function radHtml(n){return '<span>'+avHtml()+hilsen()+', <b>'+esc(n||konto.firma)+'</b></span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span><div class="ktip kw" hidden></div>'}
+function radHtml(n){return '<span>'+avHtml()+hilsen()+(n||konto?', <b>'+esc(n||konto.firma)+'</b>':'')+'</span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span><div class="ktip kw"></div>'}
 function kontolinje(){const b=$("kontolinje");if($("wizard").style.display==="none"||(modus!=="bestill"&&!(konto&&SES))){b.style.display="none";return}
  b.style.display="flex";
  if(konto&&SES){b.innerHTML=radHtml();vaerVis();vaerHent()}
@@ -1357,12 +1440,27 @@ function vaerTekst(v){const s=(v.s12||v.s1||""),t=v.t,st=esc(v.sted);let x;
  else if(/clearsky|fair/.test(s))x=new Date().getHours()>=18?"Klart vær i "+st+" i kveld.":"Fint vær i "+st+" i dag.";
  else x=(/partly/.test(s)?"Delvis skyet":"Overskyet")+" i "+st+" i dag.";
  const ns=nesteIdag();return x+(ns?" Du har oppdrag i dag kl. "+ns+".":"")}
-function vaerVis(){const v=VAER;document.querySelectorAll(".ktip").forEach(t=>{
- if(!v){t.hidden=true;return}
- t.innerHTML='<span class="kwx" title="Været i '+esc(v.sted)+' nå">'+vaerIkon(v.s1)+'<span class="sr">Været nå: </span><b>'+v.t+'°</b>'+esc(v.sted)+'</span><span>'+vaerTekst(v)+'</span>'+'<span class="kmet">Værdata: MET Norway</span>';t.hidden=false})}
+/* Værstripe (v70): fast høyde fra start, farge og rolig bevegelse etter været */
+let VAER_FEIL=false;
+function vKind(s){s=s||"";const h=new Date().getHours(),n=/_night/.test(s)||h>=18||h<7;
+ return /thunder/.test(s)?"torden":/sleet/.test(s)?"sludd":/snow/.test(s)?"sno":/rain/.test(s)?"regn":/fog/.test(s)?"take":/clearsky|fair/.test(s)?(n?"natt":"sol"):/partly/.test(s)?(n?"skynatt":"delvis"):"sky"}
+function vFx(k){const R=(a,b)=>(a+Math.random()*(b-a)).toFixed(1),L=[];
+ const fnugg=n=>{for(let i=0;i<n;i++)L.push('<i class="vf-sn" style="left:'+R(1,99)+'%;width:'+R(7,12)+'px;animation-duration:'+R(9,15)+'s,'+R(3,5)+'s;animation-delay:-'+R(0,15)+'s,-'+R(0,5)+'s"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.5M12 2l2 2.5M12 22l-2-2.5M12 22l2-2.5"/></svg></i>')};
+ const drop=n=>{for(let i=0;i<n;i++)L.push('<i class="vf-dr" style="left:'+R(1,99)+'%;animation-duration:'+R(1.3,2)+'s;animation-delay:-'+R(0,2)+'s"></i>')};
+ const sky=(n,o)=>{for(let i=0;i<n;i++)L.push('<i class="vf-cl" style="top:'+R(-10,40)+'%;width:'+R(110,190)+'px;opacity:'+(o||R(.45,.8))+';animation-duration:'+R(70,110)+'s;animation-delay:-'+R(0,110)+'s"></i>')};
+ const stj=n=>{for(let i=0;i<n;i++)L.push('<i class="vf-st" style="left:'+R(15,98)+'%;top:'+R(10,85)+'%;animation-delay:-'+R(0,4)+'s"></i>')};
+ if(k==="sno")fnugg(16);else if(k==="sludd"){fnugg(8);drop(10)}else if(k==="regn")drop(22);else if(k==="torden"){drop(22);L.push('<i class="vf-lyn"></i>')}
+ else if(k==="sol")L.push('<i class="vf-sol"></i>');else if(k==="delvis"){L.push('<i class="vf-sol liten"></i>');sky(2,.7)}
+ else if(k==="natt")stj(12);else if(k==="skynatt"){stj(6);sky(2,.5)}else if(k==="take")sky(4,.85);else sky(3);
+ return '<span class="vfx" aria-hidden="true">'+L.join("")+'</span>'}
+function vDato(){const d=new Date();return ["Søndag","Mandag","Tirsdag","Onsdag","Torsdag","Fredag","Lørdag"][d.getDay()]+" "+d.getDate()+". "+["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"][d.getMonth()]}
+function vaerVis(){const v=VAER;document.querySelectorAll(".ktip").forEach(t=>{t.hidden=false;
+ if(!v){t.className=t.className.replace(/\s?vx-\S+/g,"")+(VAER_FEIL?" vx-dato":" vx-last");t.innerHTML=VAER_FEIL?'<span class="vtx">'+vDato()+'</span>':'<span class="vsk"></span>';return}
+ const k=vKind(v.s1);t.className=t.className.replace(/\s?vx-\S+/g,"")+" vx-"+k;
+ t.innerHTML=vFx(k)+'<span class="vik" title="Været i '+esc(v.sted)+' nå">'+vaerIkon(v.s1)+'</span><span class="vtx"><span class="sr">Været nå: </span><b>'+v.t+'°</b> '+esc(v.sted)+' · '+vaerTekst(v)+'</span><span class="kmet">Værdata: MET Norway</span>'})}
 async function vaerHent(){if(VAER||VAER_HENTER||!(konto&&SES))return;
  try{const c=JSON.parse(sessionStorage.getItem("bt_vaer2")||"null");if(c&&c.f===konto.org&&Date.now()-c.at<1800000){VAER=c.v;vaerVis();return}}catch(e){}
- VAER_HENTER=true;try{const r=await api({a:"vaer",s:SES});if(r&&r.ok&&r.sted&&typeof r.t==="number"){VAER=r;try{sessionStorage.setItem("bt_vaer2",JSON.stringify({f:konto.org,at:Date.now(),v:r}))}catch(e){}vaerVis()}}catch(e){}VAER_HENTER=false}
+ VAER_HENTER=true;try{const r=await api({a:"vaer",s:SES});if(r&&r.ok&&r.sted&&typeof r.t==="number"){VAER=r;try{sessionStorage.setItem("bt_vaer2",JSON.stringify({f:konto.org,at:Date.now(),v:r}))}catch(e){}}else VAER_FEIL=true}catch(e){VAER_FEIL=true}VAER_HENTER=false;vaerVis()}
 let FORRIGE_I=-1;
 function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE_I>=0&&!matchMedia("(prefers-reduced-motion: reduce)").matches){qb.classList.remove("innH","innV");void qb.offsetWidth;qb.classList.add(i>FORRIGE_I?"innH":"innV")}FORRIGE_I=i}
  const L=act();let q=L[i];
