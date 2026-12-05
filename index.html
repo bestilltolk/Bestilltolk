@@ -963,11 +963,11 @@ async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$
  $("e1").textContent="Logger inn …";const fd=startFremdrift("fd1");const r=await api({a:"logg",e,p});if(!r.ok){stoppFremdrift(fd,false);return $("e1").textContent=r.melding||"Noe gikk galt."}await stoppFremdrift(fd,true);inn(r)}
 var KFG=false,GJEST=null;
 /* Takkesiden: kort «Finn oss raskt» */
-function bmKort(){if(!bmVis())return"";return '<div class="bm bmrad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><div><b>Finn oss raskt når du trenger tolk igjen</b><span>Når det haster, skal du slippe å lete. Legg Tolkeekspert i bokmerkelinjen, så er vi alltid ett klikk unna.</span><div class="bmk"><button type="button" class="ja" onclick="bmLegg(this.closest(\'.bmrad\'))">Slik gjør du</button><button type="button" class="nei" onclick="bmSett(\'nei\');this.closest(\'.bmrad\').remove()">Ikke nå</button></div></div></div>'}
+function bmKort(){if(!bmVis())return"";return '<div class="bm bmrad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><div><b>Finn oss raskt når du trenger tolk igjen</b><span>Når det haster, skal du slippe å lete. Legg Tolkeekspert i bokmerkelinjen, så er vi alltid ett klikk unna.</span><div class="bmk"><button type="button" class="ja" onclick="bmLegg(this.closest(\'.bmrad\'))">Slik gjør du</button></div></div></div>'}
 /* «Finn oss raskt»: snarvei (Chrome/Edge) eller veiledning for bokmerke. Nettlesere tillater ikke at en side legger seg selv i bokmerkene. */
 let BM_P=null;   // ingen installasjonsdialog: kunden skal bare få en enkel veiledning
 const bmSett=v=>{try{localStorage.setItem("bt_bm2",v)}catch(e){}};
-function bmVis(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return false;return !localStorage.getItem("bt_bm2")}catch(e){return true}}
+function bmVis(){try{return !(matchMedia("(display-mode: standalone)").matches||navigator.standalone)}catch(e){return true}}   // vises alltid, ingen mas
 async function bmLegg(b){if(BM_P){const p=BM_P;BM_P=null;p.prompt();try{const v=await p.userChoice;if(v&&v.outcome==="accepted"){bmSett("ja");if(b&&b.classList.contains("bmrad"))b.remove();return}}catch(e){}}
  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mac=/Mac/.test(navigator.platform||ua)&&!ios,and=/Android/.test(ua);
  const k=x=>'<kbd>'+x+'</kbd>';let h;
@@ -975,7 +975,7 @@ async function bmLegg(b){if(BM_P){const p=BM_P;BM_P=null;p.prompt();try{const v=
  else if(and)h='<ol><li>Åpne menyen i nettleseren (de tre prikkene).</li><li>Velg <b>Legg til på startskjermen</b>.</li></ol>';
  else h='<ol><li>Trykk '+(mac?k("⌘")+' + '+k("D"):k("Ctrl")+' + '+k("D"))+'.</li><li>Velg <b>Bokmerkelinje</b> (eller «Favorittlinje») som mappe.</li><li>Trykk <b>Lagre</b> eller <b>Ferdig</b>.</li></ol><p class="bmh">Ser du ikke bokmerkelinjen? Trykk '+(mac?k("⌘")+' + '+k("Shift")+' + '+k("B"):k("Ctrl")+' + '+k("Shift")+' + '+k("B"))+'.</p>';
  let d=$("bmdlg");if(!d){d=document.createElement("dialog");d.id="bmdlg";d.className="vdlg bmdlg";document.body.appendChild(d)}
- d.innerHTML='<div class="vin"><h2>'+(ios||and?'Legg Tolkeekspert på hjemskjermen':'Legg Tolkeekspert i bokmerkelinjen')+'</h2><p class="hint" style="margin:0 0 10px">Da finner du oss med ett trykk neste gang du trenger tolk.</p>'+h+'</div><div class="vb"><button class="outline" onclick="bmSett(\'vist\');document.querySelectorAll(\'.bmrad\').forEach(x=>x.remove());this.closest(\'dialog\').close()">Ferdig</button></div>';
+ d.innerHTML='<div class="vin"><h2>'+(ios||and?'Legg Tolkeekspert på hjemskjermen':'Legg Tolkeekspert i bokmerkelinjen')+'</h2><p class="hint" style="margin:0 0 10px">Da finner du oss med ett trykk neste gang du trenger tolk.</p>'+h+'</div><div class="vb"><button class="outline" onclick="this.closest(\'dialog\').close()">Ferdig</button></div>';
  try{d.showModal()}catch(e){d.setAttribute("open","")}}
 function kontoTilbud(){const v=vals||{};if(!(v.company&&v.orgnr&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email||"")))return"";
  GJEST={firma:v.company,org:v.orgnr,epost:v.email,fe:v.invoiceemail||"",ref:v.reference||"",navn:v.contact||"",tlf:v.phone||""};
