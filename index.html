@@ -288,7 +288,7 @@ button:not(:disabled):active,.opt:active,.chip:active{transform:scale(.97)}
 .xinfo{font-size:14px;background:#eef5fb;border:1px solid #c7dbea;border-radius:10px;padding:10px 12px;margin-bottom:12px}
 .xtlf{font-size:14px;margin:0 0 12px}.xtlf a{color:var(--blue);font-weight:600}
 @media(max-width:600px){.xgrid{grid-template-columns:1fr}.xacts{grid-template-columns:1fr 1fr}}
-@media (prefers-color-scheme:dark){.xact,.xopt,.xfav,.xbkft{background:#15283a;border-color:#2c4963;color:var(--ink)}.xact.on{background:#1c3a52}.xact svg{stroke:#8cc8f2}.xpanel{background:#122232}.xlive{background:#2a1418;border-color:#5c2a33}.xlive h4,.xlive p{color:#f2b8c0}.xbkft{border-color:#5c2a33}.xny{background:#173a29;border-color:#24563b}.xny b,.xny .xsmall{color:#9fe3b8}.xprog,.xinfo{background:#1c3045;border-color:#2c4963}.xwarn{background:#3a2e12;color:#f2c76b}.xok{background:#173a29;border-color:#24563b;color:#9fe3b8}.xlaas{background:#1c3045;color:#c4d3df}.xgml em{background:#1c3045;color:#a7b7c6}.xopt.on{background:#2f7bb5;border-color:#2f7bb5;color:#fff}.os.s-rod{background:#3a1a20;color:#f2a0ad}.xs button:not(.on){color:#3b5469!important}.xfav:not(.on) .xh2{color:#3b5469!important}.xgml s{color:#9aa8b5!important}.xdisk{color:#c3b0ba!important}.kbu[onclick="loggUt()"],.nb{color:#a9b8c5!important}.ogr-dag{color:#f2a0ad!important}.xact.red{color:#f2a0ad!important}.xact.red svg{stroke:#f2a0ad!important}.xfav.on{background:#2a1820;border-color:#7a3a46}.xfav.on .xh2{color:#ff5a6e}}
+@media (prefers-color-scheme:dark){.xact,.xopt,.xfav,.xbkft{background:#15283a;border-color:#2c4963;color:var(--ink)}.xact.on{background:#1c3a52}.xact svg{stroke:#8cc8f2}.xpanel{background:#122232}.xlive{background:#2a1418;border-color:#5c2a33}.xlive h4,.xlive p{color:#f2b8c0}.xbkft{border-color:#5c2a33}.xny{background:#173a29;border-color:#24563b}.xny b,.xny .xsmall{color:#9fe3b8}.xprog,.xinfo{background:#1c3045;border-color:#2c4963}.xwarn{background:#3a2e12;color:#f2c76b}.xok{background:#173a29;border-color:#24563b;color:#9fe3b8}.xlaas{background:#1c3045;color:#c4d3df}.xgml em{background:#1c3045;color:#a7b7c6}.xopt.on{background:#2f7bb5;border-color:#2f7bb5;color:#fff}.os.s-rod{background:#3a1a20;color:#f2a0ad}.xs button:not(.on){color:#3b5469!important}.xfav:not(.on) .xh2{color:#3b5469!important}.xgml s{color:#9aa8b5!important}.xdisk{color:#c3b0ba!important}.kbu[onclick="loggUt()"],.nb{color:#a9b8c5!important}.ogr-dag{color:#f2a0ad!important}.bm{background:#132634!important}.bm>svg{background:#3a2e12!important;stroke:#f2c76b!important}.bmk .ja{background:#2f7bb5!important}.bmlnk{color:#9fd0f0!important}.sbr{box-shadow:none}.sli li>svg,.folg>svg{background:#1c3a52!important;stroke:#8cc8f2!important}.sfon{border-color:#0a141c;box-shadow:none}.scta{background:#2f7bb5!important}.folg{background:#13283a!important}section.info.selv{background:#0f1c27!important}.xact.red{color:#f2a0ad!important}.xact.red svg{stroke:#f2a0ad!important}.xfav.on{background:#2a1820;border-color:#7a3a46}.xfav.on .xh2{color:#ff5a6e}}
 /* Universell utforming */
 .skip{position:absolute;left:12px;top:-60px;z-index:999;background:#14496e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
 :focus-visible{outline:3px solid #2b8fd0;outline-offset:2px}
@@ -318,7 +318,72 @@ body[data-kb="B"] .kbn button:not(.kbp){border:0;border-radius:0;background:none
 body[data-kb="B"] .kbn button.on{border-bottom-color:#18496e;background:none}
 @media(max-width:760px){.kb{padding:8px 4%;flex-wrap:nowrap}.kbs{display:none}.kbn{overflow-x:auto;width:auto;flex:1 1 0;min-width:0;padding-bottom:2px;-webkit-overflow-scrolling:touch}.kbn button{padding:8px 13px;font-size:13.5px}}
 #homebar button.lnk{border:1.5px solid #b9ccdb;border-radius:999px;background:#fff;color:#18496e;font-weight:600;text-decoration:none;padding:6px 14px}#homebar button.lnk:hover{border-color:#18496e}
-.fremdrift{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:10px 0 0;display:none}.fremdrift i{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}</style>
+.fremdrift{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:10px 0 0;display:none}.fremdrift i{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}
+/* Seksjon «Alt om oppdragene dine» */
+section.info.selv{background:var(--soft);text-align:left}
+.sbs{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center;max-width:1040px;margin:0 auto}
+.selv h2{text-align:left}.selv .sl{margin:0 0 22px!important;color:var(--mut)!important;max-width:none!important}
+.sli{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.sli li{display:flex;gap:14px;align-items:flex-start}.sli li>svg{width:40px;height:40px;padding:10px;border-radius:11px;background:#e4eef6;flex:none;fill:none;stroke:#18496e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sli b{display:block;font-size:15.5px;color:var(--ink)}.sli span{color:var(--mut);font-size:14.5px;line-height:1.5}
+.scta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:13px 20px;border-radius:12px;border:0;background:#14496e;color:#fff;font:700 15.5px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;width:auto}
+.scta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scta:active{transform:scale(.97)}
+.sfon{justify-self:center;width:310px;border-radius:36px;border:9px solid #1d2a36;background:#f3f7fa;padding:18px 12px 20px;box-shadow:0 24px 60px rgba(16,42,61,.18)}
+.sfh{font-size:17px;font-weight:700;margin:2px 6px 12px;color:#193047}
+.sfk{background:#fff;border:1px solid #e3e9ee;border-radius:14px;padding:12px;margin-bottom:10px;font-size:12.5px;color:#193047}
+.sft{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px}.sft em{font-style:normal;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:#e3f4ea;color:#1f6b3e}
+.sfm{color:#5a6a7b;margin:2px 0 8px}
+.sftl{display:flex;gap:6px;align-items:center;margin:-2px 0 8px;font-weight:600;color:#14496e}
+.sfg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sfg span{border:1px solid #e3e9ee;border-radius:8px;padding:6px 7px;font-size:11px;font-weight:600;display:flex;gap:5px;align-items:center;line-height:1.25}
+.sfg span.r{color:#a3283a}
+.sfon svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.sbs{grid-template-columns:1fr;gap:36px}.sfon{width:290px}}
+/* Følg bestillingen (takkesiden) */
+.folg{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:14px;text-align:left;margin:16px 0 8px;display:flex;gap:12px;align-items:flex-start}
+.folg>svg{width:38px;height:38px;padding:9px;border-radius:10px;background:#e4eef6;flex:none;fill:none;stroke:#18496e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.folg b{display:block;font-size:15px;color:var(--ink)}.folg span{font-size:14px;color:var(--mut)}
+
+/* Takkesiden: rader */
+.mer{margin:22px auto 0;max-width:520px;text-align:left;border-top:1px solid var(--line)}
+.mr{display:flex;align-items:center;gap:12px;width:100%;padding:13px 2px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.mr:hover .mrh{text-decoration:underline}
+.mr>svg{width:34px;height:34px;padding:8px;border-radius:9px;background:#e4eef6;flex:none;fill:none;stroke:#18496e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mr.gul>svg{background:#fff3da;stroke:#8a5a00}
+.mrt{flex:1}.mrt b{display:block;font-size:15px}.mrt span{font-size:13.5px;color:var(--mut)}
+.mrh{font-size:14px;font-weight:600;color:#14496e;white-space:nowrap}
+#tbVert .tb{margin:14px 0 4px}
+.tlnk{display:inline-block;width:auto;margin:18px auto 0;background:none;border:0;color:#14496e;font:600 15px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bmdlg ol{padding-left:22px;line-height:1.75;font-size:15px;margin:0}.bmdlg .bmh{font-size:13.5px;color:var(--mut);margin:12px 0 0}
+kbd{font-family:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--soft)}
+.bmlnk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:0;padding:0;width:auto;color:#14496e;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bmlnk svg{width:16px;height:16px;fill:none;stroke:#c08a1a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Utsnitt fra nettsiden */
+.sbr{justify-self:stretch;background:#fff;border-radius:14px;box-shadow:0 22px 60px rgba(16,42,61,.18);overflow:hidden;border:1px solid #dbe4ec;color:#193047;font-size:12px;max-width:540px;width:100%;margin-left:auto}
+.sbrt{background:#eef2f6;padding:9px 12px;display:flex;gap:10px;align-items:center}
+.sdots{display:flex;gap:6px}.sdots i{width:10px;height:10px;border-radius:50%;background:#e06a5f}.sdots i:nth-child(2){background:#f0bf4c}.sdots i:nth-child(3){background:#5cc168}
+.surl{flex:1;background:#fff;border-radius:8px;padding:5px 10px;color:#5a6a7b;font-size:11.5px;display:flex;gap:6px;align-items:center}
+.sbrb{padding:14px 16px 16px;background:#fbfcfd}
+.sbh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.sbh b{font-size:15px}
+.snav{display:flex;gap:5px}.snav span{border:1px solid #dbe4ec;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:600;color:#174b70;background:#fff;white-space:nowrap}.snav span.on{background:#e4eef6}
+.sgrp{font-size:11px;font-weight:800;color:#a3283a;margin:4px 0 6px}.sgrp.k{color:#174b70}
+.skc{background:#fff;border:1px solid #e3e9ee;border-radius:11px;padding:10px 12px;margin-bottom:8px}
+.skt{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}.skt em{font-style:normal;font-size:9.5px;font-weight:700;border-radius:999px;padding:1px 7px;background:#e3f4ea;color:#1f6b3e}.skt em.b{background:#e4eef6;color:#14496e}
+.skm{color:#5a6a7b;margin:1px 0 7px;font-size:11px}.skc.l .skm{margin:1px 0 0}
+.skg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.skg span{border:1px solid #e3e9ee;border-radius:7px;padding:5px 6px;font-size:10px;font-weight:600;display:flex;gap:4px;align-items:center;line-height:1.2}
+.sbr svg{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sktl{font-size:11px;color:#174b70;font-weight:600;margin:-3px 0 7px;display:flex;gap:5px;align-items:center}
+@media(max-width:860px){.sbr{margin:0 auto}.skg{grid-template-columns:1fr 1fr}}
+
+.bm{max-width:520px;margin:22px auto 0;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start;background:var(--card,#fff)}
+.bm>svg{width:38px;height:38px;padding:9px;border-radius:10px;background:#fff3da;flex:none;fill:none;stroke:#8a5a00;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bm b{display:block;font-size:15px;color:var(--ink)}.bm span{font-size:14px;color:var(--mut)}
+.bmk{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bmk button{width:auto;margin:0;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
+.bmk .ja{background:#14496e;color:#fff;border:0}.bmk .nei{background:none;border:0;color:var(--mut)}
+</style>
 <style>/* ---------- Mørk modus (følger innstillingen på enheten) ---------- */
 @media (prefers-color-scheme:dark){
 :root{--ink:#e6eef5;--blue:#8cc8f2;--mut:#a7b7c6;--line:#26405a;--soft:#132333;--err:#ff9a9a;color-scheme:dark}
@@ -376,11 +441,12 @@ img{filter:brightness(.95)}
  </div>
 <div class="tmal"><div class="eA"><div class="rule"><span>Tid det tar å bestille</span></div><div class="er"><div><b>ca. 1 min</b><small>som gjest</small></div><i></i><div><b>ca. 40 sek</b><small>med konto</small></div></div></div></div>
 </div>
-<section class="info fordel" id="derfor"><h2>Dette kan vi tilby deg</h2><p class="lead">Tolkebestilling som er enkel og trygg fra første trykk.</p><div class="ta"><div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Kun kvalifiserte tolker</b><span>Alle tolkene våre er hentet fra Nasjonalt tolkeregister, så du kan stole på kvaliteten.</span></div><div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Favoritttolker</b><span>Er du fornøyd med en tolk, kan du bestille akkurat den tolken igjen neste gang, så sant tolken er ledig.</span></div><div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Dialekt og fagfelt</b><span>Velg dialekten og fagfeltet du trenger, fra helse og juss til skole og NAV. Vi gjør vårt beste for å finne tolken som passer.</span></div><div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg><b>Endre og avbestill selv</b><span>Endre dato og tidspunkt eller avbestill selv, innenfor vilkårene, uten å ringe eller vente på svar fra oss.</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><b>Bestill på under ett minutt</b><span>Ca. 1 minutt som gjest. Med konto fylles opplysningene dine ut for deg, og det tar ca. 40 sekunder.</span></div><div><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><b>Oversikt over bestillingene dine</b><span>Følg status på alle bestillinger, se tidligere oppdrag og din egen vurdering, og bestill på nytt.</span></div></div></section>
+<section class="info fordel" id="derfor"><h2>Dette kan vi tilby deg</h2><p class="lead">Tolkebestilling som er enkel og trygg fra første trykk.</p><div class="ta"><div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Kun kvalifiserte tolker</b><span>Alle tolkene våre er hentet fra Nasjonalt tolkeregister, så du kan stole på kvaliteten.</span></div><div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Favoritttolker</b><span>Er du fornøyd med en tolk, kan du bestille akkurat den tolken igjen neste gang, så sant tolken er ledig.</span></div><div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Dialekt og fagfelt</b><span>Velg dialekten og fagfeltet du trenger, fra helse og juss til skole og NAV. Vi gjør vårt beste for å finne tolken som passer.</span></div><div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg><b>Endre og avbestill selv</b><span>Endre tidspunkt, tolkemetode eller adresse, eller avbestill selv, innenfor vilkårene, uten å ringe eller vente på svar fra oss.</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><b>Bestill på under ett minutt</b><span>Ca. 1 minutt som gjest. Med konto fylles opplysningene dine ut for deg, og det tar ca. 40 sekunder.</span></div><div><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><b>Oversikt over bestillingene dine</b><span>Følg status, ring tolken når tolken er bekreftet, se tidligere oppdrag og bestill på nytt.</span></div></div></section>
+<section class="info selv" id="selv"><div class="sbs"><div class="stx"><h2>Alt om oppdragene dine, på ett sted</h2><p class="sl">I Mine bestillinger ser du status, gjør endringer og får hjelp, uten å ringe eller vente på svar fra oss.</p><ul class="sli"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Endre og avbestill selv</b><span>Tidspunkt, tolkemetode eller adresse, innenfor vilkårene.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.4 4.2-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3z"/></svg><div><b>Ring tolken direkte</b><span>Telefonnummeret står i oppdraget så snart tolken er bekreftet.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Hjelp med en gang hvis noe skjer</b><span>Skjer det noe uforutsett, får du hjelp rett fra oppdraget med noen få trykk.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><div><b>Legg i kalenderen</b><span>Oppdraget havner i Google, Outlook eller Apple Kalender med ett trykk.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><div><b>Riktig faktura første gang</b><span>Rett referanse, bestillingsnummer og faktura-e-post selv rett etter oppdraget, og still spørsmål om fakturaen direkte fra oppdraget.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><div><b>Gi tilbakemelding</b><span>Si hvordan tolkingen gikk, og velg favoritttolker.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><div><b>Samme tolk igjen</b><span>Bestill tolken du var fornøyd med igjen, så sant tolken er ledig.</span></div></li></ul><button class="scta" id="selvKnapp" onclick="selvKnapp()"><span>Opprett gratis konto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="sbr" aria-hidden="true"><div class="sbrt"><div class="sdots"><i></i><i></i><i></i></div><div class="surl"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tolkeekspert.no</div></div><div class="sbrb"><div class="sbh"><b>Mine bestillinger</b><div class="snav"><span>Forside</span><span class="on">Mine bestillinger</span><span>Min konto</span></div></div><div class="sgrp">I dag</div><div class="skc"><div class="skt">Somali <em>Tolk bekreftet</em></div><div class="skm">I dag kl. 13:30–15:00 · Fremmøtetolking</div><div class="sktl"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4.2-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3z"/></svg>Telefon til tolken</div><div class="skg"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Endre tidspunkt</span><span><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Bytt tolkemetode</span><span><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Endre adresse</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Legg i kalender</span></div></div><div class="sgrp k">Kommende</div><div class="skc l"><div class="skt">Arabisk <em>Tolk bekreftet</em></div><div class="skm">Tirsdag kl. 14:00–15:00 · Telefontolking</div></div><div class="sgrp k">Tidligere</div><div class="skc"><div class="skt">Tigrinja <em class="b">Gjennomført</em></div><div class="skm">Forrige uke kl. 08:00–09:30 · Skjermtolking</div><div class="skg"><span><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Gi tilbakemelding</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Spørsmål om fakturaen</span><span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Bestill samme tolk igjen</span></div></div></div></div></div></section>
 <section class="info how" id="slik"><h2>Slik fungerer det</h2><p class="lead">Tre enkle steg, uten å måtte ringe rundt.</p>
 <div class="steps"><div class="st"><span class="n">1</span><h3>Fyll ut skjemaet</h3><p>Velg språk, tidspunkt og type tolking. Du kan bestille som gjest.</p></div><div class="line"></div>
 <div class="st"><span class="n">2</span><h3>Vi finner en tolk</h3><p>Forespørselen går til kvalifiserte tolker som passer ønskene dine.</p></div><div class="line"></div>
-<div class="st"><span class="n">3</span><h3>Du får bekreftelse</h3><p>Bekreftelsen kommer på e-post så snart en tolk har takket ja.</p></div></div></section>
+<div class="st"><span class="n">3</span><h3>Du får bekreftelse</h3><p>Bekreftelsen kommer på e-post så snart en tolk har takket ja. Deretter følger du oppdraget og gjør endringer selv i Mine bestillinger.</p></div></div></section>
 <section class="info" id="tjenester">
  <h2>Våre tolketjenester</h2>
  <div class="cards">
@@ -398,7 +464,9 @@ img{filter:brightness(.95)}
 <section class="info faq" id="faq" style="background:var(--soft)"><h2>Vanlige spørsmål</h2>
 <div class="fq"><details><summary>Må jeg opprette konto?</summary><p>Nei, du kan bestille som gjest. Med konto slipper du å fylle ut det samme hver gang.</p></details>
 <details><summary>Kan jeg velge en tolk jeg har brukt før?</summary><p>Ja. Har du en tolk du er fornøyd med, kan du bestille den tolken igjen, så sant tolken er ledig.</p></details>
-<details><summary>Hvordan endrer eller avbestiller jeg?</summary><p>Bruk «Endre et oppdrag» eller «Avbestill et oppdrag» øverst på forsiden.</p></details>
+<details><summary>Hvordan endrer eller avbestiller jeg?</summary><p>Har du konto, åpner du oppdraget i Mine bestillinger og velger «Endre tidspunkt», «Bytt tolkemetode», «Endre adresse» eller «Avbestill». Uten konto bruker du «Endre et oppdrag» eller «Avbestill et oppdrag» øverst på forsiden, eller lenken i bekreftelsen.</p></details>
+<details><summary>Hvor ser jeg tidligere oppdrag?</summary><p>I Mine bestillinger, under «Tidligere». Der kan du også gi tilbakemelding og bestille samme tolk igjen.</p></details>
+<details><summary>Kan jeg endre referanse eller faktura-e-post etter oppdraget?</summary><p>Ja. Åpne oppdraget i Mine bestillinger og velg «Spørsmål om fakturaen». Endringer innen fristen som står der, kommer med på fakturaen.</p></details>
 <details><summary>Kan jeg bestille utenom kontortid?</summary><p>Ja. Bestillingsskjemaet er åpent hele døgnet, også kveld og helg, og bestillingen registreres med en gang.</p></details>
 <details><summary>Har tolkene taushetsplikt?</summary><p>Ja. Alle tolkene har taushetsplikt etter tolkeloven.</p></details>
 <details><summary>Hva skjer med opplysningene mine?</summary><p>De brukes bare til å formidle tolk og fakturere oppdraget, og lagres ikke lenger enn nødvendig.</p></details>
@@ -484,7 +552,7 @@ img{filter:brightness(.95)}
  <div class="klay"><aside class="ksp"></aside><div class="auth kmain">
   <h1>Min konto</h1>
   <div class="kbox"><h2>Kontoopplysninger</h2><p id="k_info"></p></div>
-  <div class="kbox"><h2>Mine bestillinger</h2><p>Se status på alle bestillingene dine, tidligere oppdrag og din vurdering.</p><button onclick="visOrdre()">Se mine bestillinger</button></div>
+  <div class="kbox"><h2>Mine bestillinger</h2><p>Følg status, endre eller avbestill, ring tolken, gi tilbakemelding og rett fakturaopplysninger.</p><button onclick="visOrdre()">Se mine bestillinger</button></div>
   <div class="kbox"><h2>Fakturaopplysninger</h2><p>Fylles ut for deg i neste bestilling.</p>
    <details class="kdet"><summary>Endre fakturaopplysninger</summary>
    <label for="k_fe">Faktura-e-post</label><input class="field" id="k_fe" type="email" autocomplete="off">
@@ -496,7 +564,8 @@ img{filter:brightness(.95)}
   <div class="kbox"><h2>Innlogging</h2>
    <label class="consent" style="margin:6px 0 0"><input type="checkbox" id="k_husk" onchange="setHusk(this.checked)"><span>Husk meg på denne enheten i 30 dager</span></label>
    <p>Er dette avkrysset, blir du ikke logget ut automatisk. Bruk det ikke på en delt datamaskin. Ellers logges du ut etter 30 minutter uten aktivitet, eller når du lukker nettleseren.</p>
-   <button onclick="loggUt()">Logg ut</button></div>
+   <button onclick="loggUt()">Logg ut</button>
+   <div><button type="button" class="bmlnk" onclick="bmLegg(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>Finn oss raskt: legg oss i bokmerkene</button></div></div>
   <div class="kbox kfare"><h2>Slett konto</h2><p>Fjerner kontoen din og opplysningene vi har lagret på den.</p>
    <button class="slett" onclick="visSlett()">Slett konto</button></div>
   <button class="lnk" onclick="kontoHjem()">Tilbake</button>
@@ -765,19 +834,34 @@ function nullstillAuth(){["l_e","l_p","r_f","r_o","r_e","r_p","r_p2","r_k","g_e"
   const b=document.createElement("button");b.type="button";b.className="pweye";b.setAttribute("aria-label","Vis passord");b.innerHTML=ON;
   b.onclick=()=>{const vis=inp.type==="password";inp.type=vis?"text":"password";b.innerHTML=vis?OFF:ON;b.setAttribute("aria-label",vis?"Skjul passord":"Vis passord")};w.appendChild(b)})})();
 let pinget=false;function visA(id){if(id==="a0")nullstillAuth();if(id!=="a3"){["g_e","g_k","g_p","g_p2"].forEach(x=>{const e=$(x);if(e)e.value=""});if($("g2"))$("g2").style.display="none"}if(id==="a1"){const t=()=>{["l_e","l_p"].forEach(x=>{const e=$(x);if(e&&!e.dataset.brukt)e.value=""})};setTimeout(t,60);setTimeout(t,400)}if((id==="a1"||id==="a2")&&!pinget){pinget=true;api({a:"ping"})}if(id==="a0"){try{if(sessionStorage.getItem("bt_ut")){sessionStorage.removeItem("bt_ut");$("utmld").style.display="block"}else $("utmld").style.display="none"}catch(e){}}["a0","a1","a2","a3","a9"].forEach(x=>$(x).style.display=x===id?"block":"none");["e1","e2","e3"].forEach(x=>$(x).textContent="");if(id==="a0")KFG=false;{const n=$("r_fra");if(n)n.style.display=KFG&&id==="a2"?"block":"none"}}
-function inn(r){SES=r.s;konto=r.profil;lagreS(SES);startKonto()}
+function inn(r){SES=r.s;konto=r.profil;lagreS(SES);if(ETTER==="mine"){ETTER="";oppdaterHome();return visOrdre()}startKonto()}
 async function loggInn(){husk=$("l_h").checked;const e=$("l_e").value.trim(),p=$("l_p").value;if(!e||!p)return $("e1").textContent="Skriv e-post og passord.";
  $("e1").textContent="Logger inn …";const fd=startFremdrift("fd1");const r=await api({a:"logg",e,p});if(!r.ok){stoppFremdrift(fd,false);return $("e1").textContent=r.melding||"Noe gikk galt."}await stoppFremdrift(fd,true);inn(r)}
 var KFG=false,GJEST=null;
+/* Takkesiden: kort «Finn oss raskt» */
+function bmKort(){if(!bmVis())return"";return '<div class="bm bmrad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><div><b>Finn oss raskt når du trenger tolk igjen</b><span>Når det haster, skal du slippe å lete. Legg Tolkeekspert i bokmerkelinjen, så er vi alltid ett klikk unna.</span><div class="bmk"><button type="button" class="ja" onclick="bmLegg(this.closest(\'.bmrad\'))">Legg til</button><button type="button" class="nei" onclick="bmSett(\'nei\');this.closest(\'.bmrad\').remove()">Ikke nå</button></div></div></div>'}
+/* «Finn oss raskt»: snarvei (Chrome/Edge) eller veiledning for bokmerke. Nettlesere tillater ikke at en side legger seg selv i bokmerkene. */
+let BM_P=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BM_P=e});addEventListener("appinstalled",()=>{bmSett("ja");document.querySelectorAll(".bmrad,.bmlnk").forEach(x=>x.remove())});
+const bmSett=v=>{try{localStorage.setItem("bt_bm",v)}catch(e){}};
+function bmVis(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return false;return !localStorage.getItem("bt_bm")}catch(e){return true}}
+async function bmLegg(b){if(BM_P){const p=BM_P;BM_P=null;p.prompt();try{const v=await p.userChoice;if(v&&v.outcome==="accepted"){bmSett("ja");if(b&&b.classList.contains("bmrad"))b.remove();return}}catch(e){}}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mac=/Mac/.test(navigator.platform||ua)&&!ios,and=/Android/.test(ua);
+ const k=x=>'<kbd>'+x+'</kbd>';let h;
+ if(ios)h='<ol><li>Trykk på Del-knappen '+'<span aria-hidden="true">⬆︎</span> nederst eller øverst i Safari.</li><li>Velg <b>Legg til på Hjem-skjerm</b>.</li><li>Trykk <b>Legg til</b>.</li></ol>';
+ else if(and)h='<ol><li>Åpne menyen i nettleseren (de tre prikkene).</li><li>Velg <b>Legg til på startskjermen</b>.</li></ol>';
+ else h='<ol><li>Trykk '+(mac?k("⌘")+' + '+k("D"):k("Ctrl")+' + '+k("D"))+'.</li><li>Velg <b>Bokmerkelinje</b> (eller «Favorittlinje») som mappe.</li><li>Trykk <b>Lagre</b> eller <b>Ferdig</b>.</li></ol><p class="bmh">Ser du ikke bokmerkelinjen? Trykk '+(mac?k("⌘")+' + '+k("Shift")+' + '+k("B"):k("Ctrl")+' + '+k("Shift")+' + '+k("B"))+'.</p>';
+ let d=$("bmdlg");if(!d){d=document.createElement("dialog");d.id="bmdlg";d.className="vdlg bmdlg";document.body.appendChild(d)}
+ d.innerHTML='<div class="vin"><h2>'+(ios||and?'Legg Tolkeekspert på hjemskjermen':'Legg Tolkeekspert i bokmerkelinjen')+'</h2><p class="hint" style="margin:0 0 10px">Da finner du oss med ett trykk neste gang du trenger tolk.</p>'+h+'</div><div class="vb"><button class="outline" onclick="bmSett(\'vist\');document.querySelectorAll(\'.bmrad\').forEach(x=>x.remove());this.closest(\'dialog\').close()">Ferdig</button></div>';
+ try{d.showModal()}catch(e){d.setAttribute("open","")}}
 function kontoTilbud(){const v=vals||{};if(!(v.company&&v.orgnr&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email||"")))return"";
  GJEST={firma:v.company,org:v.orgnr,epost:v.email,fe:v.invoiceemail||"",ref:v.reference||"",navn:v.contact||"",tlf:v.phone||""};
  const I=(p)=>'<span><svg viewBox="0 0 24 24">'+p+'</svg></span>';
- return '<div class="ko"><h3>Opprett konto på under ett minutt</h3><p>Vi har allerede opplysningene dine fra bestillingen. Du trenger bare å velge et passord, så er kontoen klar.</p><ul>'
- +'<li>'+I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+'Firmaopplysningene dine fylles ut for deg neste gang</li>'
- +'<li>'+I('<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>')+'Navn, telefonnummer og referanse foreslås, så du slipper å skrive dem</li>'
- +'<li>'+I('<path d="M4 6h16M4 12h16M4 18h10"/>')+'Oversikt over bestillingene dine og status på hver av dem</li>'
- +'<li>'+I('<path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/>')+'Bestill samme tolk igjen med ett trykk</li>'
- +'</ul><button class="kb1" onclick="gjestKonto()">Opprett konto med disse opplysningene</button>'
+ return '<div class="ko"><h3>Følg denne bestillingen i Mine bestillinger</h3><p>Opprett konto på under ett minutt. Vi har allerede opplysningene dine, så du trenger bare å velge et passord. Bestillingen du nettopp sendte, ligger klar.</p><ul>'
+ +'<li>'+I('<path d="M4 6h16M4 12h16M4 18h10"/>')+'Se status og tolkens telefonnummer når tolken er bekreftet</li>'
+ +'<li>'+I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+'Endre tidspunkt, tolkemetode eller adresse, eller avbestill selv</li>'
+ +'<li>'+I('<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>')+'Bestill tolken du var fornøyd med igjen</li>'
+ +'<li>'+I('<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>')+'Opplysningene fylles ut for deg neste gang</li>'
+ +'</ul><button class="kb1" onclick="gjestKonto()">Opprett konto og følg bestillingen</button>'
  +'<div class="kn">Du kan slette kontoen når som helst. Vi lagrer bare firmaopplysninger, kontaktnavn, telefonnummer og referanse, ikke detaljer om selve oppdraget.</div></div>'}
 function gjestKonto(){const g=GJEST;if(!g)return;KFG=true;nullstillAuth();$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";$("headlabel").textContent="Opprett konto";visA("a2");
  $("r_f").value=g.firma;$("r_o").value=fmtOrg(g.org);$("r_e").value=g.epost;window.scrollTo(0,0);setTimeout(()=>{const p=$("r_p");if(p)p.focus()},50)}
@@ -790,7 +874,7 @@ async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e
  if(!tsOk("ts_r"))return $("e2").textContent="Vent til sikkerhetssjekken er ferdig, og prøv igjen.";
  $("e2").textContent="Sender kode …";const r=await api({a:"registrer",_ts:tsTok.ts_r,e,p,firma:f,org:o,_h:$("r_h").value,...(KFG&&GJEST?{fe:GJEST.fe,ref:GJEST.ref,navn:GJEST.navn,tlf:GJEST.tlf}:{})});if(!r.ok){tsReset("ts_r");return $("e2").textContent=r.melding||"Noe gikk galt."}
  $("r_b").style.display="none";$("r_k2").style.display="block";$("e2").textContent="Vi har sendt en kode til "+e+". Skriv den inn under.";$("r_k").focus()}
-async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";if(KFG){KFG=false;GJEST=null;SES=r.s;konto=r.profil;lagreS(SES);oppdaterHome();visKonto()}else inn(r)}
+async function bekreft(){husk=false;const r=await api({a:"bekreft",e:$("r_e").value.trim(),kode:$("r_k").value.trim()});if(!r.ok)return $("e2").textContent=r.melding||"Noe gikk galt.";if(KFG){KFG=false;GJEST=null;SES=r.s;konto=r.profil;lagreS(SES);oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}else visKonto()}else inn(r)}
 async function glemt(){const e=$("g_e").value.trim();if(!e)return $("e3").textContent="Skriv e-postadressen din.";
  $("e3").textContent="";$("g_m").textContent="Sender …";await api({a:"glemt",e});$("g2").style.display="block";$("g_m").textContent="Dersom e-postadressen er registrert hos oss, har vi sendt en kode på e-post."}
 async function nyttPw(){if($("g_p").value!==$("g_p2").value)return $("e3").textContent="Passordene er ikke like. Skriv det samme passordet i begge feltene.";const r=await api({a:"nytt",e:$("g_e").value.trim(),kode:$("g_k").value.trim(),p:$("g_p").value});if(!r.ok)return $("e3").textContent=r.melding||"Noe gikk galt.";inn(r)}
@@ -804,10 +888,11 @@ function kspFyll(id){const a=KSP_AKT[id];if(!a||!(konto&&SES))return;const e=doc
  e.innerHTML='<div class="kspp">'+avHtml(true)+'<div><b>'+esc(konto.firma)+'</b><small>'+esc(konto.epost)+'</small></div></div>'}
 function kspFak(){if($("kontoside").style.display!=="block")visKonto();const d=document.querySelector(".kdet");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}
 function visSide(id){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";const hl=$("hentLast");if(hl)hl.style.display="none";ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";kbarFyll(id);kspFyll(id);window.scrollTo(0,0)}
-function visKonto(){if(!(konto&&SES))return;visSide("kontoside");
+function visKonto(){if(!(konto&&SES))return;visSide("kontoside");try{const f=matchMedia("(display-mode: standalone)").matches||localStorage.getItem("bt_bm")==="ja";document.querySelectorAll(".bmlnk").forEach(x=>x.style.display=f?"none":"")}catch(e){}
  $("k_info").innerHTML="<b>"+esc(konto.firma)+"</b><br>Org.nr. "+esc(fmtOrg(String(konto.org||"")))+"<br>"+esc(konto.epost);$("k_fe").value=konto.fe||"";$("k_ref").value=konto.ref||"";
  let h=false;try{h=!!localStorage.getItem("bt_s")}catch(e){}$("k_husk").checked=h;["k_pg","k_pn","k_pn2"].forEach(x=>$(x).value="");["k_m1","k_m2"].forEach(x=>kmsg(x,""));{const d=document.querySelector(".kdet");if(d)d.open=false}}
 
+const folgBoks=()=>'<div class="folg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg><div><b>Følg bestillingen i Mine bestillinger</b><span>Der ser du når tolken er bekreftet, og du kan endre eller avbestille selv.</span></div></div><button class="primary" style="margin-bottom:10px" onclick="visOrdre()">Gå til Mine bestillinger</button>';
 let FRA_ORD=false;const ordTilb=v=>{FRA_ORD=!!v;const b=$("tilOrdre");if(b)b.style.display=v?"":"none"};const ordTilbKnapp=()=>FRA_ORD?'<button class="outline" style="margin-bottom:10px" onclick="visOrdre()">Tilbake til Mine bestillinger</button>':"";
 let ORD=[],OV={vis:"kort",sort:"std",q:"",nK:25,nT:25};
 try{if(localStorage.getItem("bt_ov")==="liste")OV.vis="liste"}catch(e){}
@@ -1026,7 +1111,14 @@ async function rensHistorikk(){const b=document.querySelector("[onclick='rensHis
  if(!rensKlar){rensKlar=setTimeout(()=>{rensKlar=0;b.textContent="Fjern lagrede navn og telefonnumre"},6000);b.textContent="Trykk en gang til for å bekrefte";return}
  clearTimeout(rensKlar);rensKlar=0;b.textContent="Fjern lagrede navn og telefonnumre";
  const r=await api({a:"rens",s:SES});if(r.utlopt)return utloptKonto();kmsg("k_m3",r.ok?"Fjernet.":(r.melding||"Noe gikk galt."),!!r.ok)}
-(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(n0&&!konto){$("homebar").innerHTML=radHtml(n0);$("homebar").style.display="flex";$("navlogin").style.display="none"}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome()}else if(r&&r.utlopt)glemS()})();
+/* Lenke fra e-post: ?mine=1 åpner Mine bestillinger, ?konto=ny&e=epost åpner «Opprett konto» med e-posten fylt inn */
+let ETTER="";(()=>{try{const p=new URLSearchParams(location.search);if(p.has("mine")||p.get("konto")==="ny"){ETTER="mine";history.replaceState(null,"",location.pathname)}
+ if(p.get("konto")==="ny")addEventListener("load",async()=>{if(konto&&SES)return;const id=p.get("id"),em=p.get("e")||"";let d=null;
+  if(id&&em){try{const r=await api({a:"samme",id:id,e:em});if(r&&r.ok)d=r.data}catch(x){}}   // faste opplysninger fylles inn; kontaktperson, telefon og referanse lagres bare som forslag neste gang
+  if(d&&d.company&&d.orgnr){GJEST={firma:d.company,org:d.orgnr,epost:d.email||em,fe:d.invoiceemail||"",ref:d.reference||"",navn:d.contact||"",tlf:d.phone||""};openFlow("bestill");gjestKonto()}
+  else{openFlow("bestill");visA("a2");const e=$("r_e");if(e)e.value=em}});
+ else if(p.has("mine")&&!hentS())addEventListener("load",()=>openLogin())}catch(e){}})();
+(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(n0&&!konto){$("homebar").innerHTML=radHtml(n0);$("homebar").style.display="flex";$("navlogin").style.display="none"}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}}else{if(r&&r.utlopt)glemS();if(ETTER==="mine")openLogin()}})();
 const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
 setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
  if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();location.reload()}},30000);
@@ -1137,7 +1229,9 @@ function kontolinje(){const b=$("kontolinje");if($("wizard").style.display==="no
  b.style.display="flex";
  if(konto&&SES){b.innerHTML=radHtml();vaerVis();vaerHent()}
  else b.innerHTML='<span>Du bestiller som gjest.</span><span class="kl-act"><button class="lnk" onclick="tilInnlogging()">Logg inn eller opprett konto</button></span>'}
-function oppdaterHome(){const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";vaerVis();vaerHent();n.style.display="none"}else{h.style.display="none";n.style.display=""}}
+function selvKnapp(){if(konto&&SES)return visOrdre();ETTER="mine";openFlow("bestill");visA("a2")}
+function selvTekst(){const b=$("selvKnapp");if(b)b.querySelector("span").textContent=konto&&SES?"Gå til Mine bestillinger":"Opprett gratis konto"}
+function oppdaterHome(){selvTekst();const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";vaerVis();vaerHent();n.style.display="none"}else{h.style.display="none";n.style.display=""}}
 function openLogin(){openFlow("bestill");visA("a1")}
 function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
@@ -1492,7 +1586,7 @@ async function send(){
   }
   await stoppFremdrift(fd2,true);
   KAL={dato:vals.date,kl:vals.time,sprak:vals.language==="Annet"?(vals.otherlang||"Annet"):vals.language,metode:vals.method,sted:vals.method==="Fremmøtetolking"?(vals.place||""):""};
-  $("sum").innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><button class="sek kalb" onclick="lagKal(KAL)">'+KAL_IK+'Legg i kalenderen</button>'+(konto&&SES?'':kontoTilbud())+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+ordTilbKnapp()+'<button class="primary" onclick="location.reload()">Til forsiden</button></div>';
+  $("sum").innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><button class="sek kalb" onclick="lagKal(KAL)">'+KAL_IK+'Legg i kalenderen</button>'+(konto&&SES?'':kontoTilbud())+(konto&&SES?folgBoks():'')+bmKort()+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+(konto&&SES?'':ordTilbKnapp())+'<button class="'+(konto&&SES?'outline':'primary')+'" onclick="location.reload()">Til forsiden</button></div>';
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";window.scrollTo(0,0);
  }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
