@@ -241,6 +241,54 @@ button:not(:disabled):active,.opt:active,.chip:active{transform:scale(.97)}
  @page{margin:16mm}
 }
 
+.ogr-svar{color:#8a5a00!important;display:flex;align-items:center;gap:8px}.ogr-svar i{background:#fff3da!important;color:#8a5a00!important}
+.trek{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:5px;flex:none}
+.ord.svar{border-color:#f0d79a;background:#fffcf3;box-shadow:0 0 0 3px #fff3da}
+.os.s-svar{background:#fff3da;color:#8a5a00;display:inline-flex;align-items:center}
+.osvar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff6dd;border:1px solid #f0d79a;border-radius:12px;padding:12px 14px;margin:12px 0 4px}
+.osvar>div:first-child{flex:1 1 260px}.osvar b{display:block;color:#6b4a00}.osvar span{font-size:14px;color:#6b4a00}
+.osk{display:flex;gap:8px;flex-wrap:wrap}.osk a{text-decoration:none;width:auto;display:inline-block;padding:10px 16px;font-size:14px;border-radius:10px}.osk a.sek{border:1.5px solid #d9b765;color:#6b4a00;background:#fff}
+@media (prefers-color-scheme:dark){.ord.svar{background:#2a2412;border-color:#5c4718;box-shadow:none}.osvar{background:#3a2e12;border-color:#5c4718}.osvar b,.osvar span,.ogr-svar{color:#f2c76b!important}.os.s-svar,.ogr-svar i{background:#3a2e12!important;color:#f2c76b!important}.osk a.sek{background:transparent;color:#f2c76b;border-color:#5c4718}}
+
+/* ---------- v69: utvidbare kort i Mine bestillinger ---------- */
+.ord.xk{padding:0;overflow:hidden;transition:box-shadow .2s,border-color .2s}.ord.xk.open{border-color:#9fbfd6;box-shadow:0 12px 32px rgba(16,42,61,.10)}
+.xoh{display:flex;gap:10px;align-items:flex-start;width:100%;padding:16px 18px;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.xoh .xt{flex:1;display:block;min-width:0}.xoh .xt>span{display:block}.xoh .oh{display:flex}
+.xchev{width:22px;height:22px;flex:none;margin-top:2px;transition:transform .25s;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round}.ord.xk.open .xchev{transform:rotate(180deg)}
+.xob{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1)}.ord.xk.open .xob{grid-template-rows:1fr}.xob>div{overflow:hidden}
+.xin{padding:0 18px 18px}.ord.xk .osvar{margin-top:0}
+.xgml{display:flex!important;align-items:center;gap:8px;color:#8a97a3;font-size:14px;margin-top:4px}.xgml s{color:#8a97a3}.xgml em{font-style:normal;font-size:12px;font-weight:700;background:#eef1f4;color:#5f6f80;border-radius:999px;padding:2px 8px}
+.os.s-rod{background:#fdecee;color:#a3283a}.ogr-dag{color:#a3283a!important}.ogr-dag i{background:#fdecee!important;color:#a3283a!important}
+.xacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.xact{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);text-align:left;width:auto;margin:0}
+.xact:hover{border-color:#9fbfd6;background:#f7fafd}.xact.on{border-color:var(--blue);background:#eef5fb}.xact svg{width:20px;height:20px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.xact.red{color:#a3283a}.xact.red svg{stroke:#a3283a}
+.xpanel{margin-top:12px;border-radius:12px;background:var(--soft);padding:16px;display:none}.xpanel.on{display:block;animation:xin .25s ease}
+@keyframes xin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.xpanel h4,.xlive h4{margin:0 0 4px;font-size:16px}.xh{margin:0 0 12px;color:var(--mut);font-size:14px}label.xh{margin:0 0 4px;display:block;font-size:13px}
+.xopts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.xopt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);width:auto;margin:0}.xopt.on{border-color:var(--blue);background:var(--blue);color:#fff}.xopt:disabled{opacity:.45;cursor:not-allowed}
+.xsmall{font-size:13px;color:var(--mut)}.xwarn{font-size:13px;color:#7a4a00;background:#fff6dd;border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.xpb{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.xbtn{width:auto!important;margin:0!important;padding:11px 18px!important;font-size:15px!important;border-radius:10px!important;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.xbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xrod{background:#a3283a;color:#fff;border:0;font-weight:700;cursor:pointer}.xrod:hover{background:#8c1f30}
+.xlnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:13.5px;cursor:pointer;padding:8px 0 0;width:auto;margin:0}
+.xfeil{display:none;color:#b83c3c;font-size:13.5px;margin-top:8px}.xok{display:none;margin-top:12px;background:#eaf6ef;border:1px solid #bfe0cc;color:#1f5a37;border-radius:10px;padding:10px 12px;font-size:14px}
+.xreq{color:#b83c3c}.xta{min-height:90px;margin-top:6px}.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xgrid .xfull{grid-column:1/-1}.xgrid .field,.xpanel .field{margin:0}
+.xfv{display:none}.xlaas{font-size:13.5px;background:#eef3f7;border-radius:10px;padding:10px 12px;margin-bottom:10px;color:#3d4d5c}
+.xstj{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e3eaf0;font-size:14.5px}
+.xs{display:flex;gap:2px;flex:none}.xs button{width:auto;margin:0;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#d7dee5;padding:0 1px}.xs button.on{color:#f5a623}.xs button:active{transform:scale(.85)}
+.xfav{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.xfav .xh2{font-size:24px;color:#d7dee5;transition:transform .2s,color .2s;flex:none}.xfav.on{border-color:#e7a1ab;background:#fff6f7}.xfav.on .xh2{color:#d62839;transform:scale(1.15)}.xfav b{display:block;font-size:14.5px}.xfav .xsmall{display:block}
+.xlive{border:1.5px solid #f2b8c0;background:#fff7f8;border-radius:14px;padding:16px;margin-bottom:12px}.xlive h4{color:#7a1d2b}.xlive p{margin:0 0 12px;font-size:14px;color:#6b3a42}
+.xsteg{display:none}.xsteg.on{display:block;animation:xin .25s ease}
+.xbkft{background:#fff;border:1px solid #f2b8c0;border-radius:12px;padding:14px;margin-top:4px}.xbkft dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 12px;font-size:14.5px}.xbkft dt{color:var(--mut)}.xbkft dd{margin:0;font-weight:600}
+.xdisk{font-size:12.5px;color:#8a7680;margin-top:10px}
+.xprog{display:flex;gap:10px;align-items:center;background:#eef5fb;border:1px solid #c7dbea;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:12px}
+.xspin{width:18px;height:18px;border-radius:50%;border:2.5px solid #c7dbea;border-top-color:var(--blue);animation:xsp 1s linear infinite;flex:none}@keyframes xsp{to{transform:rotate(360deg)}}
+.xny{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eaf6ef;border:1px solid #bfe0cc;border-radius:12px;padding:12px 14px;margin-bottom:12px}.xny b{color:#1f5a37}.xny .xsmall{color:#2f6b47}
+.xinfo{font-size:14px;background:#eef5fb;border:1px solid #c7dbea;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.xtlf{font-size:14px;margin:0 0 12px}.xtlf a{color:var(--blue);font-weight:600}
+@media(max-width:600px){.xgrid{grid-template-columns:1fr}.xacts{grid-template-columns:1fr 1fr}}
+@media (prefers-color-scheme:dark){.xact,.xopt,.xfav,.xbkft{background:#15283a;border-color:#2c4963;color:var(--ink)}.xact.on{background:#1c3a52}.xact svg{stroke:#8cc8f2}.xpanel{background:#122232}.xlive{background:#2a1418;border-color:#5c2a33}.xlive h4,.xlive p{color:#f2b8c0}.xbkft{border-color:#5c2a33}.xny{background:#173a29;border-color:#24563b}.xny b,.xny .xsmall{color:#9fe3b8}.xprog,.xinfo{background:#1c3045;border-color:#2c4963}.xwarn{background:#3a2e12;color:#f2c76b}.xok{background:#173a29;border-color:#24563b;color:#9fe3b8}.xlaas{background:#1c3045;color:#c4d3df}.xgml em{background:#1c3045;color:#a7b7c6}.xopt.on{background:#2f7bb5;border-color:#2f7bb5;color:#fff}.os.s-rod{background:#3a1a20;color:#f2a0ad}.xs button:not(.on){color:#3b5469!important}.xfav:not(.on) .xh2{color:#3b5469!important}.xgml s{color:#9aa8b5!important}.xdisk{color:#c3b0ba!important}.kbu[onclick="loggUt()"],.nb{color:#a9b8c5!important}.ogr-dag{color:#f2a0ad!important}.xact.red{color:#f2a0ad!important}.xact.red svg{stroke:#f2a0ad!important}.xfav.on{background:#2a1820;border-color:#7a3a46}.xfav.on .xh2{color:#ff5a6e}}
 /* Universell utforming */
 .skip{position:absolute;left:12px;top:-60px;z-index:999;background:#14496e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
 :focus-visible{outline:3px solid #2b8fd0;outline-offset:2px}
@@ -304,6 +352,7 @@ img{filter:brightness(.95)}
 .kbu{color:#b5c4d1}.kbar .kbn button.kbu{background:transparent;border-color:transparent}
 .ogr i{color:#a8d6f5}
 }
+.xgml s{color:#6b7884}.xdisk{color:#6e5c66}
 </style>
 </head>
 <body>
@@ -764,7 +813,7 @@ let ORD=[],OV={vis:"kort",sort:"std",q:"",nK:25,nT:25};
 try{if(localStorage.getItem("bt_ov")==="liste")OV.vis="liste"}catch(e){}
 const datoNo=x=>String(x||"").split("-").reverse().join(".");
 const stj=n=>{n=Math.round(n);return "★".repeat(n)+"☆".repeat(5-n)};
-const STKL={"Tolk bekreftet":"s-bek","Søker tolk":"s-sok","Avbestilt":"s-avb","Ikke gjennomført":"s-avb","Gjennomført":"s-ok"};
+const STKL={"Tolk bekreftet":"s-bek","Søker tolk":"s-sok","Avbestilt":"s-avb","Ikke gjennomført":"s-avb","Gjennomført":"s-ok","Telefontolk bekreftet":"s-bek","Søker telefontolk":"s-rod","Meldt: tolk kom ikke":"s-rod"};
 const erKom=o=>!!o.kanEndre;
 let ORD_P=null,ORD_OK=false;
 function hentOrdre(){if(ORD_P)return ORD_P;ORD_P=(async()=>{try{const r=await api({a:"mine",s:SES});if(r&&r.ok){ORD=(r.liste||[]).map((o,k)=>Object.assign(o,{k:k}));ORD_OK=true}return r}finally{ORD_P=null}})();return ORD_P}
@@ -787,13 +836,121 @@ function ovSorter(l,kom){const s=OV.sort,tx=(a,b)=>String(a).localeCompare(Strin
 function kalOrd(k){const o=ORD[k];if(o)lagKal({dato:o.dato,kl:o.kl,sprak:o.sprak,metode:o.metode,id:o.id})}
 function ordKnapper(o,l){const kn=[];
  if(o.kanSamme&&!o.kanEndre)kn.push('<button class="outline" onclick="ordreSamme('+o.k+')">'+(l?'Samme tolk igjen':'Bestill samme tolk igjen')+'</button>');
- if(o.kanEndre&&o.status!=="Avbestilt")kn.push('<button class="sek" onclick="kalOrd('+o.k+')" title="Legg i kalenderen">'+KAL_IK+(l?'Kalender':'Legg i kalender')+'</button>');
+ if(o.kanEndre&&o.status==="Tolk bekreftet")kn.push('<button class="sek" onclick="kalOrd('+o.k+')" title="Legg i kalenderen">'+KAL_IK+(l?'Kalender':'Legg i kalender')+'</button>');
  if(o.kanEndre){kn.push('<button class="sek" onclick="ordreHandling(\'endre\','+o.k+')">Endre</button>');kn.push('<button class="sek" onclick="ordreHandling(\'avbestill\','+o.k+')">Avbestill</button>')}
  return kn.length?'<div class="oa">'+kn.join("")+'</div>':""}
 const vurdTxt=o=>o.vurd&&o.vurd.snitt?'Din vurdering: <span class="st2">'+stj(o.vurd.snitt)+'</span>'+(o.vurd.fav?'<span class="hj2" title="Favoritt">♥</span> Favoritt':''):(o.vurd&&o.vurd.fav?'<span class="hj2">♥</span> Favoritt':"");
-function ordKort(o){const v=vurdTxt(o);
- return '<div class="ord'+(o.status==="Avbestilt"?' av':'')+'"><div class="oh"><b>'+esc(o.sprak)+'</b><span class="os '+(STKL[o.status]||"")+'">'+esc(o.status)+'</span></div>'+
-  '<div class="om">'+datoNo(o.dato)+' kl. '+esc(o.kl)+' · '+esc(o.metode)+' · #'+esc(o.id)+'</div>'+(o.tolk?'<div class="ot">Tolk: '+esc(o.tolk)+'</div>':'')+(v?'<div class="ov">'+v+'</div>':'')+ordKnapper(o)+'</div>'}
+const TREKANT='<svg class="trek" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>';
+function svarBoks(o){const s=o.svar;return '<div class="osvar"><div><b>Bekreft varigheten</b><span>Tolken oppga kl. '+esc(s.tolk)+' (bestilt '+esc(s.bestilt)+')'+(s.fakt?', faktureres '+esc(s.fakt):'')+'. Svar innen '+esc(s.frist)+'. Svarer du ikke, fakturerer vi tiden tolken har oppgitt.</span></div><div class="osk"><a class="primary" href="'+esc(s.url)+'&b=ja" target="_blank" rel="noopener">Ja, det stemmer</a><a class="sek" href="'+esc(s.url)+'&b=nei" target="_blank" rel="noopener">Nei, rett tidspunktet</a></div></div>'}
+function ordKort(o){const v=vurdTxt(o),open=XOPEN.has(o.id);
+ const tl=o.ute&&o.gmlTolk?'<span class="xgml"><s>'+esc(o.gmlTolk)+'</s><em>Møtte ikke opp</em></span>':(o.tolk?'<span class="ot">Tolk: '+esc(o.tolk)+'</span>':'');
+ return '<div class="ord xk'+(o.status==="Avbestilt"?' av':'')+(o.svar?' svar':'')+(open?' open':'')+'" id="ok_'+esc(o.id)+'"><button class="xoh" aria-expanded="'+open+'" onclick="xAapne(\''+esc(o.id)+'\')"><span class="xt"><span class="oh"><b>'+esc(o.sprak)+'</b><span class="os '+(o.svar?'s-svar':(STKL[o.status]||""))+'">'+(o.svar?TREKANT+'Trenger svar':esc(o.status))+'</span></span>'+
+  '<span class="om">'+datoNo(o.dato)+' kl. '+esc(o.kl)+' · '+esc(o.metode)+' · #'+esc(o.id)+'</span>'+tl+(v?'<span class="ov">'+v+'</span>':'')+'</span><svg class="xchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+  '<div class="xob"><div><div class="xin">'+xBody(o)+'</div></div></div></div>'}
+const XOPEN=new Set();
+function xAapne(id){const e=document.getElementById("ok_"+id);if(!e)return;const on=!e.classList.contains("open");e.classList.toggle("open",on);e.querySelector(".xoh").setAttribute("aria-expanded",on);if(on)XOPEN.add(id);else XOPEN.delete(id)}
+const XI={tid:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',metode:'<path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/>',adr:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',kal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',avb:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',
+ tilb:'<path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',fak:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',klage:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',samme:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',tlf:'<path d="M6.6 3h3l1.4 4.2-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3z"/>'};
+const xsvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+XI[k]+'</svg>';
+const XNAVN={tid:"Endre tidspunkt",metode:"Bytt tolkemetode",adr:"Endre adresse",kal:"Legg i kalender",avb:"Avbestill",tilb:"Gi tilbakemelding",fak:"Spørsmål om fakturaen",klage:"Klage",samme:"Bestill samme tolk igjen"};
+const xFornavn=n=>String(n||"").trim().split(/\s+/)[0]||"tolken";
+const xTel=t=>"tel:"+String(t||"").replace(/[^\d+]/g,"");
+function xActs(o){const a=[];
+ if(o.kanEndre){a.push("tid");if(!o.venterEndring)a.push("metode");if(!o.venterEndring&&o.sted)a.push("adr");if(o.status==="Tolk bekreftet")a.push("kal");a.push("avb")}
+ else if(o.ferdig){a.push("tilb","fak","klage");if(o.kanSamme)a.push("samme")}
+ else if(o.ute)a.push("klage");
+ else if(o.kanSamme)a.push("samme");
+ return a}
+function xBody(o){let h="";
+ if(o.svar)h+=svarBoks(o);
+ if(o.live&&!o.ute)h+=xLive(o);
+ if(o.ute)h+=xUte(o);
+ if(o.venterEndring)h+='<div class="xinfo">Endringen du ba om, venter på svar fra tolken. Du får beskjed på e-post.</div>';
+ if(o.tolkTlf&&!o.live&&o.status==="Tolk bekreftet")h+='<div class="xtlf">Telefon til tolken: <a href="'+xTel(o.tolkTlf)+'">'+esc(o.tolkTlf)+'</a></div>';
+ const a=xActs(o);
+ if(a.length)h+='<div class="xacts">'+a.map(x=>'<button class="xact'+(x==="avb"?' red':'')+'" onclick="xVis(\''+esc(o.id)+'\',\''+x+'\',this)">'+xsvg(x==="adr"?"adr":x)+XNAVN[x]+'</button>').join("")+'</div><div class="xpanel"></div>';
+ return h}
+function xO(id){return ORD.find(o=>String(o.id)===String(id))}
+function xVis(id,a,b){const o=xO(id);if(!o)return;
+ if(a==="tid")return ordreHandling("endre",o.k);if(a==="avb")return ordreHandling("avbestill",o.k);if(a==="kal")return kalOrd(o.k);if(a==="samme")return ordreSamme(o.k);
+ const e=document.getElementById("ok_"+id),p=e.querySelector(".xpanel"),var1=b.classList.contains("on");
+ e.querySelectorAll(".xact").forEach(x=>x.classList.remove("on"));if(var1){p.classList.remove("on");return}
+ b.classList.add("on");p.innerHTML=xPanel(a,o);p.classList.add("on");
+ if(a==="adr"){const f=p.querySelector(".xadr");if(f)adrFelt(f)}}
+function xPanel(a,o){const sen=o.timer!=null&&o.timer<24,id=esc(o.id);
+ if(a==="metode"){const andre=["Fremmøtetolking","Telefontolking","Skjermtolking"].filter(x=>x!==o.metode),till=andre.filter(x=>!(sen&&x==="Fremmøtetolking"));
+  return '<h4>Bytt tolkemetode</h4><p class="xh">Nå: '+esc(o.metode)+'.'+(o.status==="Tolk bekreftet"?' Tolken får spørsmål om endringen. Kan ikke tolken, finner vi en ny.':'')+'</p><div class="xopts">'+andre.map(x=>'<button class="xopt" '+(sen&&x==="Fremmøtetolking"?'disabled':'')+' onclick="xMetode(this,\''+x+'\')">'+x+'</button>').join("")+'</div>'+
+  '<div class="xmadr" style="display:none"><label class="xh" style="display:block;margin-bottom:4px">Oppmøteadresse <span class="xreq">*</span></label><input class="field xadr" placeholder="Gate, postnummer og sted"></div>'+
+  (sen?'<div class="xwarn">Mindre enn 24 timer igjen.'+(andre.includes("Fremmøtetolking")?' Bytte til fremmøte er ikke mulig.':'')+(till.length?' Bytte til '+till.map(x=>x.toLowerCase()).join(" eller ")+' faktureres som opprinnelig bestilling.':'')+'</div>':'<div class="xsmall">Gratis så lenge det er mer enn 24 timer til start.</div>')+
+  '<div class="xpb"><button class="primary xbtn" onclick="xSendMetode(\''+id+'\',this)">Send endring</button></div><div class="xfeil"></div><div class="xok"></div>'}
+ if(a==="adr")return '<h4>Endre adresse</h4><p class="xh">Nå: '+esc(o.sted)+'.'+(o.status==="Tolk bekreftet"?' Tolken får spørsmål om endringen.':'')+'</p><input class="field xadr" placeholder="Gate, postnummer og sted"><div class="xpb"><button class="primary xbtn" onclick="xSendAdr(\''+id+'\',this)">Lagre ny adresse</button></div><div class="xfeil"></div><div class="xok"></div>';
+ if(a==="tilb"){const s=(o.vurd&&o.vurd.s)||[0,0,0],k=["opp","spr","pre"],q=["Hvordan opplevde du tolkingen?","Tolkens språk var forståelig","Tolken var presis"],fn=xFornavn(o.tolk),fav=!!(o.vurd&&o.vurd.fav);
+  return '<h4>Hvordan gikk det med '+esc(fn)+'?</h4>'+q.map((t,i)=>'<div class="xstj"><span>'+t+'</span><span class="xs" data-k="'+k[i]+'" role="radiogroup" aria-label="'+t+'">'+[1,2,3,4,5].map(n=>'<button type="button" class="'+(n<=s[i]?'on':'')+'" data-v="'+n+'" aria-label="'+n+' av 5" onclick="xStj(this)">★</button>').join("")+'</span></div>').join("")+
+  '<p class="xsmall" style="margin-top:10px">Tolker du vurderer høyt, prioriteres når dere bestiller igjen. Alt er valgfritt.</p>'+
+  '<button type="button" class="xfav'+(fav?' on':'')+'" data-n="'+esc(fn)+'" onclick="xFav(this)"><span class="xh2">♥</span><span><b>'+(fav?esc(fn)+' er favoritttolken din':'Legg '+esc(fn)+' til som favoritt')+'</b><span class="xsmall">Favoritttolker prioriteres til deg, så sant de er ledige.</span></span></button>'+
+  '<textarea class="field xta" placeholder="Kommentar (valgfritt)"></textarea><div class="xpb"><button class="primary xbtn" onclick="xSendVurd(\''+id+'\',this)">Send</button></div><div class="xfeil"></div><div class="xok"></div>'}
+ if(a==="fak"){const f=o.faktura||{};
+  return '<h4>Spørsmål om fakturaen</h4><div class="xopts"><button class="xopt" onclick="xFak(this,\'ref\')">Endre referanse, bestillingsnr. eller faktura-e-post</button><button class="xopt" onclick="xFak(this,\'belop\')">Beløpet ser feil ut</button><button class="xopt" onclick="xFak(this,\'annet\')">Annet</button></div>'+
+  '<div class="xfv" data-v="ref">'+(f.aapen?'<div class="xgrid"><div><label class="xh">Referanse</label><input class="field xf_ref" value="'+esc(f.ref||"")+'"></div><div><label class="xh">Bestillingsnr.</label><input class="field xf_ponr" value="'+esc(f.ponr||"")+'" placeholder="Valgfritt"></div><div class="xfull"><label class="xh">Faktura-e-post</label><input class="field xf_fe" type="email" value="'+esc(f.fe||"")+'"></div></div>'+
+   '<div class="xpb"><button class="primary xbtn" onclick="xSendFak(\''+id+'\',\'ref\',this)">Lagre</button></div><div class="xsmall">Kan endres til '+esc(f.frist||"")+'.</div>':
+   '<div class="xlaas">Fristen for å endre fakturaopplysningene på dette oppdraget gikk ut '+esc(f.frist||"")+'. Skal neste bestillinger ha ny referanse eller faktura-e-post, endrer du det under Min konto.</div><div class="xpb" style="margin-top:0"><button class="outline xbtn" onclick="visKonto()">Gå til Min konto</button></div>'+
+   '<label class="xh" style="display:block;margin-top:14px">Ønsker du likevel å skrive til oss? <span class="xreq">*</span></label><textarea class="field xta xf_t" placeholder="Skriv meldingen din her"></textarea><div class="xpb"><button class="primary xbtn" onclick="xSendFak(\''+id+'\',\'ref\',this)">Send</button></div>')+'</div>'+
+  '<div class="xfv" data-v="fri"><label class="xh">Hva gjelder det? <span class="xreq">*</span></label><textarea class="field xta xf_t2" placeholder="Skriv kort hva som er feil"></textarea><div class="xpb"><button class="primary xbtn" onclick="xSendFak(\''+id+'\',this.closest(\'.xpanel\').dataset.v,this)">Send</button></div></div><div class="xfeil"></div><div class="xok"></div>'}
+ if(a==="klage")return '<h4>Klage</h4><p class="xh">For når noe gikk galt og du ønsker svar fra oss.</p><div class="xopts">'+["Tolkens oppførsel","Kvaliteten på tolkingen","Tolken kom for sent","Taushetsplikt","Annet"].map(x=>'<button class="xopt" onclick="xKlage(this)">'+x+'</button>').join("")+'</div>'+
+  '<label class="xh xkl" style="display:block">Beskriv gjerne hva som skjedde</label><textarea class="field xta" placeholder="Beskriv hva som skjedde"></textarea><div class="xpb"><button class="primary xbtn" onclick="xSendKlage(\''+id+'\',this)">Send klage</button></div><div class="xfeil"></div><div class="xok"></div>';
+ return ""}
+function xVelg(b){b.parentNode.querySelectorAll(".xopt").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function xMetode(b,m){xVelg(b);const p=b.closest(".xpanel");p.dataset.m=m;const ma=p.querySelector(".xmadr");ma.style.display=m==="Fremmøtetolking"?"block":"none";if(m==="Fremmøtetolking"){const f=ma.querySelector(".xadr");if(f&&!f.dataset.af){f.dataset.af=1;adrFelt(f)}f.focus()}}
+function xStj(b){const v=+b.dataset.v;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.v<=v));b.parentNode.dataset.v=v}
+function xFav(b){b.classList.toggle("on");const n=b.dataset.n;b.querySelector("b").textContent=b.classList.contains("on")?n+" er favoritttolken din":"Legg "+n+" til som favoritt"}
+function xFak(b,v){xVelg(b);const p=b.closest(".xpanel");p.dataset.v=v;p.querySelectorAll(".xfv").forEach(x=>x.style.display=(x.dataset.v===v||(x.dataset.v==="fri"&&v!=="ref"))?"block":"none");xMeld(p,"","")}
+function xKlage(b){xVelg(b);const p=b.closest(".xpanel"),an=b.textContent==="Annet";p.dataset.kat=b.textContent;p.querySelector(".xkl").innerHTML=an?'Hva gjelder klagen? <span class="xreq">*</span>':'Beskriv gjerne hva som skjedde'}
+function xMeld(p,feil,ok){const f=p.querySelector(".xfeil"),o=p.querySelector(".xok");if(f){f.textContent=feil;f.style.display=feil?"block":"none"}if(o){o.textContent=ok?"✓ "+ok:"";o.style.display=ok?"block":"none"}}
+async function xSend(id,data,b,okTxt,etter){const p=b.closest(".xpanel,.xlive");xMeld(p,"","");b.disabled=true;const t=b.textContent;b.textContent="Sender …";
+ try{const r=await api(Object.assign({a:"ordre",s:SES,id:id},data));if(r&&r.utlopt)return utloptKonto();
+  if(!r||!r.ok){xMeld(p,(r&&r.melding)||"Noe gikk galt. Prøv igjen.","");return}
+  xMeld(p,"",r.melding||okTxt);p.querySelectorAll("button,input,textarea").forEach(x=>{if(!x.closest(".xok"))x.disabled=true});if(etter)etter(r)}
+ catch(e){xMeld(p,"Noe gikk galt. Prøv igjen.","")}finally{b.textContent=t;if(!p.querySelector(".xok")||p.querySelector(".xok").style.display==="none")b.disabled=false}}
+const xFrisk=id=>setTimeout(async()=>{await hentOrdre();if($("ordresside").style.display!=="none")xBytt(id)},1800);
+function xSendMetode(id,b){const p=b.closest(".xpanel"),m=p.dataset.m;if(!m)return xMeld(p,"Velg en tolkemetode.","");const st=(p.querySelector(".xmadr .xadr")||{}).value||"";
+ if(m==="Fremmøtetolking"&&!/\b\d{4}\b/.test(st))return xMeld(p,"Skriv adressen med postnummer.","");
+ xSend(id,{h:"metode",metode:m,sted:st},b,"",r=>{xMeld(p,"",r.venter?"Endringen er sendt. Tolken får spørsmål, og du får ny bekreftelse på e-post.":"Endringen er lagret. Vi finner en tolk og sender bekreftelse på e-post.");xFrisk(id)})}
+function xSendAdr(id,b){const p=b.closest(".xpanel"),st=p.querySelector(".xadr").value;if(!/\b\d{4}\b/.test(st))return xMeld(p,"Skriv adressen med postnummer.","");
+ xSend(id,{h:"adresse",sted:st},b,"",r=>{xMeld(p,"",r.venter?"Endringen er sendt. Tolken får spørsmål, og du får ny bekreftelse på e-post.":"Adressen er endret.");xFrisk(id)})}
+function xSendVurd(id,b){const p=b.closest(".xpanel"),s={};p.querySelectorAll(".xs").forEach(x=>{if(x.dataset.v)s[x.dataset.k]=+x.dataset.v});
+ xSend(id,{h:"vurder",stj:s,fav:p.querySelector(".xfav").classList.contains("on"),kommentar:p.querySelector(".xta").value},b,"Takk for tilbakemeldingen!",()=>xFrisk(id))}
+function xSendFak(id,v,b){const p=b.closest(".xpanel");if(!v)return xMeld(p,"Velg hva det gjelder.","");
+ if(v==="ref"){const t=p.querySelector(".xf_t");if(t){if(!t.value.trim())return xMeld(p,"Skriv meldingen din før du sender.","");return xSend(id,{h:"faktura",v:"ref",tekst:t.value},b,"Mottatt. Du får svar på e-post.")}
+  const fe=p.querySelector(".xf_fe").value.trim();if(fe&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe))return xMeld(p,"Faktura-e-posten ser ikke riktig ut.","");
+  return xSend(id,{h:"faktura",v:"ref",ref:p.querySelector(".xf_ref").value,ponr:p.querySelector(".xf_ponr").value,fe:fe},b,"Lagret. Fakturaen lages med de nye opplysningene.",()=>xFrisk(id))}
+ const t=p.querySelector(".xf_t2");if(!t.value.trim()){xMeld(p,"Skriv hva det gjelder, så slipper vi å ta kontakt for å spørre.","");t.focus();return}
+ xSend(id,{h:"faktura",v:v,tekst:t.value},b,"Mottatt. Du får svar på e-post.")}
+function xSendKlage(id,b){const p=b.closest(".xpanel"),k=p.dataset.kat,t=p.querySelector(".xta");if(!k)return xMeld(p,"Velg hva klagen gjelder.","");
+ if(k==="Annet"&&!t.value.trim()){xMeld(p,"Skriv hva klagen gjelder.","");t.focus();return}xSend(id,{h:"klage",kat:k,tekst:t.value},b,"Klagen er mottatt. Du får svar på e-post.")}
+/* Tolken har ikke kommet */
+function xLive(o,kunTlf){const fn=xFornavn(o.tolk),id=esc(o.id);
+ return '<div class="xlive" data-id="'+id+'"'+(kunTlf?' style="display:none"':'')+'><div class="xsteg'+(kunTlf?'':' on')+'" data-s="1"><h4>Har ikke tolken kommet?</h4><p>Ring tolken først. Ofte er tolken bare litt forsinket.</p><div class="xpb" style="margin:0">'+(o.tolkTlf?'<a class="outline xbtn xa" href="'+xTel(o.tolkTlf)+'">'+xsvg("tlf")+'Ring '+esc(fn)+': '+esc(o.tolkTlf)+'</a>':'')+'<button class="xbtn xrod" onclick="xSteg(this,2)">Få telefontolk nå</button></div><button class="xlnk" onclick="xSteg(this,4)">Meld bare fra om at tolken ikke kom</button></div>'+
+ '<div class="xsteg'+(kunTlf?' on':'')+'" data-s="2"><h4>Få en telefontolk nå?</h4><div class="xbkft"><dl><dt>Språk</dt><dd>'+esc(o.sprak)+'</dd><dt>Starttid</dt><dd>Fra: Nå</dd><dt>Kontaktperson</dt><dd>'+esc(o.kontakt||"")+'</dd></dl>'+
+  '<div class="xsmall" style="font-weight:600;color:var(--ink)">Hvor lenge trenger du tolk fra nå?</div><div class="xopts" style="margin-top:6px"><button class="xopt on" data-min="60" onclick="xVarig(this)">1 time</button><button class="xopt" data-min="90" onclick="xVarig(this)">1 t 30 min</button><button class="xopt" data-min="120" onclick="xVarig(this)">2 timer</button><button class="xopt" data-min="" onclick="xVarig(this)">Velg sluttid</button></div>'+
+  '<div class="xtil" style="display:none;margin:0 0 6px"><input class="field" type="time" style="max-width:160px"></div>'+
+  '<div class="xpb"><button class="xbtn xrod" onclick="xTelefon(\''+id+'\',this)">Ja, finn telefontolk nå</button><button class="outline xbtn" onclick="'+(kunTlf?'this.closest(\'.xlive\').style.display=\'none\'':'xSteg(this,1)')+'">Avbryt</button></div>'+
+  '<div class="xdisk">Du faktureres ikke for oppdraget tolken ikke møtte til.</div></div></div>'+
+ '<div class="xsteg" data-s="4"><p style="margin:0 0 10px">Vil du melde fra uten å bestille ny tolk?</p><div class="xpb" style="margin:0"><button class="xbtn xrod" onclick="xMeldUte(\''+id+'\',this)">Ja, meld fra</button><button class="outline xbtn" onclick="xSteg(this,1)">Avbryt</button></div></div>'+
+ '<div class="xfeil"></div><div class="xok"></div></div>'}
+function xSteg(b,n){const l=b.closest(".xlive");l.querySelectorAll(".xsteg").forEach(s=>s.classList.toggle("on",s.dataset.s==n));xMeld(l,"","")}
+function xVarig(b){xVelg(b);const t=b.closest(".xbkft").querySelector(".xtil");t.style.display=b.dataset.min?"none":"block";if(!b.dataset.min)t.querySelector("input").focus()}
+function xTelefon(id,b){const l=b.closest(".xlive"),v=l.querySelector(".xopt.on"),til=l.querySelector(".xtil input").value;
+ if(v&&!v.dataset.min&&!/^\d{2}:\d{2}$/.test(til))return xMeld(l,"Velg sluttid.","");
+ xSend(id,{h:"uteblitt",telefon:true,min:v&&v.dataset.min?+v.dataset.min:0,til:v&&!v.dataset.min?til:""},b,"",()=>{hentOrdre().then(()=>{if($("ordresside").style.display!=="none")xBytt(id)})})}
+function xMeldUte(id,b){xSend(id,{h:"uteblitt",telefon:false},b,"",()=>{hentOrdre().then(()=>{if($("ordresside").style.display!=="none")xBytt(id)})})}
+function xUte(o){const e=o.erstatning;
+ if(e&&e.tatt)return '<div class="xny"><div style="flex:1 1 220px"><b>✓ Ny tolk: '+esc(e.tolk)+'</b><br><span class="xsmall">Telefontolking kl. '+esc(e.kl)+' · oppdrag #'+esc(e.id)+'. Bekreftelse er sendt på e-post.</span></div>'+(e.tlf?'<a class="primary xbtn xa" href="'+xTel(e.tlf)+'">'+xsvg("tlf")+'Ring '+esc(xFornavn(e.tolk))+': '+esc(e.tlf)+'</a>':'')+'</div>';
+ if(e)return '<div class="xprog"><span class="xspin"></span><div><b>Vi leter etter en telefontolk i '+esc(String(o.sprak).toLowerCase())+'</b><br><span class="xsmall">Du får oppdragsbekreftelse på e-post, og tolkens navn og telefonnummer kommer her. Du kan lukke siden.</span></div></div>';
+ return '<div class="xny"><div><b>✓ Takk, vi har fått beskjed</b><br><span class="xsmall">Vi følger opp. Du faktureres ikke for oppdraget tolken ikke møtte til.</span></div></div>'+(o.dato===todayISO()?'<button class="xlnk" style="margin:-4px 0 10px" onclick="this.nextElementSibling.style.display=\'block\';this.remove()">Trenger du likevel tolk nå?</button>'+xLive(o,true):'')}
+function xBytt(id){const e=document.getElementById("ok_"+id),o=ORD.find(x=>String(x.id)===String(id));if(!e||!o)return tegnOrdre();XOPEN.add(o.id);const t=document.createElement("div");t.innerHTML=ordKort(o);e.replaceWith(t.firstChild);xPoll()}
+let XPOLL=0;function xPoll(){clearTimeout(XPOLL);if(!ORD.some(o=>o.ute&&o.erstatning&&!o.erstatning.tatt))return;
+ XPOLL=setTimeout(async()=>{if($("ordresside").style.display==="none")return;const ventet=ORD.filter(o=>o.ute&&o.erstatning&&!o.erstatning.tatt).map(o=>o.id);await hentOrdre();if($("ordresside").style.display==="none")return;
+  ventet.forEach(id=>{const o=ORD.find(x=>x.id===id);if(o&&o.erstatning&&o.erstatning.tatt)xBytt(id)});xPoll()},30000)}
 function ordRad(o){return '<div class="orow'+(o.status==="Avbestilt"?' av':'')+'"><span>'+datoNo(o.dato)+'<small>'+esc(o.kl)+'</small></span><span><b>'+esc(o.sprak)+'</b><small>#'+esc(o.id)+'</small></span><span class="c3">'+esc(o.metode)+'</span><span class="c4">'+esc(o.tolk||"")+(o.vurd&&o.vurd.snitt?'<small><span class="st2">'+stj(o.vurd.snitt)+'</span>'+(o.vurd.fav?'<span class="hj2">♥</span>':'')+'</small>':'')+'</span><span><em class="os '+(STKL[o.status]||"")+'">'+esc(o.status)+'</em></span>'+(ordKnapper(o,true)||'<span class="oa"></span>')+'</div>'}
 function ordGruppe(navn,l,n,g){if(!l.length)return"";const vis=l.slice(0,n);
  const innh=OV.vis==="liste"?'<div class="olist"><div class="orow hd"><span>Dato</span><span>Språk</span><span class="c3">Metode</span><span class="c4">Tolk</span><span>Status</span><span></span></div>'+vis.map(ordRad).join("")+'</div>':vis.map(ordKort).join("");
@@ -801,8 +958,13 @@ function ordGruppe(navn,l,n,g){if(!l.length)return"";const vis=l.slice(0,n);
 function tegnOrdre(){const el=$("o_liste");
  if(!ORD.length){el.innerHTML='<div class="tomt"><div class="otom-ik"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg></div><h3>Her kommer bestillingene dine</h3><p>Når du bestiller tolk med denne kontoen, ser du status, tidligere oppdrag og tolken din her.</p><button class="primary" onclick="openFlow(\'bestill\')">Bestill din første tolk</button></div>';return}
  const q=OV.q,pass=o=>!q||[o.sprak,o.metode,o.tolk,o.id,o.status,datoNo(o.dato)].join(" ").toLowerCase().includes(q);
- const kom=ovSorter(ORD.filter(o=>erKom(o)&&pass(o)),true),tid=ovSorter(ORD.filter(o=>!erKom(o)&&pass(o)),false);
- el.innerHTML=(kom.length||tid.length)?ordGruppe("Kommende",kom,OV.nK,"k")+ordGruppe("Tidligere",tid,OV.nT,"t"):'<p class="otom">Ingen bestillinger passer søket.</p>'}
+ const iDag=o=>o.live||(o.ute&&o.dato===todayISO());
+ const svar=ORD.filter(o=>o.svar&&pass(o)),dag=ORD.filter(o=>!o.svar&&iDag(o)&&pass(o)),kom=ovSorter(ORD.filter(o=>erKom(o)&&!o.svar&&!iDag(o)&&pass(o)),true),tid=ovSorter(ORD.filter(o=>!erKom(o)&&!o.svar&&!iDag(o)&&pass(o)),false);
+ dag.forEach(o=>XOPEN.add(o.id));
+ const sv=svar.length?'<div class="ogr ogr-svar">'+TREKANT+'Trenger svar <i>'+svar.length+'</i></div>'+svar.map(ordKort).join(""):"";
+ const dg=dag.length?'<div class="ogr ogr-dag">I dag <i>'+dag.length+'</i></div>'+dag.map(ordKort).join(""):"";
+ el.innerHTML=(svar.length||dag.length||kom.length||tid.length)?sv+dg+ordGruppe("Kommende",kom,OV.nK,"k")+ordGruppe("Tidligere",tid,OV.nT,"t"):'<p class="otom">Ingen bestillinger passer søket.</p>';
+ xPoll()}
 async function ordreSamme(k){const o=ORD[k];if(!o)return;$("o_m").textContent="Henter opplysninger …";
  const r=await api({a:"samme",id:o.id,e:konto.epost});
  if(!r.ok){$("o_m").textContent=r.melding||"Noe gikk galt. Prøv igjen.";return}
