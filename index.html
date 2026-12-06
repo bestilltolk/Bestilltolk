@@ -1767,26 +1767,22 @@ function liveTom(q){   // feltet er tomt eller ufullstendig: ingen feilmelding e
  if(q.type==="time")return !($("t1")&&$("t1").value.length===5&&$("t2").value.length===5);
  const c=$("cur");return !c||!c.value.trim()}
 function errVis(m){const e=$("err");e.textContent=m;BADID.forEach(id=>{const x=$(id);if(x)x.classList.toggle("bad",!!m)})}
-/* Feilmeldingen kommer raskt mens kunden skriver (fra første tegn), og forsvinner med en gang svaret er rettet */
-function errSjekk(live){const e=$("err");if(!e||e.textContent==="Sjekker …")return;const q=act()[i];if(!q)return;let m;try{m=feilFor(q,read(q))}catch(x){return}
- if(!m||liveTom(q)){clearTimeout(ERRT);if(e.textContent||document.querySelector("#qbox .bad"))errVis("");return}
- if(!live)return;
- clearTimeout(ERRT);ERRT=setTimeout(()=>{const q2=act()[i];if(q2!==q)return;let m2;try{m2=feilFor(q,read(q))}catch(x){return}if(m2&&!liveTom(q))errVis(m2);else errVis("")},160)}
+/* Feilmeldinger: vises når kunden trykker Fortsett, og forsvinner med en gang svaret er rettet. Ingen advarsler mens kunden fortsatt skriver. */
+function errSjekk(){const e=$("err");if(!e||!e.textContent||e.textContent==="Sjekker …")return;const q=act()[i];if(!q)return;let m;try{m=feilFor(q,read(q))}catch(x){return}
+ if(!m||liveTom(q))errVis("")}
 document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.id==="ok2")){const a=$("ok1"),b=$("ok2"),m=$("err2");if(a&&b&&m&&a.checked&&b.checked&&/krysse/.test(m.textContent))m.textContent=""}});
-/* Levende feilmeldinger i skjemaene (innlogging, konto, passord, kontakt, jobb): kommer raskt fra første tegn, og forsvinner med en gang det er rettet */
-(function(){const ep=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Skriv en gyldig e-postadresse, for eksempel navn@firma.no.",
+/* Skjemaer (innlogging, konto, passord, kontakt, jobb): feilmeldingen kommer ved innsending og forsvinner med en gang feltet er rettet */
+(function(){const ep=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Skriv en gyldig e-postadresse.",
  pw=v=>v.length<8?"Passordet må ha minst 8 tegn.":"",lik=a=>v=>v!==$(a).value?"Passordene er ikke like.":"";
  const R=[["l_e","e1",ep],["r_e","e2",ep],["r_p","e2",pw],["r_p2","e2",lik("r_p"),1],["g_e","e3",ep],["g_p","e3",pw],["g_p2","e3",lik("g_p"),1],
   ["k_fe","k_m1",ep],["k_pn","k_m2",pw],["k_pn2","k_m2",lik("k_pn"),1],["k_e","k_err",ep],["k_t","k_err",v=>gyldigTlf(v)?"":TLF_FEIL],["j_e","j_err",ep],
-  ["j_id","j_err",v=>/^[A-Za-z0-9-]{1,15}$/.test(v)?"":"Tolke-ID kan bare ha bokstaver, tall og bindestrek."]],T={};
- const mld=(r,el)=>{const v=r[0].indexOf("_p")>0||r[3]?el.value:el.value.trim();return v?r[2](v):""};
- function sjekk(r){const el=$(r[0]),fe=$(r[1]);if(!el||!fe)return;clearTimeout(T[r[0]]);
-  if(!mld(r,el)){if(fe.dataset.live===r[0]){fe.textContent="";fe.dataset.live=""}el.classList.remove("bad");return}
-  T[r[0]]=setTimeout(()=>{const m=mld(r,el);if(m){fe.textContent=m;fe.dataset.live=r[0];el.classList.add("bad")}},160)}
+  ["j_id","j_err",v=>/^[A-Za-z0-9-]{1,15}$/.test(v)?"":"Sjekk Tolke-ID fra NTR."]];
+ const gyldig=(r,el)=>{const v=r[0].indexOf("_p")>0||r[3]?el.value:el.value.trim();return !v||!r[2](v)};
+ function sjekk(r){const el=$(r[0]),fe=$(r[1]);if(!el||!fe||!gyldig(r,el))return;el.classList.remove("bad");const m0=r[2]("\u0001x").slice(0,18);if(fe.textContent&&fe.textContent.indexOf(m0)===0)fe.textContent=""}
  R.forEach(r=>{const el=$(r[0]);if(!el)return;el.addEventListener("input",()=>{sjekk(r);const n=R.find(x=>x[0]===r[0]+"2");if(n&&$(n[0]).value)sjekk(n)})})})();
 window.__sendt=false;window.__ut=false;
 window.addEventListener("beforeunload",e=>{const b=$("booking");if(window.__sendt||window.__ut||!b||b.style.display!=="block")return;if(!Object.keys(vals||{}).length)return;e.preventDefault();e.returnValue=""});
-document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk(true)});
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#qbox"))setTimeout(errSjekk,30)});
 async function next(){
