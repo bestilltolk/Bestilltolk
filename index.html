@@ -533,6 +533,10 @@ img{filter:brightness(.95)}
 .tkn{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}.tfeil{color:#9c2b1e;min-height:0;margin:0 0 8px}.tfeil:empty{display:none}.tm{color:#4a5d70;font-size:14px;margin:8px 0 0}
 .ttips{margin:18px 0;padding-left:20px;color:#314a60;line-height:1.6}
 </style>
+<style>
+button.venter{position:relative;overflow:hidden;cursor:progress}button.venter::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:#5aa7dd;border-radius:2px;animation:ventfyll 7s cubic-bezier(.12,.6,.25,1) forwards}@keyframes ventfyll{to{width:94%}}
+.tok{display:none;text-align:center;background:#e8f6ee;border:1px solid #b9e0c8;color:#1f5a37;border-radius:12px;padding:18px 16px;margin:0 0 14px;animation:sideinn .35s ease both}.tok b{display:block;font-size:20px;margin-bottom:4px}.tok span{font-size:34px;display:block;margin-bottom:4px}
+</style>
 </head>
 <body>
 <a class="skip" href="#hovedinnhold">Hopp til hovedinnhold</a>
@@ -737,6 +741,7 @@ img{filter:brightness(.95)}
 <div id="testside" style="display:none">
 <header><div class="logo" onclick="tilStart()" style="cursor:pointer" title="Til forsiden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div></header>
 <main class="tst">
+ <div class="tok" id="tok" role="status"><span>😊</span><b>Testen er vellykket!</b>Kamera, mikrofon og høyttaler virker. Du kan lukke denne siden. Lykke til med oppdraget!</div>
  <h1>Test kamera og mikrofon</h1>
  <p class="tl">Sjekk at utstyret virker før oppdraget. Ingenting tas opp eller sendes noe sted.</p>
  <div class="tkort">
@@ -922,7 +927,7 @@ function vilkVelg(id,k,b){b.parentNode.querySelectorAll("button").forEach(x=>{co
 let tStr=null,tCtx=null,tRaf=0;
 function visTest(){SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$("testside").style.display="block";document.title="Test kamera og mikrofon – Tolkeekspert";window.scrollTo(0,0)}
 function skjulTest(){stoppTest();tilStart()}
-function tDot(i,v){const e=$("tk"+i);e.className="tdot"+(v===true?" ok":v===false?" nei":"")}
+function tDot(i,v){const e=$("tk"+i);e.className="tdot"+(v===true?" ok":v===false?" nei":"");const alle=[1,2,3].every(k=>$("tk"+k).classList.contains("ok")),t=$("tok");t.style.display=alle?"block":"none";if(alle){t.scrollIntoView({behavior:"smooth",block:"center"});$("thint").style.display="none"}else $("thint").style.display=""}
 function stoppTest(){cancelAnimationFrame(tRaf);if(tStr)tStr.getTracks().forEach(t=>t.stop());tStr=null;if(tCtx){try{tCtx.close()}catch(x){}tCtx=null}const v=$("tvid");if(v)v.srcObject=null;const n=$("tniva");if(n)n.style.width="0"}
 function testLyd(){try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.frequency.value=523;g.gain.value=.15;o.connect(g);g.connect(c.destination);o.start();setTimeout(()=>{o.frequency.value=659},350);setTimeout(()=>{o.stop();c.close()},700);tDot(3,true)}catch(x){$("tmsg").textContent="Kunne ikke spille av lyd i denne nettleseren."}}
 async function startTest(){stoppTest();const m=$("tmsg");m.textContent="";tDot(1,null);tDot(2,null);
@@ -969,6 +974,10 @@ function forvarm(t){if(!SUBMIT_URL.includes("script.google.com"))return;try{tsFo
 document.addEventListener("focusin",e=>{const t=e.target;if(!TS_SITE||!t||!t.id)return;if(/^k_/.test(t.id))tsMount("ts_k");else if(/^j_/.test(t.id))tsMount("ts_j");else if(/^r_/.test(t.id))tsMount("ts_r")});
 function tsOk(id){return !TS_SITE||!!tsTok[id]}
 function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
+// Blå stripe nederst i knapper mens kunden venter (som ved bestilling). Gjelder alle knapper som låser seg mens noe sendes.
+function ventPaa(b,manuell){if(!b||b.classList.contains("venter"))return;b.classList.add("venter");const t0=Date.now(),iv=setInterval(()=>{if(!b.isConnected||b.offsetParent===null||(!manuell&&!b.disabled)||Date.now()-t0>(manuell?12000:40000)){clearInterval(iv);b.classList.remove("venter")}},150)}
+function ventKlikk(){const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest("button"):null;if(b)ventPaa(b,true)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;setTimeout(()=>{if(!b.disabled||!b.isConnected)return;if([...document.querySelectorAll(".fremdrift")].some(f=>f.style.display==="block"))return;ventPaa(b,false)},40)},true);
 function startFremdrift(id,tau){tau=tau||3.5;const w=$(id),b=w.firstElementChild,t0=performance.now();w.style.display="block";b.style.transition="none";b.style.width="0";const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;b.style.width=(95*(1-Math.exp(-s/tau)))+"%"},60);return{w,b,iv}}
 function stoppFremdrift(f,ok){clearInterval(f.iv);if(!ok){f.w.style.display="none";return}f.b.style.transition="width .2s";f.b.style.width="100%";return new Promise(r=>setTimeout(()=>{f.w.style.display="none";r()},220))}
 const TLF_FEIL="Skriv et gyldig telefonnummer. Norske numre har 8 siffer og begynner på 2 til 9. Utenlandske numre skrives med landskode, for eksempel +46 70 123 45 67.";
@@ -1211,13 +1220,13 @@ function tegnOrdre(){const el=$("o_liste");
  const dg=dag.length?'<div class="ogr ogr-dag">I dag <i>'+dag.length+'</i></div>'+dag.map(ordKort).join(""):"";
  el.innerHTML=(svar.length||dag.length||kom.length||tid.length)?sv+dg+ordGruppe("Kommende",kom,OV.nK,"k")+ordGruppe("Tidligere",tid,OV.nT,"t"):'<p class="otom">Ingen bestillinger passer søket.</p>';
  xPoll()}
-async function ordreSamme(k){const o=ORD[k];if(!o)return;$("o_m").textContent="Henter opplysninger …";
+async function ordreSamme(k){const o=ORD[k];if(!o)return;ventKlikk();$("o_m").textContent="Henter opplysninger …";
  const r=await api({a:"samme",id:o.id,e:konto.epost});
  if(!r.ok){$("o_m").textContent=r.melding||"Noe gikk galt. Prøv igjen.";return}
  $("o_m").textContent="";visSide("booking");ordTilb(true);startSamme(r.data,o.id,konto.epost,o.t)}
 (function(){const e=document.getElementById("r_o");if(e){fmtFelt(e,fmtOrg);orgFelt(e,"r_brst",n=>{const f=$("r_f");if(f&&(!f.value.trim()||f.value===f.dataset.auto)){skrivInn(f,n);f.dataset.auto=n}})}})();
 function hentLast(v){let e=$("hentLast");if(!e){e=document.createElement("p");e.id="hentLast";e.style.cssText="text-align:center;color:var(--mut);padding:40px 0;font-size:15px";e.textContent="Henter oppdraget …";$("wizard").parentNode.insertBefore(e,$("wizard"))}e.style.display=v?"block":"none"}
-async function ordreHandling(m,k){const o=ORD[k];if(!o)return;$("o_m").textContent="Henter oppdraget …";
+async function ordreHandling(m,k){const o=ORD[k];if(!o)return;ventKlikk();$("o_m").textContent="Henter oppdraget …";
  visSide("booking");ordTilb(true);modus=m;samme=null;vals={jobid:o.id,jobmail:konto.epost};i=0;editing=false;lastK=null;
  $("headlabel").textContent=m==="endre"?"Endre et oppdrag":"Avbestill et oppdrag";$("auth").style.display="none";$("wizard").style.display="none";hentLast(true);
  const r=await finn();hentLast(false);
