@@ -141,6 +141,8 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .opt.sel{border:2px solid var(--blue);background:var(--soft)}
 .opt:disabled{color:#98a5b1;background:#f8fafb;cursor:not-allowed}
 .opt small{display:block;color:#5f6f80;font-size:12px}
+.opts.ex{grid-template-columns:1fr;gap:8px}.opts.ex .opt.sel:has(+.optex){border-radius:10px 10px 0 0}.optex{margin:-8px 0 2px;padding:12px 14px 14px;border:1px solid #cfd8e0;border-top:0;border-radius:0 0 10px 10px;background:var(--soft);animation:optin .2s ease}.optex p{margin:0 0 8px;font-size:14.5px;line-height:1.5;color:var(--ink)}.optex p:last-child{margin:0}.optex .field{margin:0}@keyframes optin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.optex{animation:none}}
+.opt.sel+.optex{border-color:var(--blue)}
 .dt{display:flex;gap:10px}.dt .field{text-align:center}
 .heart{color:#d62839;font-size:17px}.star{color:#f2b705;font-size:17px}dialog.vdlg{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 32px);max-height:85vh;box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--ink)}dialog.vdlg::backdrop{background:rgba(20,35,50,.55)}.vdlg .vin{padding:24px 26px;overflow:auto;max-height:calc(85vh - 80px)}.vdlg h2{margin:0 0 6px}.vdlg ul{padding-left:20px;line-height:1.6;font-size:15px}.vdlg .vb{padding:14px 26px;border-top:1px solid var(--line);text-align:right}.vlenke{color:#1a5fb4;text-decoration:underline;cursor:pointer}.vlenke:hover{color:#174b70}
 .note2{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:14px;color:#46586a;margin-top:14px}
@@ -190,6 +192,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .ord{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px;box-shadow:0 4px 14px rgba(25,48,71,.05)}
 .ord .oh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.ord .oh b{font-size:18px;color:var(--ink)}
 .ord .om{color:var(--mut);font-size:14.5px;margin-top:4px}.ord .ot{font-size:14.5px;margin-top:6px;color:var(--ink)}
+.os.s-pag{background:#e3f3e9;color:#1f6b3d;display:inline-flex;align-items:center;gap:7px}.puls{width:9px;height:9px;border-radius:50%;background:#2e9e5b;display:inline-block;flex:none;animation:pulsx 1.6s ease-out infinite}@keyframes pulsx{0%{box-shadow:0 0 0 0 rgba(46,158,91,.55)}70%{box-shadow:0 0 0 9px rgba(46,158,91,0)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}.k-s-pag{border-left-color:#2e9e5b!important}@media(prefers-reduced-motion:reduce){.puls{animation:none}}
 .os{font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 11px;background:#eef3f7;color:#41586b;white-space:nowrap;font-style:normal}.os.s-bek{background:#e3f3e9;color:#1f6b3d}.os.s-sok{background:#fff3da;color:#8a5a00}.os.s-avb{background:#f1f1f1;color:#6b6b6b}.os.s-ok{background:#e4eef6;color:#18496e}
 .ord .ov{font-size:14px;margin-top:6px;color:var(--ink)}.st2{color:#e0a100;letter-spacing:2px}.hj2{color:#9b2335;margin-left:6px}
 .ord .oa{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}.ord .oa button,.orow .oa button{width:auto;height:auto;min-height:0;padding:9px 14px;font-size:14px;margin:0}
@@ -503,7 +506,7 @@ nav a,.info p,.fq p,.consent,.tb p,.vilk,.auth label.consent,.note2,.back{color:
 #kontolinje,#homebar{background:#132333}
 .auth button:disabled,.opt:disabled{background:#122230;color:#8193a3}
 .okc{background:#173a29;border-color:#24563b}.okc svg{stroke:#7ddc9f}
-.os{background:#1c3045;color:#c4d3df}.os.s-bek{background:#173a29;color:#8fe0ad}.os.s-sok{background:#3a2e12;color:#f2c76b}.os.s-avb{background:#2a2a2a;color:#b5b5b5}.os.s-ok{color:#a8d6f5}
+.os{background:#1c3045;color:#c4d3df}.os.s-bek{background:#173a29;color:#8fe0ad}.os.s-sok{background:#3a2e12;color:#f2c76b}.os.s-avb{background:#2a2a2a;color:#b5b5b5}.os.s-ok{color:#a8d6f5}.os.s-pag{background:#173a29;color:#8fe0ad}
 #r_fra,.dconf{background:#173a29;border-color:#24563b;color:#9fe3b8}.dconf.w{background:#3a2e12;border-color:#5c4718;color:#f2c76b}
 .brst.ok{color:#8fe0ad}.brst .tk{background:#173a29;color:#8fe0ad}.brst.no{color:#f2c76b}
 .skel i{background:linear-gradient(90deg,#1c3045 25%,#243b52 50%,#1c3045 75%);background-size:200% 100%}
@@ -837,8 +840,8 @@ const Q=[
  {k:"otherlang",l:"Språk (annet)",r:1,type:"auto",show:v=>v.language==="Annet"},
  {k:"field",l:"Ønsket fagfelt",r:1,type:"auto"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Skjermtolking","Fremmøtetolking"]},
- {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Bruk for eksempel Teams, Zoom eller Google Meet. Velger du siste alternativ, lager vi en videolenke og sender den til dere begge. Velg det hvis dere ikke har videoprogram eller ikke vet hvordan man lager en lenke. Helsetjenesten bør bruke sin egen godkjente løsning.",r:1,type:"choice",o:[LV1,LV2,LV3],show:v=>v.method==="Skjermtolking"},
- {k:"link",l:"Videolenke",t:"Lim inn videolenken",h:"Lenken må starte med https://. Den sendes til tolken i en egen e-post 2 timer før oppdraget.",p:"https://...",r:1,type:"text",show:v=>v.method==="Skjermtolking"&&v.linkmode===LV1},
+ {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Trykk på et alternativ for å se hva det betyr.",r:1,type:"choice",o:[LV1,LV2,LV3],ex:{[LV1]:"Du lager lenken selv, for eksempel i Teams, Zoom eller Google Meet, og limer den inn her. Helsetjenesten bør bruke sin egen godkjente løsning.",[LV2]:"Du legger inn lenken senere. Du får en lenke til det i oppdragsbekreftelsen, og lenken må inn senest 3 timer før oppdraget.",[LV3]:"Vi lager en videolenke og sender den til dere begge. Velg dette hvis dere ikke har videoprogram eller ikke vet hvordan man lager en lenke."},show:v=>v.method==="Skjermtolking"},
+ {k:"link",l:"Videolenke",t:"Lim inn videolenken",h:"Lenken må starte med https://. Den sendes til tolken i en egen e-post 2 timer før oppdraget.",p:"https://...",r:1,type:"text",show:v=>false},
  {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Begynn å skrive adressen, så kommer forslag du kan trykke på. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene.",r:1,type:"date"},
  {k:"time",l:"Tidspunkt",t:"Fra og til hvilket klokkeslett?",h:"Trykk på starttid og hvor lenge oppdraget varer, eller skriv klokkeslettene selv, for eksempel 11:23 og 12:45.",r:1,type:"time"},
@@ -853,7 +856,7 @@ const hopp=q=>q.type==="auto"||(modus==="bestill"&&!editing&&((konto&&q.auto&&va
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
 const bill=m=>m<=60?60:60+Math.ceil((m-60)/30)*30;
-const shown=(q,v)=>q.type==="date"?v.split("-").reverse().join("."):q.type==="time"?v.replace("-","–"):q.k==="orgnr"?fmtOrg(v):q.type==="tel"?fmtTlf(v):v;
+const shown=(q,v)=>q.k==="linkmode"&&v===LV1&&vals.link?"Egen lenke: "+vals.link:q.type==="date"?v.split("-").reverse().join("."):q.type==="time"?v.replace("-","–"):q.k==="orgnr"?fmtOrg(v):q.type==="tel"?fmtTlf(v):v;
 function todayISO(){const n=new Date();return n.getFullYear()+"-"+p2(n.getMonth()+1)+"-"+p2(n.getDate())}
 function parseT(s){const d=String(s).replace(/\D/g,"");if(!d||d.length>4)return null;const h=d.length<=2?+d:+d.slice(0,-2),m=d.length<=2?0:+d.slice(-2);return h>23||m>59?null:p2(h)+":"+p2(m)}
 
@@ -926,7 +929,7 @@ const QE=QA.concat([
  Object.assign({},Q.find(q=>q.k==="date"),{l:"Ny dato",t:"Ny dato",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene."}),
  Object.assign({},Q.find(q=>q.k==="time"),{l:"Nytt tidspunkt",t:"Nytt tidspunkt",h:"Trykk på starttid og hvor lenge oppdraget varer, eller skriv klokkeslettene selv, for eksempel 11:23 og 12:45."})
 ]);
-let FLOW0=0;function openFlow(m){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";ordTilb(false);FLOW0=performance.now();nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";window.scrollTo(0,0);
+let FLOW0=0;function openFlow(m){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";ordTilb(false);FLOW0=performance.now();nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;SIDER.forEach(x=>{if(x!=="booking"){const e=$(x);if(e)e.style.display="none"}});$("booking").style.display="block";window.scrollTo(0,0);
  samme=null;$("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":m==="samme"?"Bestill samme tolk igjen":"Avbestill et oppdrag";
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
@@ -1026,7 +1029,8 @@ let ORD=[],OV={vis:"kort",sort:"std",q:"",nK:25,nT:25};
 try{if(localStorage.getItem("bt_ov")==="liste")OV.vis="liste"}catch(e){}
 const datoNo=x=>String(x||"").split("-").reverse().join(".");
 const stj=n=>{n=Math.round(n);return "★".repeat(n)+"☆".repeat(5-n)};
-const STKL={"Tolk bekreftet":"s-bek","Søker tolk":"s-sok","Avbestilt":"s-avb","Ikke gjennomført":"s-avb","Gjennomført":"s-ok","Telefontolk bekreftet":"s-bek","Søker telefontolk":"s-rod","Meldt: tolk kom ikke":"s-rod"};
+const stTxt=o=>o.status==="Pågår"?'<i class="puls" aria-hidden="true"></i>Pågår':esc(o.status);
+const STKL={"Pågår":"s-pag","Tolk bekreftet":"s-bek","Søker tolk":"s-sok","Avbestilt":"s-avb","Ikke gjennomført":"s-avb","Gjennomført":"s-ok","Telefontolk bekreftet":"s-bek","Søker telefontolk":"s-rod","Meldt: tolk kom ikke":"s-rod"};
 const erKom=o=>!!o.kanEndre;
 let ORD_P=null,ORD_OK=false;
 function hentOrdre(){if(ORD_P)return ORD_P;ORD_P=(async()=>{try{const r=await api({a:"mine",s:SES});if(r&&r.ok){ORD=(r.liste||[]).map((o,k)=>Object.assign(o,{k:k}));ORD_OK=true}return r}finally{ORD_P=null}})();return ORD_P}
@@ -1057,7 +1061,7 @@ const TREKANT='<svg class="trek" viewBox="0 0 24 24" aria-hidden="true"><path d=
 function svarBoks(o){const s=o.svar;return '<div class="osvar"><div><b>Bekreft varigheten</b><span>Tolken oppga kl. '+esc(s.tolk)+' (bestilt '+esc(s.bestilt)+')'+(s.fakt?', faktureres '+esc(s.fakt):'')+'. Svar innen '+esc(s.frist)+'. Svarer du ikke, fakturerer vi tiden tolken har oppgitt.</span></div><div class="osk"><a class="primary" href="'+esc(s.url)+'&b=ja" target="_blank" rel="noopener">Ja, det stemmer</a><a class="sek" href="'+esc(s.url)+'&b=nei" target="_blank" rel="noopener">Nei, rett tidspunktet</a></div></div>'}
 function ordKort(o){const v=vurdTxt(o),open=XOPEN.has(o.id);
  const tl=o.ute&&o.gmlTolk?'<span class="xgml"><s>'+esc(o.gmlTolk)+'</s><em>Møtte ikke opp</em></span>':(o.tolk?'<span class="ot">Tolk: '+esc(o.tolk)+'</span>':'');
- return '<div class="ord xk k-'+(o.svar?'s-svar':(STKL[o.status]||'s-x'))+(o.status==="Avbestilt"?' avb':'')+(o.svar?' svar':'')+(open?' open':'')+'" id="ok_'+esc(o.id)+'"><button class="xoh" aria-expanded="'+open+'" onclick="xAapne(\''+esc(o.id)+'\')"><span class="xt"><span class="oh"><b>'+esc(o.sprak)+'</b><span class="os '+(o.svar?'s-svar':(STKL[o.status]||""))+'">'+(o.svar?TREKANT+'Trenger svar':esc(o.status))+'</span></span>'+
+ return '<div class="ord xk k-'+(o.svar?'s-svar':(STKL[o.status]||'s-x'))+(o.status==="Avbestilt"?' avb':'')+(o.svar?' svar':'')+(open?' open':'')+'" id="ok_'+esc(o.id)+'"><button class="xoh" aria-expanded="'+open+'" onclick="xAapne(\''+esc(o.id)+'\')"><span class="xt"><span class="oh"><b>'+esc(o.sprak)+'</b><span class="os '+(o.svar?'s-svar':(STKL[o.status]||""))+'">'+(o.svar?TREKANT+'Trenger svar':stTxt(o))+'</span></span>'+
   '<span class="om">'+datoNo(o.dato)+' kl. '+esc(o.kl)+' · '+esc(o.metode)+' · #'+esc(o.id)+'</span>'+tl+(v?'<span class="ov">'+v+'</span>':'')+'</span><svg class="xchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
   '<div class="xob"><div><div class="xin">'+xBody(o)+'</div></div></div></div>'}
 const XOPEN=new Set();
@@ -1169,7 +1173,7 @@ function xBytt(id){const e=document.getElementById("ok_"+id),o=ORD.find(x=>Strin
 let XPOLL=0;function xPoll(){clearTimeout(XPOLL);if(!ORD.some(o=>o.ute&&o.erstatning&&!o.erstatning.tatt))return;
  XPOLL=setTimeout(async()=>{if($("ordresside").style.display==="none")return;const ventet=ORD.filter(o=>o.ute&&o.erstatning&&!o.erstatning.tatt).map(o=>o.id);await hentOrdre();if($("ordresside").style.display==="none")return;
   ventet.forEach(id=>{const o=ORD.find(x=>x.id===id);if(o&&o.erstatning&&o.erstatning.tatt)xBytt(id)});xPoll()},30000)}
-function ordRad(o){return '<div class="orow'+(o.status==="Avbestilt"?' avb':'')+'"><span>'+datoNo(o.dato)+'<small>'+esc(o.kl)+'</small></span><span><b>'+esc(o.sprak)+'</b><small>#'+esc(o.id)+'</small></span><span class="c3">'+esc(o.metode)+'</span><span class="c4">'+esc(o.tolk||"")+(o.vurd&&o.vurd.snitt?'<small><span class="st2">'+stj(o.vurd.snitt)+'</span>'+(o.vurd.fav?'<span class="hj2">♥</span>':'')+'</small>':'')+'</span><span><em class="os '+(STKL[o.status]||"")+'">'+esc(o.status)+'</em></span>'+(ordKnapper(o,true)||'<span class="oa"></span>')+'</div>'}
+function ordRad(o){return '<div class="orow'+(o.status==="Avbestilt"?' avb':'')+'"><span>'+datoNo(o.dato)+'<small>'+esc(o.kl)+'</small></span><span><b>'+esc(o.sprak)+'</b><small>#'+esc(o.id)+'</small></span><span class="c3">'+esc(o.metode)+'</span><span class="c4">'+esc(o.tolk||"")+(o.vurd&&o.vurd.snitt?'<small><span class="st2">'+stj(o.vurd.snitt)+'</span>'+(o.vurd.fav?'<span class="hj2">♥</span>':'')+'</small>':'')+'</span><span><em class="os '+(STKL[o.status]||"")+'">'+stTxt(o)+'</em></span>'+(ordKnapper(o,true)||'<span class="oa"></span>')+'</div>'}
 function ordGruppe(navn,l,n,g){if(!l.length)return"";const vis=l.slice(0,n);
  const innh=OV.vis==="liste"?'<div class="olist"><div class="orow hd"><span>Dato</span><span>Språk</span><span class="c3">Metode</span><span class="c4">Tolk</span><span>Status</span><span></span></div>'+vis.map(ordRad).join("")+'</div>':vis.map(ordKort).join("");
  return '<div class="ogr">'+navn+' <i>'+l.length+'</i></div>'+innh+(l.length>n?'<button class="omer" onclick="ovMer(\''+g+'\')">Vis flere ('+(l.length-n)+' til)</button>':"")}
@@ -1438,7 +1442,7 @@ function datoBekreft(){const e=$("dconf");if(!e)return;const d=$("dd").value,m=$
  if(iso<todayISO()){e.className="dconf w";e.textContent="Datoen har passert: "+tekst}
  else if(h){e.className="dconf w";e.textContent=h+": "+tekst+". Er datoen riktig?"}
  else{e.className="dconf"+(w===0||w===6?" w":"");e.textContent=(w===0||w===6?"Helg: ":"✓ ")+tekst}}
-const STARTER=["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"],VARIG=[[60,"1 t"],[90,"1 t 30 min"],[120,"2 t"],[180,"3 t"],[240,"4 t"]];
+const STARTER=["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"],VARIG=[[30,"30 min"],[60,"1 t"],[90,"1 t 30 min"],[120,"2 t"],[180,"3 t"],[240,"4 t"]];
 let VALGT_VAR=0;
 function tidChips(upd){const t=$("tch"),v=$("vch");if(!t||!v)return;const fM=m=>p2(Math.floor(m/60)%24)+":"+p2(m%60);
  const marker=()=>{const a=$("t1").value,b=$("t2").value,n=/^\d\d:\d\d$/.test(a)&&/^\d\d:\d\d$/.test(b)?toMin(b)-toMin(a):0;
@@ -1599,6 +1603,10 @@ async function vaerHent(){if(VAER||VAER_HENTER||!(konto&&SES))return;
  try{const c=JSON.parse(sessionStorage.getItem("bt_vaer2")||"null");if(c&&c.f===konto.org&&Date.now()-c.at<1800000){VAER=c.v;vaerVis();return}}catch(e){}
  VAER_HENTER=true;try{const r=await api({a:"vaer",s:SES});if(r&&r.ok&&r.sted&&typeof r.t==="number"){VAER=r;try{sessionStorage.setItem("bt_vaer2",JSON.stringify({f:konto.org,at:Date.now(),v:r}))}catch(e){}}else VAER_FEIL=true}catch(e){VAER_FEIL=true}VAER_HENTER=false;vaerVis()}
 let FORRIGE_I=-1;
+function optEx(g,b,q,o,fokus){const gml=g.querySelector(".optex");if(gml)gml.remove();const d=document.createElement("div");d.className="optex";d.setAttribute("aria-live","polite");
+ const p=document.createElement("p");p.textContent=q.ex[o]||"";d.appendChild(p);
+ if(q.k==="linkmode"&&o===LV1){const inp=document.createElement("input");inp.className="field";inp.id="lnkinl";inp.type="text";inp.placeholder="https://...";inp.setAttribute("aria-label","Videolenke");inp.value=vals.link||"";inp.autocomplete="off";d.appendChild(inp);if(fokus)setTimeout(()=>inp.focus(),60)}
+ b.insertAdjacentElement("afterend",d)}
 function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE_I>=0&&!matchMedia("(prefers-reduced-motion: reduce)").matches){qb.classList.remove("innH","innV");void qb.offsetWidth;qb.classList.add(i>FORRIGE_I?"innH":"innV")}FORRIGE_I=i}
  const L=act();let q=L[i];
  if(q.type==="auto"){i=L.findIndex(x=>x.type==="flyt");q=L[i]}   // dialekt og fagfelt redigeres i språkflyten
@@ -1612,11 +1620,12 @@ function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE
  const a=$("area");a.replaceChildren();let first;
  if(q.type==="flyt"){renderFlyt(a);first=null}
  else if(q.type==="choice"){
-  const g=document.createElement("div");g.className="opts";
+  const g=document.createElement("div");g.className="opts"+(q.ex?" ex":"");
   q.o.forEach(o=>{const b=document.createElement("button");b.className="opt"+(o===sel?" sel":"");b.textContent=o;
    if((q.soon||[]).includes(o)){b.disabled=true;const s=document.createElement("small");s.textContent="Kommer snart";b.appendChild(s)}
+   else if(q.ex)b.onclick=()=>{sel=o;[...g.children].forEach(c=>{if(c.classList.contains("opt"))c.classList.toggle("sel",c===b)});optEx(g,b,q,o,true)};
    else b.onclick=()=>{sel=o;[...g.children].forEach(c=>c.classList.toggle("sel",c===b));setTimeout(next,200)};
-   g.appendChild(b)});
+   g.appendChild(b);if(q.ex&&o===sel)optEx(g,b,q,o,false)});
   a.appendChild(g);first=g.querySelector(".opt:not(:disabled)");
  }else if(q.type==="date"){
   const [y0,m0,d0]=(vals[q.k]||"").split("-");
@@ -1716,6 +1725,7 @@ function read(q){
   if(!vals.field)return{err:"Velg ønsket fagfelt, eller «"+FAG_GEN+"»."};
   return{v:vals.language};
  }
+ if(q.k==="linkmode"){if(!sel)return{v:""};if(sel===LV1){const l=($("lnkinl")?$("lnkinl").value:"").trim();if(!/^https?:\/\/\S{6,}$/i.test(l))return{err:"Lenken må starte med https://. Lim inn hele lenken, eller velg et annet alternativ."};vals.link=l}else delete vals.link;return{v:sel}}
  if(q.type==="choice")return{v:sel};
  if(q.type==="date"){
   const d=$("dd").value,m=$("mm").value,y=$("yy").value;
