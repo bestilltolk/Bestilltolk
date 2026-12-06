@@ -840,7 +840,7 @@ const Q=[
  {k:"otherlang",l:"Språk (annet)",r:1,type:"auto",show:v=>v.language==="Annet"},
  {k:"field",l:"Ønsket fagfelt",r:1,type:"auto"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Skjermtolking","Fremmøtetolking"]},
- {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Trykk på et alternativ for å se hva det betyr.",r:1,type:"choice",o:[LV1,LV2,LV3],ex:{[LV1]:"Du lager lenken selv, for eksempel i Teams, Zoom eller Google Meet, og limer den inn her. Helsetjenesten bør bruke sin egen godkjente løsning.",[LV2]:"Du legger inn lenken senere. Du får en lenke til det i oppdragsbekreftelsen, og lenken må inn senest 3 timer før oppdraget.",[LV3]:"Vi lager en videolenke og sender den til dere begge. Velg dette hvis dere ikke har videoprogram eller ikke vet hvordan man lager en lenke."},show:v=>v.method==="Skjermtolking"},
+ {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Trykk på et alternativ for å se hva det betyr.",r:1,type:"choice",o:[LV1,LV2,LV3],ex:{[LV1]:"Du lager lenken selv, for eksempel i Teams, Zoom eller Google Meet, og limer den inn her. Helsetjenesten bør bruke sin egen godkjente løsning.",[LV2]:"Du legger inn lenken senere. Du får en lenke til det i oppdragsbekreftelsen, og lenken må inn senest 3 timer før oppdraget.",[LV3]:"Vi lager en videolenke og sender den til dere begge. Velg dette hvis dere ikke har videoprogram eller ikke vet hvordan man lager en lenke. Helsetjenesten anbefaler vi å velge «Jeg legger inn videolenken nå» og bruke sin egen interne, godkjente videoløsning."},show:v=>v.method==="Skjermtolking"},
  {k:"link",l:"Videolenke",t:"Lim inn videolenken",h:"Lenken må starte med https://. Den sendes til tolken i en egen e-post 2 timer før oppdraget.",p:"https://...",r:1,type:"text",show:v=>false},
  {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Begynn å skrive adressen, så kommer forslag du kan trykke på. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene.",r:1,type:"date"},
@@ -1758,12 +1758,35 @@ function feilFor(q,R){const v=R.v;if(R.err)return R.err;
  if(q.k==="orgnr"&&!gyldigOrg(v))return "Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
  return ""}
 /* Feilmeldingen forsvinner så snart svaret er rettet (sjekkes mens kunden skriver eller trykker) */
-function errSjekk(){const e=$("err");if(!e||!e.textContent||e.textContent==="Sjekker …")return;const q=act()[i];if(!q)return;let m;try{m=feilFor(q,read(q))}catch(x){return}
- if(!m){e.textContent="";document.querySelectorAll("#qbox .bad").forEach(x=>x.classList.remove("bad"))}}
+let ERRT=null;
+const BADID=["cur","dd","mm","yy","t1","t2","lnkinl"];
+function liveTom(q){   // feltet er tomt eller ufullstendig: ingen feilmelding ennå
+ if(q.type==="flyt"||(q.type==="choice"&&q.k!=="linkmode"))return true;
+ if(q.k==="linkmode")return !($("lnkinl")&&$("lnkinl").value.trim());
+ if(q.type==="date")return !($("dd")&&$("dd").value&&$("mm").value&&$("yy").value.length===4);
+ if(q.type==="time")return !($("t1")&&$("t1").value.length===5&&$("t2").value.length===5);
+ const c=$("cur");return !c||!c.value.trim()}
+function errVis(m){const e=$("err");e.textContent=m;BADID.forEach(id=>{const x=$(id);if(x)x.classList.toggle("bad",!!m)})}
+/* Feilmeldingen kommer raskt mens kunden skriver (fra første tegn), og forsvinner med en gang svaret er rettet */
+function errSjekk(live){const e=$("err");if(!e||e.textContent==="Sjekker …")return;const q=act()[i];if(!q)return;let m;try{m=feilFor(q,read(q))}catch(x){return}
+ if(!m||liveTom(q)){clearTimeout(ERRT);if(e.textContent||document.querySelector("#qbox .bad"))errVis("");return}
+ if(!live)return;
+ clearTimeout(ERRT);ERRT=setTimeout(()=>{const q2=act()[i];if(q2!==q)return;let m2;try{m2=feilFor(q,read(q))}catch(x){return}if(m2&&!liveTom(q))errVis(m2);else errVis("")},160)}
 document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.id==="ok2")){const a=$("ok1"),b=$("ok2"),m=$("err2");if(a&&b&&m&&a.checked&&b.checked&&/krysse/.test(m.textContent))m.textContent=""}});
+/* Levende feilmeldinger i skjemaene (innlogging, konto, passord, kontakt, jobb): kommer raskt fra første tegn, og forsvinner med en gang det er rettet */
+(function(){const ep=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Skriv en gyldig e-postadresse, for eksempel navn@firma.no.",
+ pw=v=>v.length<8?"Passordet må ha minst 8 tegn.":"",lik=a=>v=>v!==$(a).value?"Passordene er ikke like.":"";
+ const R=[["l_e","e1",ep],["r_e","e2",ep],["r_p","e2",pw],["r_p2","e2",lik("r_p"),1],["g_e","e3",ep],["g_p","e3",pw],["g_p2","e3",lik("g_p"),1],
+  ["k_fe","k_m1",ep],["k_pn","k_m2",pw],["k_pn2","k_m2",lik("k_pn"),1],["k_e","k_err",ep],["k_t","k_err",v=>gyldigTlf(v)?"":TLF_FEIL],["j_e","j_err",ep],
+  ["j_id","j_err",v=>/^[A-Za-z0-9-]{1,15}$/.test(v)?"":"Tolke-ID kan bare ha bokstaver, tall og bindestrek."]],T={};
+ const mld=(r,el)=>{const v=r[0].indexOf("_p")>0||r[3]?el.value:el.value.trim();return v?r[2](v):""};
+ function sjekk(r){const el=$(r[0]),fe=$(r[1]);if(!el||!fe)return;clearTimeout(T[r[0]]);
+  if(!mld(r,el)){if(fe.dataset.live===r[0]){fe.textContent="";fe.dataset.live=""}el.classList.remove("bad");return}
+  T[r[0]]=setTimeout(()=>{const m=mld(r,el);if(m){fe.textContent=m;fe.dataset.live=r[0];el.classList.add("bad")}},160)}
+ R.forEach(r=>{const el=$(r[0]);if(!el)return;el.addEventListener("input",()=>{sjekk(r);const n=R.find(x=>x[0]===r[0]+"2");if(n&&$(n[0]).value)sjekk(n)})})})();
 window.__sendt=false;window.__ut=false;
 window.addEventListener("beforeunload",e=>{const b=$("booking");if(window.__sendt||window.__ut||!b||b.style.display!=="block")return;if(!Object.keys(vals||{}).length)return;e.preventDefault();e.returnValue=""});
-document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk(true)});
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#qbox"))setTimeout(errSjekk,30)});
 async function next(){
