@@ -106,7 +106,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:19px;font-weight:600;line-height:1.3}
 .card:hover{border-color:var(--blue)}
 .ghost{min-height:104px;border:1px dashed #cfd8e0;border-radius:14px;padding:16px 18px;color:#5f6f80;font-size:14px}
-.ghost.now{border:2px solid var(--blue);color:var(--blue);background:var(--soft)}
+.ghost.klikk{cursor:pointer}.ghost.klikk:hover{border-color:var(--blue);color:var(--blue);background:var(--soft)}.ghost.now{border:2px solid var(--blue);color:var(--blue);background:var(--soft)}
 .card.new{animation:land .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes land{from{opacity:0;transform:translateX(70px) scale(1.08)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.card.new{animation:none}}
@@ -864,7 +864,7 @@ const Q=[
  {k:"otherlang",l:"Språk (annet)",r:1,type:"auto",show:v=>v.language==="Annet"},
  {k:"field",l:"Ønsket fagfelt",r:1,type:"auto"},
  {k:"method",l:"Metode",t:"Hvordan vil du ha tolkingen?",h:"Velg tolkemetode.",r:1,type:"choice",o:["Telefontolking","Skjermtolking","Fremmøtetolking"]},
- {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Trykk på et alternativ for å se hva det betyr.",r:1,type:"choice",o:[LV1,LV2,LV3],ex:{[LV1]:"Du lager lenken selv, for eksempel i Teams, Zoom eller Google Meet, og limer den inn her. Helsetjenesten bør bruke sin egen godkjente løsning.",[LV2]:"Du legger inn lenken senere. Du får en lenke til det i oppdragsbekreftelsen, og lenken må inn senest 3 timer før oppdraget.",[LV3]:["Vi lager videolenken og sender den til dere begge i en egen e-post 2 timer før oppdraget. Dere trenger ikke program eller konto, bare trykk på lenken.","Tidsgrense: Gratis videomøter stoppes etter 60 minutter når tre eller flere deltar, tolken medregnet. Er dere bare to, deg og tolken, er det ingen tidsgrense.","Planlegger dere et møte med tre eller flere som kan vare mer enn 60 minutter, anbefaler vi at dere lager lenken selv. Velg da «Jeg legger inn videolenken nå» eller «Jeg sender videolenken senere».","Helsetjenesten anbefaler vi å bruke sin egen interne, godkjente videoløsning."]},show:v=>v.method==="Skjermtolking"},
+ {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Trykk på et alternativ for å se hva det betyr.",r:1,type:"choice",o:[LV1,LV2,LV3],ex:{[LV1]:"Du lager lenken selv, for eksempel i Teams, Zoom eller Google Meet, og limer den inn her. Helsetjenesten bør bruke sin egen godkjente løsning.",[LV2]:"Du legger inn lenken senere. Du får en lenke til det i oppdragsbekreftelsen, og lenken må inn senest 3 timer før oppdraget.",[LV3]:["Vi lager videolenken og sender den til dere begge i en egen e-post 2 timer før oppdraget. Dere trenger ikke program eller konto, bare trykk på lenken.","To deltakere (kunden og tolken): ingen tidsgrense.","Tre eller flere deltakere, tolken medregnet: Gratis videomøter stoppes etter 60 minutter.","Planlegger dere et møte med tre eller flere som kan vare mer enn 60 minutter, anbefaler vi at dere lager lenken selv. Velg da «Jeg legger inn videolenken nå» eller «Jeg sender videolenken senere».","Helsetjenesten anbefaler vi å bruke sin egen interne, godkjente videoløsning."]},show:v=>v.method==="Skjermtolking"},
  {k:"link",l:"Videolenke",t:"Lim inn videolenken",h:"Lenken må starte med https://. Den sendes til tolken i en egen e-post 2 timer før oppdraget.",p:"https://...",r:1,type:"text",show:v=>false},
  {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Begynn å skrive adressen, så kommer forslag du kan trykke på. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene.",r:1,type:"date"},
@@ -873,7 +873,7 @@ const Q=[
  {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
 ];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
-let vals={},i=0,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
+let vals={},i=0,retur=null,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
 const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
 const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","dialect","otherlang","field","method"];
 const hoppNav=q=>q.type==="auto";   // Fortsett/Tilbake går gjennom alle spørsmål, også utfylte
@@ -1227,7 +1227,7 @@ async function ordreSamme(k){const o=ORD[k];if(!o)return;ventKlikk();$("o_m").te
 (function(){const e=document.getElementById("r_o");if(e){fmtFelt(e,fmtOrg);orgFelt(e,"r_brst",n=>{const f=$("r_f");if(f&&(!f.value.trim()||f.value===f.dataset.auto)){skrivInn(f,n);f.dataset.auto=n}})}})();
 function hentLast(v){let e=$("hentLast");if(!e){e=document.createElement("p");e.id="hentLast";e.style.cssText="text-align:center;color:var(--mut);padding:40px 0;font-size:15px";e.textContent="Henter oppdraget …";$("wizard").parentNode.insertBefore(e,$("wizard"))}e.style.display=v?"block":"none"}
 async function ordreHandling(m,k){const o=ORD[k];if(!o)return;ventKlikk();$("o_m").textContent="Henter oppdraget …";
- visSide("booking");ordTilb(true);modus=m;samme=null;vals={jobid:o.id,jobmail:konto.epost};i=0;editing=false;lastK=null;
+ visSide("booking");ordTilb(true);modus=m;samme=null;vals={jobid:o.id,jobmail:konto.epost};i=0;editing=false;retur=null;lastK=null;
  $("headlabel").textContent=m==="endre"?"Endre et oppdrag":"Avbestill et oppdrag";$("auth").style.display="none";$("wizard").style.display="none";hentLast(true);
  const r=await finn();hentLast(false);
  if(!r.ok){visSide("ordresside");$("o_m").textContent=r.melding||"Fant ikke oppdraget.";return}
@@ -1303,7 +1303,7 @@ async function slettKonto(){const b=$("sl_b");b.disabled=true;b.textContent="Sle
 function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe};
  Object.keys(m).forEach(k=>{if(m[k])vals[k]=m[k]});
  $("who").innerHTML="";
- startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
+ startedAt=Date.now();modus="bestill";i=0;editing=false;retur=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";
  $("headlabel").textContent="Bestill tolk";$("auth").style.display="none";$("wizard").style.display="block";render();kontolinje()}
 let TBK="Bestilling";
 function tbBoks(k){TBK=k;return '<div class="tb" id="tb"><h3>Vi bygger tjenestene våre for deg</h3><p>Hvordan opplevde du tjenesten og prosessen? Fortell oss hva som fungerte, og hva vi kan gjøre enklere. Vi bygger om tjenestene våre basert på tilbakemeldinger fra kundene.</p><label for="tb_t" style="position:absolute;left:-9999px">Din tilbakemelding</label><textarea class="field" id="tb_t" maxlength="1000" placeholder="Skriv gjerne noen ord (valgfritt)" oninput="$(\'tb_b\').disabled=!this.value.trim()"></textarea><div class="tbf">Ikke skriv helseopplysninger eller andre sensitive personopplysninger.</div><button class="outline" id="tb_b" disabled onclick="sendTb()">Send tilbakemelding</button><div class="kerr" id="tb_e" role="alert"></div></div>'}
@@ -1326,16 +1326,16 @@ function summaryAvb(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
  '<div class="note2"><b>'+(fant.gebyr?"Oppdraget starter om mindre enn 24 timer. Du vil bli fakturert for hele oppdraget.":fant.kort?"Ingen tolk har takket ja til oppdraget ennå. Avbestillingen er derfor kostnadsfri.":"Avbestillingen er kostnadsfri.")+'</b>'+(fant.kort&&!fant.gebyr?'':'<br>Vilkår: avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget når en tolk har takket ja.')+'</div>'+
- '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
+ '<div class="fremdrift" id="fd2" style="margin:14px 0 0"><i></i></div><div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
  '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():(window.__ut=true,location.reload())">Avbryt</button><button class="next" id="send" onclick="sendAvb()">Bekreft avbestilling</button></div>';
 }
 async function sendAvb(){
- const b=$("send");b.disabled=true;b.textContent="Avbestiller …";
+ const b=$("send");b.disabled=true;b.textContent="Avbestiller …";const fd=startFremdrift("fd2",6);
  try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"avbestill",id:vals.jobid,e:vals.jobmail})})).json();
-  if(!r.ok)throw new Error(r.melding||"");
+  if(!r.ok)throw new Error(r.melding||"");await stoppFremdrift(fd,true);
   try{const o=ORD.find(q=>String(q.id)===String(vals.jobid));if(o){o.status="Avbestilt";o.kanEndre=false;o.venterEndring=false;o.tolk="";o.live=false;o.svar=null}ORD_OK=false;hentOrdre()}catch(x){}
   ferdig("Oppdraget er avbestilt","Du får en avbestillingsbekreftelse på e-post."+(r.gebyr?" Siden avbestillingen skjedde mindre enn 24 timer før starttidspunktet, faktureres du for hele oppdraget.":""),"Avbestilling");
- }catch(e){b.disabled=false;b.textContent="Bekreft avbestilling";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
+ }catch(e){stoppFremdrift(fd,false);b.disabled=false;b.textContent="Bekreft avbestilling";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
 function summaryEndre(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
@@ -1356,7 +1356,7 @@ async function sendEndre(){
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
 function startSamme(data,id,e,t){
- modus="bestill";samme={id:id,e:e,t:t||""};vals=Object.assign({},data);editing=false;lastK=null;startedAt=Date.now();
+ modus="bestill";samme={id:id,e:e,t:t||""};vals=Object.assign({},data);editing=false;retur=null;lastK=null;startedAt=Date.now();
  $("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
  $("auth").style.display="none";$("wizard").style.display="block";
  const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
@@ -1746,8 +1746,10 @@ function cards(done){
  const s=$("stack");s.replaceChildren();
  act().forEach((q,n)=>{const v=vals[q.k];
   if(v){const c=document.createElement("button");c.className="card"+(q.k===lastK?" new":"");c.innerHTML="<small></small><b></b>";
-   c.firstChild.textContent=q.l;c.lastChild.textContent=shown(q,v);c.onclick=()=>{editing=true;i=n;render()};s.appendChild(c)}
-  else{const g=document.createElement("div");g.className="ghost"+(!done&&n===i?" now":"");g.textContent=q.l+(q.r?"":" (valgfritt)");s.appendChild(g)}
+   c.firstChild.textContent=q.l;c.lastChild.textContent=shown(q,v);c.onclick=()=>{editing=true;if(retur===null&&n!==i)retur=i;i=n;render()};s.appendChild(c)}
+  else{const g=document.createElement("div");g.className="ghost"+(!done&&n===i?" now":"");g.textContent=q.l+(q.r?"":" (valgfritt)");
+   if(!(!done&&n===i)){g.classList.add("klikk");g.tabIndex=0;g.setAttribute("role","button");g.onclick=()=>{editing=true;if(retur===null)retur=i;i=n;render()};g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.onclick()}}}
+   s.appendChild(g)}
  });lastK=null;
 }
 function bad(msg){$("err").textContent=msg;const e=$("cur")||$("dd")||$("t1");if(e){e.classList.add("bad");e.focus()}}
@@ -1836,10 +1838,10 @@ async function next(){
   fant=r;$("err").textContent="";
  }
  const A=act();
- if(editing){const m=A.findIndex(x=>x.r&&!vals[x.k]);if(m>=0){i=m;render()}else summary()}
+ if(editing){if(retur!==null){const t=retur;retur=null;if(t!==i&&t<A.length){i=t;render();return}}const m=A.findIndex(x=>x.r&&!vals[x.k]);if(m>=0){i=m;render()}else summary()}
  else{let j=i+1;while(j<A.length&&hoppNav(A[j]))j++;if(j<A.length){i=j;render()}else summary()}
 }
-function prev(){editing=false;const L=act();let j=i-1;   // tilbake = bla kort for kort; Fortsett går da til neste kort, ikke rett til slutten
+function prev(){editing=false;retur=null;const L=act();let j=i-1;   // tilbake = bla kort for kort; Fortsett går da til neste kort, ikke rett til slutten
  while(j>0&&hoppNav(L[j]))j--;if(j>=0&&!hoppNav(L[j])){i=j;render()}}
 const HELLIGDAG=(y,m,d)=>{if(["1-1","5-1","5-17","12-25","12-26"].includes(m+"-"+d))return true;
  const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),hh=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-hh-k)%7,mm=Math.floor((a+11*hh+22*l)/451),mnd=Math.floor((hh+l-7*mm+114)/31),dag=((hh+l-7*mm+114)%31)+1;
