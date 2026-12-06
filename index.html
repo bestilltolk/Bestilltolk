@@ -1327,7 +1327,7 @@ const oppdragRader=()=>[["Oppdragsnummer","#"+vals.jobid],["Dato",fant.dato],["K
 function summaryAvb(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
- '<div class="note2"><b>'+(fant.gebyr?"Oppdraget starter om mindre enn 24 timer. Du vil bli fakturert for hele oppdraget.":fant.kort?"Ingen tolk har takket ja til oppdraget ennå. Avbestillingen er derfor kostnadsfri.":"Avbestillingen er kostnadsfri.")+'</b>'+(fant.kort&&!fant.gebyr?'':'<br>Vilkår: avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget når en tolk har takket ja.')+'</div>'+
+ '<div class="note2"><b>'+(fant.gebyr?"Du avbestiller mindre enn 24 timer før oppdragets start, og en tolk har takket ja. Du faktureres derfor for hele oppdraget.":fant.kort?"Ingen tolk har takket ja til oppdraget ennå. Avbestillingen er derfor kostnadsfri.":"Du avbestiller mer enn 24 timer før oppdragets start. Avbestillingen er derfor kostnadsfri.")+'</b></div>'+
  '<div class="fremdrift" id="fd2" style="margin:14px 0 0"><i></i></div><div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
  '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():(window.__ut=true,location.reload())">Avbryt</button><button class="next" id="send" onclick="sendAvb()">Bekreft avbestilling</button></div>';
 }
@@ -1832,12 +1832,12 @@ async function next(){
  if(v){vals[q.k]=v;lastK=q.k}else delete vals[q.k];
  if(modus==="samme"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
   $("err").textContent="Sjekker …";const r=await api({a:"samme",id:vals.jobid,e:vals.jobmail});
-  if(!r.ok){delete vals[q.k];lastK=null;cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
+  if(!r.ok){cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
   $("err").textContent="";return startSamme(r.data,vals.jobid,vals.jobmail)}
  if(modus!=="bestill"&&modus!=="samme"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
   $("err").textContent="Sjekker …";
   const r=await finn();
-  if(!r.ok){delete vals[q.k];lastK=null;cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
+  if(!r.ok){cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
   fant=r;$("err").textContent="";
  }
  const A=act();
