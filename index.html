@@ -501,8 +501,8 @@ nav a,.info p,.fq p,.consent,.tb p,.vilk,.auth label.consent,.note2,.back{color:
 .field::placeholder{color:#7f93a5}
 .primary,.n,.chipsr .more,.stickycta,.auth button.guest,.spn,.next,.fcol.open .fh i,.ovs button.on,.ko .kb1,.skip,.dchs .chip.on,.tchs .chip.on,.kbn button.kbp,.bookhead #tilOrdre:hover{background:#2f7bb5;border-color:#2f7bb5;color:#fff}
 .primary:hover{background:#3a8bc8}
-.bar div,.fremdrift i,.burger span,.ksm button.on i{background:#5aa7dd}
-.bar,.fremdrift{background:#22384d}
+.bar div,.fremdrift i,.vbar i,.burger span,.ksm button.on i{background:#5aa7dd}
+.bar,.fremdrift,.vbar{background:#22384d}
 #kontolinje,#homebar{background:#132333}
 .auth button:disabled,.opt:disabled{background:#122230;color:#8193a3}
 .okc{background:#173a29;border-color:#24563b}.okc svg{stroke:#7ddc9f}
@@ -534,7 +534,7 @@ img{filter:brightness(.95)}
 .ttips{margin:18px 0;padding-left:20px;color:#314a60;line-height:1.6}
 </style>
 <style>
-button.venter{position:relative;overflow:hidden;cursor:progress}button.venter::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:#5aa7dd;border-radius:2px;animation:ventfyll 7s cubic-bezier(.12,.6,.25,1) forwards}@keyframes ventfyll{to{width:94%}}
+button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:0 0 10px}.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:2px;animation:ventfyll 7s cubic-bezier(.12,.6,.25,1) forwards}@keyframes ventfyll{to{width:94%}}
 .tok{display:none;text-align:center;background:#e8f6ee;border:1px solid #b9e0c8;color:#1f5a37;border-radius:12px;padding:18px 16px;margin:0 0 14px;animation:sideinn .35s ease both}.tok b{display:block;font-size:20px;margin-bottom:4px}.tok span{font-size:34px;display:block;margin-bottom:4px}
 </style>
 </head>
@@ -849,7 +849,7 @@ const DIAL_VET="Vet ikke",FAG_GEN="Generelt / annet";
 const FAV_NOTE='Får du en tolk du blir fornøyd med, kan du gi tolken en <b>vurdering</b> i e-posten du får etter oppdraget. Neste gang prøver vi å sende forespørselen til favoritttolken din først. Er tolken ikke ledig, spør vi andre kvalifiserte tolker.';
 const PRIS=1100,IFN1="Søk videre blant tolker lenger unna",IFN2="Spør meg først",IFN3="Bytt til telefontolking",LV1="Jeg legger inn videolenken nå",LV2="Jeg sender videolenken senere",LV3="Jeg trenger hjelp: Tolkeekspert lager videolenken for meg";
 function ifnoneTekst(v){const m=v.time?toMin(v.time.slice(6))-toMin(v.time.slice(0,5)):0,mx=m>0?Math.round((bill(m)+120)/60*PRIS):0;
- return "Vi spør først tolker i nærheten, innen ca. 30 minutters reise. Velg hva vi skal gjøre hvis ingen av dem kan.\n\n«Søk videre» betyr at vi også spør tolker opptil 2 timers reise unna. Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+".\n\nVi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
+ return "Vi spør først tolker i nærheten, innen ca. 30 minutters reise. Velg hva vi skal gjøre hvis ingen av dem kan.\n\n«Søk videre» betyr at vi også spør tolker opptil 2 timers reise tur/retur unna (ca. 1 time hver vei). Du betaler da tolketid pluss faktisk reisetid"+(mx?", aldri mer enn "+mx+" kr eks. mva (uten eventuelle tillegg for kveld og helg)":"")+".\n\nVi kan ikke love at tolker lenger unna kan eller vil ta oppdraget."}
 const Q=[
  {k:"contact",l:"Kontaktperson",t:"Kontaktperson",h:"Hvem bestiller?",p:"Ditt navn",r:1,type:"text",sug:"navn",ac:"name"},
  {k:"orgnr",auto:1,l:"Org.nr.",t:"Organisasjonsnummer",h:"Brukes til fakturering. Vi henter navnet på virksomheten fra Enhetsregisteret.",p:"9 siffer",r:1,type:"text"},
@@ -975,8 +975,8 @@ function forvarm(t){if(!SUBMIT_URL.includes("script.google.com"))return;try{tsFo
 document.addEventListener("focusin",e=>{const t=e.target;if(!TS_SITE||!t||!t.id)return;if(/^k_/.test(t.id))tsMount("ts_k");else if(/^j_/.test(t.id))tsMount("ts_j");else if(/^r_/.test(t.id))tsMount("ts_r")});
 function tsOk(id){return !TS_SITE||!!tsTok[id]}
 function tsReset(id){tsTok[id]="";if(window.turnstile&&tsId[id]!=null)try{turnstile.reset(tsId[id])}catch(e){}}
-// Blå stripe nederst i knapper mens kunden venter (som ved bestilling). Gjelder alle knapper som låser seg mens noe sendes.
-function ventPaa(b,manuell){if(!b||b.classList.contains("venter"))return;b.classList.add("venter");const t0=Date.now(),iv=setInterval(()=>{if(!b.isConnected||b.offsetParent===null||(!manuell&&!b.disabled)||Date.now()-t0>(manuell?12000:40000)){clearInterval(iv);b.classList.remove("venter")}},150)}
+// Blå stripe rett over knappen mens kunden venter (som ved bestilling). Gjelder alle knapper som låser seg mens noe sendes.
+function ventPaa(b,manuell){if(!b||b.classList.contains("venter"))return;b.classList.add("venter");let h=b;const pn=b.parentNode;if(pn&&pn.nodeType===1){const cs=getComputedStyle(pn);if(cs.display.indexOf("flex")>=0&&cs.flexDirection.indexOf("row")===0)h=pn}const bar=document.createElement("div");bar.className="vbar";bar.innerHTML="<i></i>";h.parentNode.insertBefore(bar,h);const t0=Date.now(),iv=setInterval(()=>{if(!b.isConnected||b.offsetParent===null||(!manuell&&!b.disabled)||Date.now()-t0>(manuell?12000:40000)){clearInterval(iv);b.classList.remove("venter");bar.remove()}},150)}
 function ventKlikk(){const ev=window.event,b=ev&&ev.target&&ev.target.closest?ev.target.closest("button"):null;if(b)ventPaa(b,true)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;setTimeout(()=>{if(!b.disabled||!b.isConnected)return;if([...document.querySelectorAll(".fremdrift")].some(f=>f.style.display==="block"))return;ventPaa(b,false)},40)},true);
 function startFremdrift(id,tau){tau=tau||3.5;const w=$(id),b=w.firstElementChild,t0=performance.now();w.style.display="block";b.style.transition="none";b.style.width="0";const iv=setInterval(()=>{const s=(performance.now()-t0)/1000;b.style.width=(95*(1-Math.exp(-s/tau)))+"%"},60);return{w,b,iv}}
@@ -1520,7 +1520,8 @@ async function adrHent(q){q=q.replace(/\s+/g," ").trim();if(q.length<3)return[];
   l=((await r.json()).adresser||[]).map(a=>a.adressetekst+", "+a.postnummer+" "+sted(a.poststed))}
  catch(e){try{const r=await api({a:"adr",q});l=r&&r.ok?r.liste:[]}catch(x){l=[]}}
  return ADRC[q]=[...new Set(l)]}
-function adrFelt(el){const box=document.createElement("div");box.className="adrl";box.id="adrl";box.setAttribute("aria-label","Adresseforslag");el.insertAdjacentElement("afterend",box);
+function adrNorm(s){let t=String(s||"").replace(/\s+/g," ").trim().replace(/\s*,\s*/g,", ").replace(/,\s*$/,"");if(t.indexOf(",")<0){const m=/^(.*\S)\s+(\d{4})\s*([^\d,]+)$/.exec(t);if(m)t=m[1]+", "+m[2]+" "+m[3].trim()}else t=t.replace(/(\d{4})([A-Za-zÆØÅæøå])/,"$1 $2");return t}
+function adrFelt(el){el.addEventListener("blur",()=>{setTimeout(()=>{const n=adrNorm(el.value);if(el.isConnected&&n!==el.value)el.value=n},200)});const box=document.createElement("div");box.className="adrl";box.id="adrl";box.setAttribute("aria-label","Adresseforslag");el.insertAdjacentElement("afterend",box);
  const lv=document.createElement("div");lv.className="sr";lv.setAttribute("aria-live","polite");box.insertAdjacentElement("afterend",lv);
  let tm=0,nr=0;const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
  el.setAttribute("autocomplete","off");
@@ -1792,7 +1793,7 @@ function feilFor(q,R){const v=R.v;if(R.err)return R.err;
  if(q.type==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return "Skriv en gyldig e-postadresse.";
  if(q.type==="tel"&&v&&!gyldigTlf(v))return TLF_FEIL;
  if(q.k==="link"&&!/^https?:\/\/\S{6,}$/i.test(String(v||"").trim()))return "Lenken må starte med https://. Lim inn hele lenken.";
- if(q.k==="place"&&!/\b\d{4}\b/.test(v))return "Skriv adresse med postnummer, for eksempel Storgata 1, 1601 Fredrikstad.";
+ if(q.k==="place"&&!/\b\d{4}\b/.test(v))return "Skriv adresse med postnummer, for eksempel Storgata 1 1601 Fredrikstad.";
  if(q.k==="orgnr"&&!gyldigOrg(v))return "Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
  return ""}
 /* Feilmeldingen forsvinner så snart svaret er rettet (sjekkes mens kunden skriver eller trykker) */
