@@ -1116,6 +1116,7 @@ function xBody(o){let h="";
  if(o.svar)h+=svarBoks(o);
  if(o.live&&!o.ute)h+=xLive(o);
  if(o.ute)h+=xUte(o);
+ if(o.forbi&&!o.ferdig&&!o.ute&&!o.live)h+='<div class="xinfo">Oppdraget er gjennomført. Tilbakemelding, faktura og klage åpnes så snart tolken har bekreftet oppdraget.</div>';
  if(o.venterEndring)h+='<div class="xinfo">Endringen du ba om, venter på svar fra tolken. Du får beskjed på e-post.</div>';
  if(o.tolkTlf&&!o.live&&o.status==="Tolk bekreftet")h+='<div class="xtlf">Telefon til tolken: <a href="'+xTel(o.tolkTlf)+'">'+esc(o.tolkTlf)+'</a></div>';
  const a=xActs(o);
@@ -1675,7 +1676,7 @@ function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE
   a.innerHTML='<div class="dt"><input class="field" id="t1" placeholder="Fra, f.eks. 11:23" maxlength="5" inputmode="numeric" aria-label="Fra klokkeslett"><input class="field" id="t2" placeholder="Til, f.eks. 12:45" maxlength="5" inputmode="numeric" aria-label="Til klokkeslett"></div><div class="hlab" id="tlab">Forslag: trykk én gang for start, og én gang til for slutt</div><div class="chips tchs" id="tch" role="group" aria-labelledby="tlab"></div><div class="hlab" id="vlab">Eller velg hvor lenge</div><div class="chips tchs" id="vch" role="group" aria-labelledby="vlab"></div><div class="note2" id="tnote" aria-live="polite"></div>';
   $("t1").value=f0||"";$("t2").value=t0||"";
   const upd=()=>{const x=parseT($("t1").value),y=parseT($("t2").value),n=x&&y?toMin(y)-toMin(x):0;
-   $("tnote").innerHTML=(n>0?"<b>Varighet "+fmtM(n)+", faktureres som "+fmtM(bill(n))+".</b><br>":"")+"Du betaler for minst 1 time, deretter per halvtime. En bestilling på 40 minutter faktureres altså som 1 time."};
+   $("tnote").innerHTML=(n>0?"<b>Varighet "+fmtM(n)+", faktureres som "+fmtM(bill(n))+".</b><br>":"")+(vals.method==="Fremmøtetolking"?"Tolketiden er minimum 1 time, deretter per halvtime. Ved fremmøte kommer reisetid i tillegg: minimum 1 time, deretter per påbegynt halvtime. Et fremmøteoppdrag er derfor minimum 2 timer, selv om møtet varer 40 minutter.":"Du betaler for minst 1 time, deretter per halvtime. En bestilling på 40 minutter faktureres altså som 1 time.")};
   ["t1","t2"].forEach((id,n)=>{const e=$(id);
    e.addEventListener("input",()=>{const d=e.value.replace(/\D/g,"").slice(0,4);e.value=d.length>2?d.slice(0,-2)+":"+d.slice(-2):d;if(n===0&&e.value.length===5)$("t2").focus();upd()});
    e.addEventListener("keydown",k=>{if(k.key==="Enter"){k.preventDefault();if(n===0&&!$("t2").value)$("t2").focus();else next()}})});
