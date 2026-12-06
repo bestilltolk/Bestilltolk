@@ -717,7 +717,7 @@ img{filter:brightness(.95)}
   <div class="kbox"><h2>Før du går: vi vil gjerne høre fra deg</h2>
    <p style="color:var(--ink);font-size:15px;line-height:1.6">Vi er lei oss for å miste deg som kunde. Hva kunne vi gjort annerledes for at du skulle fortsette hos oss? Vi kan tilpasse og endre nettsiden basert på tilbakemeldingen din, og vi tar den på alvor. Hos oss skal det være enkelt å bestille tolk, og du skal få god service hver gang.</p>
    <label for="sl_t">Din tilbakemelding (valgfritt)</label><textarea class="field" id="sl_t" rows="4" maxlength="1000" oninput="slKnapp()"></textarea>
-   <p>Svaret er anonymt og knyttes ikke til kontoen din. Ikke send sensitive personopplysninger.</p>
+   <p>Ikke send sensitive personopplysninger.</p>
   </div>
   <div class="ferr" id="sl_m" role="alert"></div>
   <button class="guest" id="sl_k" onclick="beholdKonto()">Nei, behold kontoen</button>
@@ -804,7 +804,6 @@ img{filter:brightness(.95)}
       <button class="back" id="backBtn" onclick="prev()">← Tilbake</button>
       <button class="next" onclick="next()">Fortsett</button>
      </div>
-     <p class="relhint">Last ikke siden på nytt (F5) mens du bestiller. Da mister du alt du har fylt ut.</p>
     </div>
     <div id="sum" class="sum" style="display:none"></div>
    </div>
@@ -1070,6 +1069,7 @@ const XNAVN={tid:"Endre tidspunkt",metode:"Bytt tolkemetode",adr:"Endre adresse"
 const xFornavn=n=>String(n||"").trim().split(/\s+/)[0]||"tolken";
 const xTel=t=>"tel:"+String(t||"").replace(/[^\d+]/g,"");
 function xActs(o){const a=[];
+ if(o.status==="Avbestilt")return["tid","metode","avb"];   // avbestilt: handlingene vises grå og kan ikke trykkes
  if(o.kanEndre){a.push("tid");if(!o.venterEndring)a.push("metode");if(!o.venterEndring&&o.sted)a.push("adr");if(o.status==="Tolk bekreftet")a.push("kal");a.push("avb")}
  else if(o.ferdig){a.push("tilb","fak","klage");if(o.kanSamme)a.push("samme")}
  else if(o.ute)a.push("klage");
@@ -1082,7 +1082,7 @@ function xBody(o){let h="";
  if(o.venterEndring)h+='<div class="xinfo">Endringen du ba om, venter på svar fra tolken. Du får beskjed på e-post.</div>';
  if(o.tolkTlf&&!o.live&&o.status==="Tolk bekreftet")h+='<div class="xtlf">Telefon til tolken: <a href="'+xTel(o.tolkTlf)+'">'+esc(o.tolkTlf)+'</a></div>';
  const a=xActs(o);
- if(a.length)h+='<div class="xacts">'+a.map(x=>x==="tilb"&&o.gitt?'<button class="xact dis" disabled aria-disabled="true" title="Tilbakemelding kan bare sendes én gang">'+xsvg("tilb")+'Tilbakemelding sendt</button>':'<button class="xact'+(x==="avb"?' red':'')+'" onclick="xVis(\''+esc(o.id)+'\',\''+x+'\',this)">'+xsvg(x==="adr"?"adr":x)+XNAVN[x]+'</button>').join("")+'</div><div class="xpanel"></div>';
+ if(a.length)h+='<div class="xacts">'+a.map(x=>o.status==="Avbestilt"?'<button class="xact dis" disabled aria-disabled="true" title="Oppdraget er avbestilt">'+xsvg(x)+XNAVN[x]+'</button>':x==="tilb"&&o.gitt?'<button class="xact dis" disabled aria-disabled="true" title="Tilbakemelding kan bare sendes én gang">'+xsvg("tilb")+'Tilbakemelding sendt</button>':'<button class="xact'+(x==="avb"?' red':'')+'" onclick="xVis(\''+esc(o.id)+'\',\''+x+'\',this)">'+xsvg(x==="adr"?"adr":x)+XNAVN[x]+'</button>').join("")+'</div><div class="xpanel"></div>';
  return h}
 function xO(id){return ORD.find(o=>String(o.id)===String(id))}
 function xVis(id,a,b){const o=xO(id);if(!o)return;
@@ -1269,12 +1269,12 @@ function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto
  startedAt=Date.now();modus="bestill";i=0;editing=false;lastK=null;$("home").style.display="none";$("booking").style.display="block";
  $("headlabel").textContent="Bestill tolk";$("auth").style.display="none";$("wizard").style.display="block";render();kontolinje()}
 let TBK="Bestilling";
-function tbBoks(k){TBK=k;return '<div class="tb" id="tb"><h3>Vi bygger tjenestene våre for deg</h3><p>Hvordan opplevde du tjenesten og prosessen? Fortell oss hva som fungerte, og hva vi kan gjøre enklere. Vi bygger om tjenestene våre basert på tilbakemeldinger fra kundene.</p><label for="tb_t" style="position:absolute;left:-9999px">Din tilbakemelding</label><textarea class="field" id="tb_t" maxlength="1000" placeholder="Skriv gjerne noen ord (valgfritt)" oninput="$(\'tb_b\').disabled=!this.value.trim()"></textarea><label class="tbc"><input type="checkbox" id="tb_c" onchange="$(\'tb_ew\').style.display=this.checked?\'block\':\'none\'"> <span>Ja, Tolkeekspert kan kontakte meg om tilbakemeldingen min.</span></label><div id="tb_ew" style="display:none"><input class="field" id="tb_e2" type="email" autocomplete="email" maxlength="120" placeholder="Din e-postadresse" value="'+esc((konto&&konto.epost)||(vals&&vals.email)||"")+'"></div><div class="tbf">Uten avkrysning er tilbakemeldingen anonym. Ikke skriv helseopplysninger eller andre sensitive opplysninger.</div><button class="outline" id="tb_b" disabled onclick="sendTb()">Send tilbakemelding</button><div class="kerr" id="tb_e" role="alert"></div></div>'}
+function tbBoks(k){TBK=k;return '<div class="tb" id="tb"><h3>Vi bygger tjenestene våre for deg</h3><p>Hvordan opplevde du tjenesten og prosessen? Fortell oss hva som fungerte, og hva vi kan gjøre enklere. Vi bygger om tjenestene våre basert på tilbakemeldinger fra kundene.</p><label for="tb_t" style="position:absolute;left:-9999px">Din tilbakemelding</label><textarea class="field" id="tb_t" maxlength="1000" placeholder="Skriv gjerne noen ord (valgfritt)" oninput="$(\'tb_b\').disabled=!this.value.trim()"></textarea><div class="tbf">Ikke skriv helseopplysninger eller andre sensitive personopplysninger.</div><button class="outline" id="tb_b" disabled onclick="sendTb()">Send tilbakemelding</button><div class="kerr" id="tb_e" role="alert"></div></div>'}
 async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;
- const ek=$("tb_c").checked,em=ek?$("tb_e2").value.trim():"";if(ek&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$("tb_e").textContent="Skriv inn en gyldig e-postadresse, eller fjern avkrysningen.";return}
+ const em=((konto&&konto.epost)||(vals&&(vals.email||vals.jobmail))||"").trim();
  const b=$("tb_b");b.disabled=true;b.textContent="Sender …";$("tb_e").textContent="";
  const r=await api({a:"tilbfritt",k:TBK,tilb:t,e:em});
- if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Tusen takk for tilbakemeldingen! <span class="hj" aria-hidden="true">♥</span></b><span>Vi leser alle tilbakemeldinger. Neste gang du bestiller hos oss, har vi kanskje justert tjenesten akkurat slik du foreslo.'+(em?' Vi tar kontakt på e-post hvis vi vil høre mer.':'')+'</span></div>';
+ if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Tusen takk for tilbakemeldingen! <span class="hj" aria-hidden="true">♥</span></b><span>Vi leser alle tilbakemeldinger. Neste gang du bestiller hos oss, har vi kanskje justert tjenesten akkurat slik du foreslo.</span></div>';
  else{b.disabled=false;b.textContent="Send tilbakemelding";$("tb_e").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen."}}
 function ferdig(t,x,k){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
  s.innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+tbBoks(k||"Endring")+ordTilbKnapp()+'<button class="primary" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
@@ -1288,7 +1288,7 @@ const oppdragRader=()=>[["Oppdragsnummer","#"+vals.jobid],["Dato",fant.dato],["K
 function summaryAvb(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
- '<div class="note2"><b>'+(fant.gebyr?"Oppdraget starter om mindre enn 24 timer. Du vil bli fakturert for hele oppdraget.":"Avbestillingen er kostnadsfri.")+'</b><br>Vilkår: avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget.</div>'+
+ '<div class="note2"><b>'+(fant.gebyr?"Oppdraget starter om mindre enn 24 timer. Du vil bli fakturert for hele oppdraget.":fant.kort?"Ingen tolk har takket ja til oppdraget ennå. Avbestillingen er derfor kostnadsfri.":"Avbestillingen er kostnadsfri.")+'</b>'+(fant.kort&&!fant.gebyr?'':'<br>Vilkår: avbestilling eller endring senere enn 24 timer før oppdragets starttidspunkt faktureres for hele oppdraget når en tolk har takket ja.')+'</div>'+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
  '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():(window.__ut=true,location.reload())">Avbryt</button><button class="next" id="send" onclick="sendAvb()">Bekreft avbestilling</button></div>';
 }
@@ -1296,6 +1296,7 @@ async function sendAvb(){
  const b=$("send");b.disabled=true;b.textContent="Avbestiller …";
  try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"avbestill",id:vals.jobid,e:vals.jobmail})})).json();
   if(!r.ok)throw new Error(r.melding||"");
+  try{const o=ORD.find(q=>String(q.id)===String(vals.jobid));if(o){o.status="Avbestilt";o.kanEndre=false;o.venterEndring=false;o.tolk="";o.live=false;o.svar=null}ORD_OK=false;hentOrdre()}catch(x){}
   ferdig("Oppdraget er avbestilt","Du får en avbestillingsbekreftelse på e-post."+(r.gebyr?" Siden avbestillingen skjedde mindre enn 24 timer før starttidspunktet, faktureres du for hele oppdraget.":""),"Avbestilling");
  }catch(e){b.disabled=false;b.textContent="Bekreft avbestilling";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
@@ -1313,6 +1314,7 @@ async function sendEndre(){
  const b=$("send");b.disabled=true;b.textContent="Sender …";
  try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"endre",id:vals.jobid,e:vals.jobmail,date:vals.date,time:vals.time})})).json();
   if(!r.ok)throw new Error(r.melding||"");
+  try{ORD_OK=false;hentOrdre()}catch(x){}
   ferdig("Endringen er sendt",r.venter?"Forespørselen er sendt til tolken som har oppdraget. Takker hun ja, flyttes oppdraget uten kostnad, og du får en oppdatert oppdragsbekreftelse på e-post. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget og vi sender ny forespørsel til andre tolker. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
@@ -1436,13 +1438,15 @@ function datoBekreft(){const e=$("dconf");if(!e)return;const d=$("dd").value,m=$
  if(iso<todayISO()){e.className="dconf w";e.textContent="Datoen har passert: "+tekst}
  else if(h){e.className="dconf w";e.textContent=h+": "+tekst+". Er datoen riktig?"}
  else{e.className="dconf"+(w===0||w===6?" w":"");e.textContent=(w===0||w===6?"Helg: ":"✓ ")+tekst}}
-const STARTER=["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00"],VARIG=[[60,"1 t"],[90,"1 t 30 min"],[120,"2 t"],[180,"3 t"],[240,"4 t"]];
+const STARTER=["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"],VARIG=[[60,"1 t"],[90,"1 t 30 min"],[120,"2 t"],[180,"3 t"],[240,"4 t"]];
 let VALGT_VAR=0;
 function tidChips(upd){const t=$("tch"),v=$("vch");if(!t||!v)return;const fM=m=>p2(Math.floor(m/60)%24)+":"+p2(m%60);
  const marker=()=>{const a=$("t1").value,b=$("t2").value,n=/^\d\d:\d\d$/.test(a)&&/^\d\d:\d\d$/.test(b)?toMin(b)-toMin(a):0;
-  t.querySelectorAll(".chip").forEach(x=>{const on=x.textContent===a;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+  t.querySelectorAll(".chip").forEach(x=>{const on=x.textContent===a||x.textContent===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
   v.querySelectorAll(".chip").forEach(x=>{const on=+x.dataset.m===n;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})};
- STARTER.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.onclick=()=>{$("t1").value=s;const n=VALGT_VAR;if(n&&toMin(s)+n<1440)$("t2").value=fM(toMin(s)+n);upd();marker();if(!n)v.querySelector(".chip").focus()};t.appendChild(b)});
+ STARTER.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.onclick=()=>{const a0=parseT($("t1").value),b0=parseT($("t2").value);
+  if(a0&&!b0&&toMin(s)>toMin(a0)){$("t2").value=s;VALGT_VAR=0;upd();marker();return}   // andre trykk: slutttid
+  $("t1").value=s;const n=VALGT_VAR;$("t2").value=(n&&toMin(s)+n<1440)?fM(toMin(s)+n):"";upd();marker()};t.appendChild(b)});
  VARIG.forEach(([m,l])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.m=m;b.textContent=l;b.onclick=()=>{VALGT_VAR=m;const a=parseT($("t1").value);if(a&&toMin(a)+m<1440)$("t2").value=fM(toMin(a)+m);else{$("t1").focus()}upd();marker()};v.appendChild(b)});
  ["t1","t2"].forEach(id=>$(id).addEventListener("input",marker));marker()}
 
@@ -1625,7 +1629,7 @@ function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE
   datoChips();["dd","mm","yy"].forEach(id=>$(id).addEventListener("input",datoBekreft));datoBekreft();first=$("dd");
  }else if(q.type==="time"){
   const [f0,t0]=(vals[q.k]||"-").split("-");
-  a.innerHTML='<div class="dt"><input class="field" id="t1" placeholder="Fra, f.eks. 11:23" maxlength="5" inputmode="numeric" aria-label="Fra klokkeslett"><input class="field" id="t2" placeholder="Til, f.eks. 12:45" maxlength="5" inputmode="numeric" aria-label="Til klokkeslett"></div><div class="hlab" id="tlab">Starttid</div><div class="chips tchs" id="tch" role="group" aria-labelledby="tlab"></div><div class="hlab" id="vlab">Hvor lenge?</div><div class="chips tchs" id="vch" role="group" aria-labelledby="vlab"></div><div class="note2" id="tnote" aria-live="polite"></div>';
+  a.innerHTML='<div class="dt"><input class="field" id="t1" placeholder="Fra, f.eks. 11:23" maxlength="5" inputmode="numeric" aria-label="Fra klokkeslett"><input class="field" id="t2" placeholder="Til, f.eks. 12:45" maxlength="5" inputmode="numeric" aria-label="Til klokkeslett"></div><div class="hlab" id="tlab">Forslag: trykk én gang for start, og én gang til for slutt</div><div class="chips tchs" id="tch" role="group" aria-labelledby="tlab"></div><div class="hlab" id="vlab">Eller velg hvor lenge</div><div class="chips tchs" id="vch" role="group" aria-labelledby="vlab"></div><div class="note2" id="tnote" aria-live="polite"></div>';
   $("t1").value=f0||"";$("t2").value=t0||"";
   const upd=()=>{const x=parseT($("t1").value),y=parseT($("t2").value),n=x&&y?toMin(y)-toMin(x):0;
    $("tnote").innerHTML=(n>0?"<b>Varighet "+fmtM(n)+", faktureres som "+fmtM(bill(n))+".</b><br>":"")+"Du betaler for minst 1 time, deretter per halvtime. En bestilling på 40 minutter faktureres altså som 1 time."};
@@ -1807,7 +1811,7 @@ function summary(){
  '<label class="consent"><input type="checkbox" id="ok2"><span>Jeg bekrefter at jeg ikke har lagt inn sensitive personopplysninger eller helseopplysninger om brukeren.</span></label>'+
  '<div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>'+
   '<div class="fremdrift" id="fd2" style="margin:14px 0 0"><i></i></div><div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
- '<div class="actions"><button class="back" onclick="editing=true;i=act().length-1;render()">← Rediger</button><button class="next" id="send" onclick="send()">Send bestilling</button></div><p class="relhint">Last ikke siden på nytt (F5). Da mister du alt du har fylt ut.</p>';
+ '<div class="actions"><button class="back" onclick="editing=true;i=act().length-1;render()">← Rediger</button><button class="next" id="send" onclick="send()">Send bestilling</button></div>';
  if(TS_SITE&&!(konto&&SES)&&!(samme&&samme.t))tsMount("ts_pre");
 }
 async function send(){
