@@ -489,7 +489,7 @@ dialog,dialog .vin{overscroll-behavior:contain}
 .vilk2{margin:0;padding-left:22px;color:#46586a;line-height:1.65}.vilk2 li{margin:4px 0}
 .veks{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;margin:10px 0 0!important;max-width:none!important;color:var(--ink)!important}
 @media(max-width:600px){.vseg button{padding:8px 10px;font-size:13.5px}}
-</style>
+.pv{margin-bottom:22px}.pv h3{font-size:17px;margin:22px 0 4px}.pv p{margin:6px 0}.pv a{color:inherit;text-decoration:underline}</style>
 <style>/* ---------- Mørk modus (følger innstillingen på enheten) ---------- */
 @media (prefers-color-scheme:dark){
 .fvo{background:#16293a;border-color:#3b5873;color:#e6eef5}.fvo b{color:#e6eef5}.fvo em{color:#a7b7c6}.fvo i{background:#16293a;border-color:#6f8aa3}.fvo[aria-checked="true"]{background:#1d3b57;border-color:#8cc8f2}.fvo[aria-checked="true"] b{color:#fff}.fvo[aria-checked="true"] i{background:#8cc8f2;border-color:#8cc8f2;box-shadow:inset 0 0 0 3px #1d3b57}
@@ -577,7 +577,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
 <header>
  <div class="logo" onclick="tilStart()" style="cursor:pointer" title="Til forsiden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
  <a href="#" id="navinn" class="navinn" style="display:none"></a>
- <button class="burger" aria-label="Meny" aria-expanded="false" onclick="var n=document.querySelector('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button><nav onclick="this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded',false)"><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
+ <button class="burger" aria-label="Meny" aria-expanded="false" onclick="var n=document.querySelector('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button><nav onclick="this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded',false)"><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><br><a href="#" onclick="visPv();return false">Personvernerklæring</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
 </header>
 <div class="sekbar" id="sekbar" role="navigation" aria-label="Seksjoner"><a href="#tjenester">Tjenester</a><a href="#slik">Slik fungerer det</a><a href="#hvem">Hvem vi hjelper</a><a href="#sprak">Språk</a><a href="#faq">Spørsmål</a><a href="#om">Om oss</a><a href="#kontakt">Kontakt</a></div>
 <div id="homebar" role="status"></div>
@@ -633,6 +633,33 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
  <p>Dette gjelder når du bestiller tolk hos oss.</p>
  <div id="vilkarfaner"></div><p class="vhint">Velg tolkemetode for å se vilkårene som gjelder den. Vilkårene for alle oppdrag gjelder alltid.</p><div class="vilkinn" id="vilkarliste"></div>
  <p><button class="outline" onclick="skjulVilkar()">Lukk</button></p>
+</section>
+<section class="info" id="personvern" style="display:none">
+ <h2>Personvern</h2>
+ <p>Slik behandler Tolkeekspert personopplysninger. Sist oppdatert 7. desember 2026.</p>
+ <div class="vilkinn pv">
+  <h3>Hvem er ansvarlig</h3>
+  <p>Tolkeekspert, org.nr. 836 686 462, Fredrikstad, er ansvarlig for behandlingen av opplysningene som beskrives her. Spørsmål om personvern kan sendes til <a href="mailto:bestilltolk@gmail.com">bestilltolk@gmail.com</a>.</p>
+  <h3>Hvilke opplysninger vi lagrer</h3>
+  <p><b>Kunder:</b> firmanavn, organisasjonsnummer, kontaktperson, e-post, telefonnummer, faktura-e-post, referanse og opplysninger om bestillingene dine. Har du opprettet konto, lagrer vi også innloggingen din.</p>
+  <p><b>Tolker:</b> navn, adresse, telefonnummer, e-post, NTR-kategori, språk og fagfelt, organisasjons- eller kontonummer og signerte avtaler.</p>
+  <p>Vi ber deg ikke skrive helseopplysninger eller andre sensitive personopplysninger i kommentarfeltene. Tolken får bare oppgitt det som trengs for å utføre oppdraget.</p>
+  <h3>Hva vi bruker opplysningene til</h3>
+  <p>Vi bruker opplysningene til å formidle tolk, sende bekreftelser og påminnelser, fakturere og betale ut honorar, følge opp tilbakemeldinger og klager, og oppfylle krav i lov, for eksempel bokføring.</p>
+  <h3>Rettslig grunnlag</h3>
+  <p>Vi behandler opplysningene fordi det er nødvendig for å oppfylle avtalen med deg eller virksomheten din, det vil si bestillingen og tolkeavtalen. Noen opplysninger må vi lagre fordi loven krever det, for eksempel regnskap og bokføring. Oppfølging av tilbakemeldinger og klager, og å sikre at tjenesten fungerer, bygger på vår berettigede interesse i å levere en trygg og god tjeneste.</p>
+  <h3>Hvem som får opplysningene</h3>
+  <p>Tolken som tar oppdraget får kontaktpersonens navn og telefonnummer når oppdraget er tatt. Vi bruker leverandører til drift av tjenesten, blant annet e-post, lagring og regneark fra Google, og vi henter opplysninger om virksomheter fra Enhetsregisteret. Vi selger ikke opplysninger og deler dem ikke med andre til markedsføring.</p>
+  <h3>Overføring til utlandet</h3>
+  <p>Leverandørene våre, blant andre Google og Cloudflare (som beskytter skjemaene mot misbruk), kan behandle opplysninger utenfor Norge og EØS, blant annet i USA. Overføringen skjer med vern etter personvernregelverket, for eksempel EUs standardkontrakter eller leverandørenes godkjenning under EU-USAs rammeverk for personvern.</p>
+  <h3>Informasjonskapsler og lagring i nettleseren</h3>
+  <p>Nettsiden lagrer enkelte opplysninger i nettleseren din for at tjenesten skal fungere, for eksempel innlogging og at skjemaet husker det du har fylt ut. Vi bruker ikke sporing eller annonsering. Adresser slås opp hos Kartverket (Geonorge), og virksomheter hos Enhetsregisteret.</p>
+  <h3>Hvor lenge vi lagrer</h3>
+  <p>Vi lagrer opplysningene så lenge det trengs for formålet, og regnskapsopplysninger så lenge loven krever det. Når du ber oss slette opplysningene dine, fjerner vi dem, bortsett fra det vi er pålagt å beholde.</p>
+  <h3>Dine rettigheter</h3>
+  <p>Du kan be om innsyn i opplysningene vi har om deg, be oss rette eller slette dem, og be om at behandlingen begrenses. Du kan også protestere mot behandlingen. Er du ikke fornøyd med hvordan vi behandler opplysningene dine, kan du klage til <a href="https://www.datatilsynet.no" target="_blank" rel="noopener">Datatilsynet</a>.</p>
+ </div>
+ <p><button class="outline" onclick="skjulPv()">Lukk</button></p>
 </section>
 <section class="info jobb" id="jobbinfo"><div class="jb"><div><h2>Gi andre en stemme</h2><p>Hver dag står mennesker i viktige samtaler uten ordene de trenger, hos legen, på skolen eller i møte med det offentlige. Som tolk sørger du for at de blir hørt og forstått.</p><p style="margin-top:10px!important">Vi søker deg som kan norsk og et annet språk godt, og som møter andre med ro og respekt. Vi samarbeider med tolker i Nasjonalt tolkeregister. Oppdragene kommer som en forespørsel på e-post, og du velger selv hvilke du tar.</p></div><button class="primary light" onclick="openJobb()">Jeg vil bli tolk</button></div></section>
 
@@ -979,6 +1006,7 @@ async function startTest(){stoppTest();const m=$("tmsg");m.textContent="";tDot(1
  if(st.getAudioTracks().length){tDot(2,true);$("thint").textContent="Si noe, så skal lydstreken bevege seg."}
  try{const A=window.AudioContext||window.webkitAudioContext;tCtx=new A();const an=tCtx.createAnalyser();an.fftSize=256;tCtx.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.frequencyBinCount);
   const l=()=>{an.getByteTimeDomainData(d);let mx=0;for(const b of d)mx=Math.max(mx,Math.abs(b-128));$("tniva").style.width=Math.min(100,mx*2.2)+"%";tRaf=requestAnimationFrame(l)};l()}catch(x){}}
+function visPv(){const e=$("personvern");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}function skjulPv(){$("personvern").style.display="none"}
 function visVilkar(){const e=$("vilkar");e.style.display="block";e.scrollIntoView({behavior:"smooth"})}
 if(location.hash==="#vilkar")visVilkar();
 function vilkarDialog(){const k=VMET[(vals||{}).method]||"";let d=$("vdlg");if(!d){d=document.createElement("dialog");d.id="vdlg";d.className="vdlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
