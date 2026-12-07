@@ -1312,7 +1312,7 @@ let ETTER="";(()=>{try{const p=new URLSearchParams(location.search);if(p.has("mi
   if(d&&d.company&&d.orgnr){GJEST={firma:d.company,org:d.orgnr,epost:d.email||em,fe:d.invoiceemail||"",ref:d.reference||"",navn:d.contact||"",tlf:d.phone||""};openFlow("bestill");gjestKonto()}
   else{openFlow("bestill");visA("a2");const e=$("r_e");if(e)e.value=em}});
  else if(p.has("mine")&&!hentS())addEventListener("load",()=>openLogin())}catch(e){}})();
-(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(!konto){$("homebar").innerHTML=radHtml(n0||"");$("homebar").style.display="flex";$("navlogin").style.display="none";vaerVis()}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}}else{if(r&&r.utlopt)glemS();oppdaterHome();if(ETTER==="mine")openLogin()}})();
+(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(!konto){$("homebar").innerHTML=radHtml(n0||"");$("homebar").style.display="flex";$("navlogin").style.display="none";vaerVis()}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}else pendKjor()}else{PEND=null;if(r&&r.utlopt)glemS();oppdaterHome();if(ETTER==="mine")openLogin()}})();
 const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
 setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
  if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();(window.__ut=true,location.reload())}},30000);
@@ -1425,7 +1425,12 @@ async function sendJobb(){
  else{b.disabled=false;b.textContent="Send";tsReset("ts_j");err(r.melding||"Noe gikk galt. Prøv igjen.")}
 }
 function startGuest(){tsMount("ts_pre");startedAt=Date.now();$("auth").style.display="none";$("wizard").style.display="block";i=0;render();kontolinje()}
-function radHtml(n){return '<span>'+avHtml()+hilsen()+(n||konto?', <b>'+esc(n||konto.firma)+'</b>':'')+'</span><span class="kl-act"><button class="lnk" onclick="konto&&visOrdre()">Mine bestillinger</button><button class="lnk" onclick="konto&&visKonto()">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span><div class="ktip kw"></div>'}
+let PEND=null;
+/* Knappene i hilsenraden virker med en gang, også før kontoopplysningene er hentet: handlingen utføres så snart de er klare */
+function snarvei(k){if(konto&&SES){k==="ord"?visOrdre():visKonto();return}let s0="";try{s0=hentS()}catch(e){}if(!s0)return;PEND=k;
+ if(k==="ord"){visSide("ordresside");$("o_m").textContent="";$("o_liste").innerHTML='<div aria-busy="true" aria-label="Henter bestillingene dine"><div class="skel"><i></i><i></i><i></i></div>'.concat('<div class="skel"><i></i><i></i><i></i></div>'.repeat(2),'</div>')}}
+function pendKjor(){const k=PEND;PEND=null;if(!k||!(konto&&SES))return;k==="ord"?visOrdre():visKonto()}
+function radHtml(n){return '<span>'+avHtml()+hilsen()+(n||konto?', <b>'+esc(n||konto.firma)+'</b>':'')+'</span><span class="kl-act"><button class="lnk" onclick="snarvei(\'ord\')">Mine bestillinger</button><button class="lnk" onclick="snarvei(\'konto\')">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span><div class="ktip kw"></div>'}
 function kontolinje(){bnavOppdater();const b=$("kontolinje");if($("wizard").style.display==="none"||(modus!=="bestill"&&!(konto&&SES))){b.style.display="none";return}
  b.style.display="flex";
  if(konto&&SES){b.innerHTML=radHtml();vaerVis();vaerHent()}
