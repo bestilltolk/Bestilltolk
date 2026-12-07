@@ -67,7 +67,7 @@ footer.ft{text-align:left;padding:44px 8%}.fg{display:flex;gap:40px;flex-wrap:wr
 footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;font-size:14px}
 
 #booking{display:none;min-height:100vh}
-.bookhead{padding:20px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.bookhead{position:sticky;top:0;z-index:50;background:#fff;padding:20px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .bookhead span{font-size:14px;color:var(--mut)}
 .auth{max-width:460px;margin:0 auto;padding:60px 20px;text-align:center}
 .auth h1{font-size:30px;margin:0 0 10px}
@@ -540,8 +540,10 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
 .bakgen{display:flex;gap:10px;margin:0 0 16px;justify-content:flex-start}.auth .bakgen{justify-content:center;margin:0 0 16px}
 .auth button.lnk.bakk,button.lnk.bakk{width:auto;background:none;border:1.5px solid color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue);text-decoration:none;font-weight:600;font-size:14px;padding:7px 16px;border-radius:999px;margin:0;cursor:pointer}button.lnk.bakk:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
 .endrskille{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:var(--blue);font-weight:600;font-size:14px}.endrskille:before,.endrskille:after{content:"";flex:1;border-top:2px solid var(--blue);opacity:.5}
-.sekbar{display:none}section[id]{scroll-margin-top:84px}
-@media(max-width:700px){section[id]{scroll-margin-top:132px}.sekbar{display:flex;position:sticky;top:72px;z-index:30;gap:6px;overflow-x:auto;background:#fff;padding:9px 12px;border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(25,48,71,.08);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;scrollbar-width:none}.sekbar::-webkit-scrollbar{display:none}.sekbar.vis{transform:none;opacity:1;pointer-events:auto}.sekbar a{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--blue);font-size:14px;font-weight:600;text-decoration:none}.sekbar a.on{background:var(--blue);color:#fff}}
+#homebar{position:sticky;top:var(--hdr,72px);z-index:39}#kontolinje{position:sticky;top:var(--bhh,72px);z-index:49}
+@media(prefers-color-scheme:dark){.bookhead{background:#0f1c27}}
+.sekbar{display:none}section[id]{scroll-margin-top:calc(var(--hdr,72px) + var(--hbh,0px) + 12px)}
+@media(max-width:700px){section[id]{scroll-margin-top:calc(var(--hdr,72px) + var(--hbh,0px) + 62px)}.sekbar{display:flex;position:sticky;top:calc(var(--hdr,72px) + var(--hbh,0px));z-index:30;gap:6px;overflow-x:auto;background:#fff;padding:9px 12px;border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(25,48,71,.08);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;scrollbar-width:none}.sekbar::-webkit-scrollbar{display:none}.sekbar.vis{transform:none;opacity:1;pointer-events:auto}.sekbar a{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--blue);font-size:14px;font-weight:600;text-decoration:none}.sekbar a.on{background:var(--blue);color:#fff}}
 @media(prefers-color-scheme:dark){.sekbar{background:#0f1c27}.sekbar a.on{color:#0f1c27}}
 </style>
 </head>
@@ -887,7 +889,7 @@ let vals={},i=0,retur=null,editing=false,lastK=null,sel="",startedAt=Date.now(),
 const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
 const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","dialect","otherlang","field","method"];
 const hoppNav=q=>q.type==="auto";   // Fortsett/Tilbake går gjennom alle spørsmål, også utfylte
-const hopp=q=>q.type==="auto"||(modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k]&&!(samme&&(q.k==="reference"||q.k==="ponr")&&!vals[q.k]))||(samme&&SAMME_SKIP.includes(q.k)&&!((q.k==="reference"||q.k==="ponr")&&!vals[q.k]))));
+const hopp=q=>q.type==="auto"||(modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k]&&!(samme&&(q.k==="reference"||q.k==="ponr"||q.k==="invoiceemail")&&!vals[q.k]))||(samme&&SAMME_SKIP.includes(q.k)&&!((q.k==="reference"||q.k==="ponr"||q.k==="invoiceemail")&&!vals[q.k]))));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
 const bill=m=>m<=60?60:60+Math.ceil((m-60)/30)*30;
@@ -1166,7 +1168,7 @@ function xPanel(a,o){const sen=o.timer!=null&&o.timer<24,id=esc(o.id);
    '<label class="xh" style="display:block;margin-top:14px">Ønsker du likevel å skrive til oss? <span class="xreq">*</span></label><textarea class="field xta xf_t" placeholder="Skriv meldingen din her"></textarea><div class="xpb"><button class="primary xbtn" onclick="xSendFak(\''+id+'\',\'ref\',this)">Send</button></div>')+'</div>'+
   '<div class="xfv" data-v="fri"><label class="xh">Hva gjelder det? <span class="xreq">*</span></label><textarea class="field xta xf_t2" placeholder="Skriv kort hva som er feil"></textarea><div class="xpb"><button class="primary xbtn" onclick="xSendFak(\''+id+'\',this.closest(\'.xpanel\').dataset.v,this)">Send</button></div></div><div class="xfeil"></div><div class="xok"></div>'}
  if(a==="klage")return '<h4>Klage</h4><p class="xh">For når noe gikk galt og du ønsker svar fra oss.</p><div class="xopts">'+["Tolkens oppførsel","Kvaliteten på tolkingen","Tolken kom for sent","Taushetsplikt","Annet"].map(x=>'<button class="xopt" onclick="xKlage(this)">'+x+'</button>').join("")+'</div>'+
-  '<label class="xh xkl" style="display:block">Beskriv hva som skjedde <span class="xreq">*</span></label><textarea class="field xta" placeholder="Beskriv hva som skjedde"></textarea><div class="xh" style="font-size:13px;margin-top:6px">Klagen er ikke anonym. Vi bruker navn og e-post fra bestillingen til å svare deg.</div><div class="xpb"><button class="primary xbtn" onclick="xSendKlage(\''+id+'\',this)">Send klage</button></div><div class="xfeil"></div><div class="xok"></div>';
+  '<label class="xh xkl" style="display:block">Beskriv hva som skjedde <span class="xreq">*</span></label><textarea class="field xta" placeholder="Beskriv hva som skjedde"></textarea><div class="xh" style="font-size:13px;margin-top:6px">Ikke skriv helseopplysninger eller andre sensitive personopplysninger.</div><div class="xpb"><button class="primary xbtn" onclick="xSendKlage(\''+id+'\',this)">Send klage</button></div><div class="xfeil"></div><div class="xok"></div>';
  return ""}
 function xVelg(b){b.parentNode.querySelectorAll(".xopt").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
 function xMetode(b,m){xVelg(b);const p=b.closest(".xpanel");p.dataset.m=m;const ma=p.querySelector(".xmadr");ma.style.display=m==="Fremmøtetolking"?"block":"none";if(m==="Fremmøtetolking"){const f=ma.querySelector(".xadr");if(f&&!f.dataset.af){f.dataset.af=1;adrFelt(f)}f.focus()}}
@@ -1848,6 +1850,10 @@ document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.i
 (function(){const b=$("sekbar");if(!b)return;const L=[...b.querySelectorAll("a")],S=L.map(a=>document.querySelector(a.getAttribute("href")));let t=0;
  function opp(){t=0;const y=window.scrollY,h=document.querySelector(".hero"),vis=y>(h?h.offsetHeight*.6:300);b.classList.toggle("vis",vis);let on=-1;S.forEach((s,k)=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<120)on=k});L.forEach((a,k)=>{a.classList.toggle("on",k===on);if(k===on&&vis){const l=a.offsetLeft-b.clientWidth/2+a.offsetWidth/2;if(Math.abs(b.scrollLeft-l)>40)b.scrollLeft=l}})}
  addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(opp)},{passive:true});opp()})();
+/* Faste linjer: høyden på toppmenyen og hilsenraden brukes til å stable dem under hverandre når man scroller */
+(function(){const m=()=>{const R=document.documentElement.style,h=document.querySelector("#home header"),hb=$("homebar"),bh=document.querySelector(".bookhead");
+ if(h&&h.offsetHeight)R.setProperty("--hdr",h.offsetHeight+"px");R.setProperty("--hbh",hb&&hb.offsetHeight&&getComputedStyle(hb).display!=="none"?hb.offsetHeight+"px":"0px");if(bh&&bh.offsetHeight)R.setProperty("--bhh",bh.offsetHeight+"px")};
+ addEventListener("resize",m);addEventListener("scroll",m,{passive:true});addEventListener("load",m);setInterval(m,1500);m()})();
 /* «Fyll ut alle felt»: forsvinner med en gang alle obligatoriske felt er fylt ut */
 (function(){const G=[["k_err",["k_n","k_e","k_t","k_m"]],["j_err",["j_id","j_ntr","j_n","j_e","j_s"]]];
  const sjekk=()=>G.forEach(g=>{const m=$(g[0]);if(m&&/^Fyll ut/.test(m.textContent)&&g[1].every(i=>$(i)&&$(i).value.trim())&&(g[0]!=="j_err"||$("j_led").querySelector("input:checked")))m.textContent=""});
