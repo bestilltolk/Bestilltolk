@@ -542,6 +542,15 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
 .bakgen{display:flex;gap:10px;margin:0 0 16px;justify-content:flex-start}.auth .bakgen{justify-content:center;margin:0 0 16px}
 .auth button.lnk.bakk,button.lnk.bakk{width:auto;background:none;border:1.5px solid color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue);text-decoration:none;font-weight:600;font-size:14px;padding:7px 16px;border-radius:999px;margin:0;cursor:pointer}button.lnk.bakk:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
 .endrskille{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:var(--blue);font-weight:600;font-size:14px}.endrskille:before,.endrskille:after{content:"";flex:1;border-top:2px solid var(--blue);opacity:.5}
+#homebar,#kontolinje{flex-wrap:nowrap;padding:6px 14px;gap:10px 12px}#homebar>span:first-child,#kontolinje>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homebar .ktip.kw,#kontolinje .ktip.kw{flex:1 1 auto;width:auto;max-width:340px;height:44px;margin:0 0 0 auto;padding:0 8px;border-radius:12px}#homebar .ktip.kw .pille,#kontolinje .ktip.kw .pille{padding:3px 12px 3px 6px;max-width:100%}
+.innb .inn{display:inline-flex;align-items:center;gap:6px}.innb .inn i{font-style:normal;font-size:11px}.innb svg{width:20px;height:20px}
+#minmeny{position:fixed;z-index:200;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(16,42,61,.2);padding:6px;min-width:190px;display:flex;flex-direction:column}#minmeny button{background:none;border:0;text-align:left;padding:10px 14px;border-radius:8px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}#minmeny button:hover{background:#eef5fb}
+@media(prefers-color-scheme:dark){#minmeny{background:#15283a;border-color:#2c4963}#minmeny button:hover{background:#1d3b57}}
+@media(max-width:600px){.bookhead{padding:8px 10px 8px 8px}.bookhead>div{flex-wrap:nowrap;gap:6px}.bookhead .logo{padding:0;margin:0}.bookhead .logo svg{width:22px;height:22px}.bookhead .logo span{font-size:15px}.bookhead .bnk,.bookhead .bnk.innb{padding:6px 10px;font-size:13px}.innb .inn{gap:5px}.innb svg{width:18px;height:18px}header{padding-left:10px;padding-right:10px}header .logo{margin-left:0}}
+.navinn{display:none!important;text-decoration:none;color:#18496e;font-weight:600;font-size:13.5px;border:1.5px solid #b9ccdb;border-radius:999px;padding:5px 10px;margin-left:auto;margin-right:8px;background:#fff}
+@media(max-width:860px){.navinn.innb{display:inline-flex!important;align-items:center}nav #navlogin.innb{display:none!important}}
+@media(prefers-color-scheme:dark){.navinn{background:#15283a;border-color:#2c4963;color:#a8d6f5}}
 #homebar{position:sticky;top:var(--hdr,72px);z-index:39}#kontolinje{position:sticky;top:var(--bhh,72px);z-index:49}
 @media(prefers-color-scheme:dark){.bookhead{background:#0f1c27}}
 .sekbar{display:none}section[id]{scroll-margin-top:calc(var(--hdr,72px) + var(--hbh,0px) + 12px)}
@@ -555,6 +564,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
 <div id="home">
 <header>
  <div class="logo" onclick="tilStart()" style="cursor:pointer" title="Til forsiden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
+ <a href="#" id="navinn" class="navinn" style="display:none"></a>
  <button class="burger" aria-label="Meny" aria-expanded="false" onclick="var n=document.querySelector('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button><nav onclick="this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded',false)"><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
 </header>
 <div class="sekbar" id="sekbar" role="navigation" aria-label="Seksjoner"><a href="#tjenester">Tjenester</a><a href="#slik">Slik fungerer det</a><a href="#hvem">Hvem vi hjelper</a><a href="#sprak">Språk</a><a href="#faq">Spørsmål</a><a href="#om">Om oss</a><a href="#kontakt">Kontakt</a></div>
@@ -883,11 +893,11 @@ const Q=[
  {k:"linkmode",l:"Videolenke",t:"Hvordan vil du ordne videolenken?",h:"Videolenken sendes alltid til tolken i en egen e-post 2 timer før oppdraget. Trykk på et alternativ for å se hva det betyr.",r:1,type:"choice",o:[LV1,LV2,LV3],ex:{[LV1]:"Du lager lenken selv, for eksempel i Teams, Zoom eller Google Meet, og limer den inn her. Helsetjenesten bør bruke sin egen godkjente løsning.",[LV2]:"Du legger inn lenken senere. Du får en lenke til det i oppdragsbekreftelsen, og lenken må inn senest 3 timer før oppdraget.",[LV3]:["Vi lager videolenken og sender den til dere begge i en egen e-post 2 timer før oppdraget. Dere trenger ikke program eller konto, bare trykk på lenken.","To deltakere (kunden og tolken): ingen tidsgrense.","Tre eller flere deltakere, tolken medregnet: Gratis videomøter stoppes etter 60 minutter.","Planlegger dere et møte med tre eller flere som kan vare mer enn 60 minutter, anbefaler vi at dere lager lenken selv. Velg da «Jeg legger inn videolenken nå» eller «Jeg sender videolenken senere».","Helsetjenesten anbefaler vi å bruke sin egen interne, godkjente videoløsning."]},show:v=>v.method==="Skjermtolking"},
  {k:"link",l:"Videolenke",t:"Lim inn videolenken",h:"Lenken må starte med https://. Den sendes til tolken i en egen e-post 2 timer før oppdraget.",p:"https://...",r:1,type:"text",show:v=>false},
  {k:"place",l:"Oppmøtested",t:"Hvor skal tolken møte opp?",h:"Begynn å skrive adressen, så kommer forslag du kan trykke på. Postnummer må være med. Tolken får bare se poststedet før hun har tatt oppdraget.",p:"Storgata 1, 1601 Fredrikstad",r:1,type:"text",show:v=>v.method==="Fremmøtetolking"},
- {k:"arrival",l:"Oppmøteinformasjon",t:"Hvordan finner tolken frem?",h:"Valgfritt. Skriv hvordan tolken kommer inn i bygget og finner frem, spesielt hvis det er en stor bygning. Les gjennom og rett det om nødvendig. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: Hvit bygning, inn hovedinngangen og til venstre, 1. etasje",type:"textarea",show:v=>v.method==="Fremmøtetolking"},
+ {k:"arrival",l:"Oppmøteinformasjon",t:"Hvordan finner tolken frem?",h:"Valgfritt. Skriv hvordan tolken kommer inn i bygget og finner frem, spesielt hvis det er en stor bygning.",warn:"Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: Hvit bygning, inn hovedinngangen og til venstre, 1. etasje",type:"textarea",show:v=>v.method==="Fremmøtetolking"},
  {k:"date",l:"Dato",t:"Hvilken dato?",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene.",r:1,type:"date"},
  {k:"time",l:"Tidspunkt",t:"Fra og til hvilket klokkeslett?",h:"Trykk på starttid og hvor lenge oppdraget varer, eller skriv klokkeslettene selv, for eksempel 11:23 og 12:45.",r:1,type:"time"},
  {k:"ifnone",l:"Hvis ingen i nærheten",t:"Hvis ingen tolk i nærheten er ledig, hva skal vi gjøre?",hf:v=>ifnoneTekst(v),r:1,type:"choice",o:[IFN1,IFN2,IFN3],show:v=>v.method==="Fremmøtetolking"},
- {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg. Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
+ {k:"details",l:"Kommentar til tolken",t:"Kommentar til tolken",h:"Valgfritt. Fortell kort hva slags avtale det gjelder, så tolken kan forberede seg.",warn:"Ikke skriv navn, fødselsnummer, diagnoser eller andre sensitive personopplysninger.",p:"For eksempel: legekontroll",type:"textarea",chips:["Legekontroll","Svangerskapskontroll","Møte på NAV","Skolesamtale"]}
 ];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
 let vals={},i=0,retur=null,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
@@ -1319,7 +1329,7 @@ let ETTER="";(()=>{try{const p=new URLSearchParams(location.search);if(p.has("mi
   if(d&&d.company&&d.orgnr){GJEST={firma:d.company,org:d.orgnr,epost:d.email||em,fe:d.invoiceemail||"",ref:d.reference||"",navn:d.contact||"",tlf:d.phone||""};openFlow("bestill");gjestKonto()}
   else{openFlow("bestill");visA("a2");const e=$("r_e");if(e)e.value=em}});
  else if(p.has("mine")&&!hentS())addEventListener("load",()=>openLogin())}catch(e){}})();
-(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(!konto){$("homebar").innerHTML=radHtml(n0||"");$("homebar").style.display="flex";$("navlogin").style.display="none";vaerVis()}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}else pendKjor()}else{PEND=null;if(r&&r.utlopt)glemS();oppdaterHome();if(ETTER==="mine")openLogin()}})();
+(async()=>{const s0=hentS();if(!s0)return;try{const n0=localStorage.getItem("bt_n")||sessionStorage.getItem("bt_n");if(!konto){$("homebar").innerHTML=radHtml(n0||"");$("homebar").style.display="flex";vaerVis()}}catch(e){}const r=await api({a:"profil",s:s0});if(r&&r.ok){SES=s0;konto=r.profil;oppdaterHome();if(ETTER==="mine"){ETTER="";visOrdre()}else pendKjor()}else{PEND=null;if(r&&r.utlopt)glemS();oppdaterHome();if(ETTER==="mine")openLogin()}})();
 const IDLE_MIN=30;let sistAkt=Date.now();["click","keydown","touchstart","mousemove","scroll"].forEach(h=>document.addEventListener(h,()=>{sistAkt=Date.now()},{passive:true}));
 setInterval(()=>{let husket=false;try{husket=!!localStorage.getItem("bt_s")}catch(e){}
  if(SES&&!husket&&Date.now()-sistAkt>IDLE_MIN*60000){try{sessionStorage.setItem("bt_ut","1")}catch(e){}glemS();(window.__ut=true,location.reload())}},30000);
@@ -1437,17 +1447,23 @@ let PEND=null;
 function snarvei(k){if(konto&&SES){k==="ord"?visOrdre():visKonto();return}let s0="";try{s0=hentS()}catch(e){}if(!s0)return;PEND=k;
  if(k==="ord"){visSide("ordresside");$("o_m").textContent="";$("o_liste").innerHTML='<div aria-busy="true" aria-label="Henter bestillingene dine"><div class="skel"><i></i><i></i><i></i></div>'.concat('<div class="skel"><i></i><i></i><i></i></div>'.repeat(2),'</div>')}}
 function pendKjor(){const k=PEND;PEND=null;if(!k||!(konto&&SES))return;k==="ord"?visOrdre():visKonto()}
-function radHtml(n){return '<span>'+avHtml()+hilsen()+(n||konto?', <b>'+esc(n||konto.firma)+'</b>':'')+'</span><span class="kl-act"><button class="lnk" onclick="snarvei(\'ord\')">Mine bestillinger</button><button class="lnk" onclick="snarvei(\'konto\')">Min konto</button><button class="lnk" onclick="loggUt()">Logg ut</button></span><div class="ktip kw"></div>'}
+function radHtml(n){return '<span>'+avHtml()+hilsen()+(n||konto?', <b>'+esc(n||konto.firma)+'</b>':'')+'</span><div class="ktip kw"></div>'}
 function kontolinje(){bnavOppdater();const b=$("kontolinje");if($("wizard").style.display==="none"||(modus!=="bestill"&&!(konto&&SES))){b.style.display="none";return}
  b.style.display="flex";
  if(konto&&SES){b.innerHTML=radHtml();vaerVis();vaerHent()}
  else{if(!b.querySelector(".ktip"))b.innerHTML='<span>Du bestiller som gjest.</span><span class="kl-act"><button class="lnk" onclick="tilInnlogging()">Logg inn eller opprett konto</button></span><div class="ktip kw"></div>';vaerVis();vaerGjest()}}
 function selvKnapp(){if(konto&&SES)return visOrdre();ETTER="mine";openFlow("bestill");visA("a2")}
 function selvTekst(){const b=$("selvKnapp");if(b)b.querySelector("span").textContent=konto&&SES?"Gå til Mine bestillinger":"Opprett gratis konto"}
-function oppdaterHome(){selvTekst();const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";vaerVis();vaerHent();n.style.display="none"}else{h.style.display="none";n.style.display=""}}
+function oppdaterHome(){selvTekst();{const m=$("navinn");if(m){if(konto&&SES){loggKnapp(m,"openLogin()");m.style.display=""}else m.style.display="none"}}const h=$("homebar"),n=$("navlogin");if(konto&&SES){try{if(!ORD_OK)setTimeout(()=>{try{hentOrdre()}catch(e){}},1500)}catch(e){}h.innerHTML=radHtml();h.style.display="flex";vaerVis();vaerHent();loggKnapp(n,"openLogin()")}else{h.style.display="none";loggKnapp(n,"openLogin()")}}
 function openLogin(){openFlow("bestill");visA("a1")}
 function tilForside(){const paagaar=Object.keys(vals||{}).length&&$("wizard").style.display!=="none"&&!document.querySelector("#sum .done");if(paagaar&&!confirm("Du mister det du har fylt ut hvis du går til forsiden nå. Fortsette?"))return;tilStart()}
-function bnavOppdater(){const b=$("bnLogg");if(b)b.style.display=konto&&SES?"none":""}
+function bnavOppdater(){loggKnapp($("bnLogg"),"tilInnlogging()")}
+function loggKnapp(b,ut){if(!b)return;if(konto&&SES){b.innerHTML='<span class="inn">'+avHtml()+'Innlogget <i>▾</i></span>';b.setAttribute("aria-haspopup","menu");b.onclick=e=>{if(e&&e.preventDefault)e.preventDefault();visMeny(b);return false};b.classList.add("innb")}else{b.textContent="Logg inn";b.removeAttribute("aria-haspopup");b.classList.remove("innb");b.onclick=ut==="openLogin()"?()=>{openLogin();return false}:()=>tilInnlogging()}b.style.display=""}
+function lukkMeny(){const m=$("minmeny");if(m)m.remove()}
+function visMeny(b){if($("minmeny"))return lukkMeny();const m=document.createElement("div");m.id="minmeny";m.setAttribute("role","menu");
+ [["Mine bestillinger",()=>snarvei("ord")],["Min konto",()=>snarvei("konto")],["Logg ut",()=>loggUt()]].forEach(([t,f])=>{const x=document.createElement("button");x.type="button";x.setAttribute("role","menuitem");x.textContent=t;x.onclick=()=>{lukkMeny();f()};m.appendChild(x)});
+ document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.top=(r.bottom+6)+"px";m.style.right=Math.max(8,document.documentElement.clientWidth-r.right)+"px"}
+document.addEventListener("click",e=>{if(!e.target.closest("#minmeny,.innb"))lukkMeny()});document.addEventListener("keydown",e=>{if(e.key==="Escape")lukkMeny()});
 function fraAuthTilbake(){if(!BAKTAKK)return;$("auth").style.display="none";$("wizard").style.display="block";$("headlabel").textContent=BAKTAKK.h;KFG=false;BAKTAKK=null;{const y=$("a2old");if(y)y.style.display=""}window.scrollTo(0,0)}
 function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
@@ -1733,6 +1749,7 @@ function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE
     a.appendChild(g);el.placeholder=q.sug==="navn"?"Eller skriv et nytt navn":q.sug==="ref"?"Eller skriv en ny referanse":"Eller skriv et nytt nummer"}}
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.type!=="textarea"){e.preventDefault();next()}});
   a.appendChild(el);
+  if(q.warn){const w=document.createElement("p");w.className="fvn";w.textContent=q.warn;a.appendChild(w)}
   if(q.chips){const c=document.createElement("div");c.className="chips";
    q.chips.forEach(t=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=()=>{el.value+=(el.value?", ":"")+t;el.focus()};c.appendChild(b)});a.appendChild(c)}
   first=sg.length?null:el;
