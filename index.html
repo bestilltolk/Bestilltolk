@@ -128,6 +128,7 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .sum h2{font-size:27px;margin:0 0 6px}
 .row{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .row b{color:var(--mut);font-weight:500;display:inline-block;min-width:150px}
+#sum .row b{min-width:215px;margin-right:12px;vertical-align:top}
 .relhint{font-size:12.5px;color:var(--mut);margin:14px 0 0;text-align:center}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 4px;font-size:14px;color:#46586a}
 .consent input{margin-top:4px;width:18px;height:18px}
@@ -1019,10 +1020,10 @@ async function bmLegg(b){if(BM_P){const p=BM_P;BM_P=null;p.prompt();try{const v=
  let d=$("bmdlg");if(!d){d=document.createElement("dialog");d.id="bmdlg";d.className="vdlg bmdlg";document.body.appendChild(d)}
  d.innerHTML='<div class="vin"><h2>'+(ios||and?'Legg Tolkeekspert på hjemskjermen':'Legg Tolkeekspert i bokmerkelinjen')+'</h2><p class="hint" style="margin:0 0 10px">Da finner du oss med ett trykk neste gang du trenger tolk.</p>'+h+'</div><div class="vb"><button class="outline" onclick="this.closest(\'dialog\').close()">Ferdig</button></div>';
  try{d.showModal()}catch(e){d.setAttribute("open","")}}
-function kontoTilbud(){const v=vals||{};if(!(v.company&&v.orgnr&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email||"")))return"";
+function kontoTilbud(v0,fra){const v=v0||vals||{};if(!(v.company&&v.orgnr&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email||"")))return"";
  GJEST={firma:v.company,org:v.orgnr,epost:v.email,fe:v.invoiceemail||"",ref:v.reference||"",navn:v.contact||"",tlf:v.phone||""};
  const I=(p)=>'<span><svg viewBox="0 0 24 24">'+p+'</svg></span>';
- return '<div class="ko"><h3>Følg denne bestillingen i Mine bestillinger</h3><p>Opprett konto på under ett minutt. Vi har allerede opplysningene dine, så du trenger bare å velge et passord. Bestillingen du nettopp sendte, ligger klar.</p><ul>'
+ return '<div class="ko"><h3>'+(fra?'Følg oppdragene dine i Mine bestillinger':'Følg denne bestillingen i Mine bestillinger')+'</h3><p>Opprett konto på under ett minutt. Vi har allerede opplysningene dine, så du trenger bare å velge et passord.'+(fra?'':' Bestillingen du nettopp sendte, ligger klar.')+'</p><ul>'
  +'<li>'+I('<path d="M4 6h16M4 12h16M4 18h10"/>')+'Se status og tolkens telefonnummer når tolken er bekreftet</li>'
  +'<li>'+I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+'Endre tidspunkt, tolkemetode eller adresse, eller avbestill selv</li>'
  +'<li>'+I('<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>')+'Bestill tolken du var fornøyd med igjen</li>'
@@ -1322,7 +1323,8 @@ async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;
  if(r&&r.ok)$("tb").innerHTML='<div class="tbok"><i>&#10003;</i><b>Tusen takk for tilbakemeldingen! <span class="hj" aria-hidden="true">♥</span></b><span>Vi leser alle tilbakemeldinger. Neste gang du bestiller hos oss, har vi kanskje justert tjenesten akkurat slik du foreslo.</span></div>';
  else{b.disabled=false;b.textContent="Send tilbakemelding";$("tb_e").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen."}}
 function ferdig(t,x,k){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
- s.innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+tbBoks(k||"Endring")+ordTilbKnapp()+'<button class="primary" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
+ s.innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+(konto&&SES?folgBoks():'<div id="ftKonto"></div>')+bmKort()+tbBoks(k||"Endring")+(konto&&SES?'':ordTilbKnapp())+'<button class="'+(konto&&SES?'outline':'primary')+'" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
+ if(!(konto&&SES)&&vals&&vals.jobid&&vals.jobmail)api({a:"samme",id:vals.jobid,e:vals.jobmail}).then(r=>{const b=$("ftKonto");if(b&&r&&r.ok&&r.data)b.innerHTML=kontoTilbud(Object.assign({},r.data,{email:r.data.email||vals.jobmail}),true)}).catch(()=>{});
  document.querySelector(".layout").style.display="block";$("stack").style.display="none";window.scrollTo(0,0)}
 async function finn(){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
@@ -1348,7 +1350,7 @@ async function sendAvb(){
 function summaryEndre(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Kontroller endringen</h2>'+oppdragRader(true)+
- '<div class="endrskille" aria-hidden="true"><span>↓ endres til</span></div><div class="row"><b>Nytt tidspunkt</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date)+", "+shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
+ '<div class="endrskille" aria-hidden="true"><span>↓ endres til</span></div><div class="row"><b>Ny dato</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date))+'</span></div><div class="row"><b>Nytt klokkeslett</b><span>'+esc(shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
  '<div class="note2">'+(fant.tatt?
  'Vi sender forespørselen først til tolken som har oppdraget. Takker tolken ja til nytt tidspunkt innen rimelig tid, flyttes oppdraget uten kostnad. Kan ikke tolken, eller svarer tolken ikke, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.'+(fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Kan ikke tolken ta nytt tidspunkt, faktureres det opprinnelige oppdraget for hele avtalt tid.</b>':"")
  :'Ingen tolk har takket ja til oppdraget ennå. Vi sender ny forespørsel til tolkene på det nye tidspunktet, og det opprinnelige oppdraget avbestilles uten kostnad.')+'</div>'+
