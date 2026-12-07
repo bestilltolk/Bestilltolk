@@ -1848,6 +1848,10 @@ document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.i
 (function(){const b=$("sekbar");if(!b)return;const L=[...b.querySelectorAll("a")],S=L.map(a=>document.querySelector(a.getAttribute("href")));let t=0;
  function opp(){t=0;const y=window.scrollY,h=document.querySelector(".hero"),vis=y>(h?h.offsetHeight*.6:300);b.classList.toggle("vis",vis);let on=-1;S.forEach((s,k)=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<120)on=k});L.forEach((a,k)=>{a.classList.toggle("on",k===on);if(k===on&&vis){const l=a.offsetLeft-b.clientWidth/2+a.offsetWidth/2;if(Math.abs(b.scrollLeft-l)>40)b.scrollLeft=l}})}
  addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(opp)},{passive:true});opp()})();
+/* «Fyll ut alle felt»: forsvinner med en gang alle obligatoriske felt er fylt ut */
+(function(){const G=[["k_err",["k_n","k_e","k_t","k_m"]],["j_err",["j_id","j_ntr","j_n","j_e","j_s"]]];
+ const sjekk=()=>G.forEach(g=>{const m=$(g[0]);if(m&&/^Fyll ut/.test(m.textContent)&&g[1].every(i=>$(i)&&$(i).value.trim())&&(g[0]!=="j_err"||$("j_led").querySelector("input:checked")))m.textContent=""});
+ document.addEventListener("input",sjekk);document.addEventListener("change",sjekk)})();
 window.__sendt=false;window.__ut=false;
 window.addEventListener("beforeunload",e=>{const b=$("booking");if(window.__sendt||window.__ut||!b||b.style.display!=="block")return;if(!Object.keys(vals||{}).length)return;e.preventDefault();e.returnValue=""});
 document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
