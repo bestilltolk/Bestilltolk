@@ -888,7 +888,7 @@ const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
 let vals={},i=0,retur=null,editing=false,lastK=null,sel="",startedAt=Date.now(),modus="bestill",fant=null,konto=null,SES="",samme=null;
 const act=()=>(modus==="bestill"?Q:modus==="endre"?QE:QA).filter(q=>!q.show||q.show(vals));
 const SAMME_SKIP=["contact","company","orgnr","email","phone","invoiceemail","reference","ponr","language","dialect","otherlang","field","method"];
-const hoppNav=q=>q.type==="auto";   // Fortsett/Tilbake går gjennom alle spørsmål, også utfylte
+const hoppNav=q=>q.type==="auto"||(modus==="bestill"&&!!samme&&SAMME_SKIP.includes(q.k)&&!!vals[q.k]);   // Fortsett/Tilbake går gjennom alle spørsmål, også utfylte
 const hopp=q=>q.type==="auto"||(modus==="bestill"&&!editing&&((konto&&q.auto&&vals[q.k]&&!(samme&&(q.k==="reference"||q.k==="ponr"||q.k==="invoiceemail")&&!vals[q.k]))||(samme&&SAMME_SKIP.includes(q.k)&&!((q.k==="reference"||q.k==="ponr"||q.k==="invoiceemail")&&!vals[q.k]))));
 const toMin=s=>+s.slice(0,2)*60+ +s.slice(3,5);
 const fmtM=m=>{const h=Math.floor(m/60),r=m%60;return(h?h+" t":"")+(h&&r?" ":"")+(r?r+" min":"")};
@@ -1854,6 +1854,12 @@ document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.i
 (function(){const m=()=>{const R=document.documentElement.style,h=document.querySelector("#home header"),hb=$("homebar"),bh=document.querySelector(".bookhead");
  if(h&&h.offsetHeight)R.setProperty("--hdr",h.offsetHeight+"px");R.setProperty("--hbh",hb&&hb.offsetHeight&&getComputedStyle(hb).display!=="none"?hb.offsetHeight+"px":"0px");if(bh&&bh.offsetHeight)R.setProperty("--bhh",bh.offsetHeight+"px")};
  addEventListener("resize",m);addEventListener("scroll",m,{passive:true});addEventListener("load",m);setInterval(m,1500);m()})();
+/* Enter sender skjemaet (innlogging, opprett konto, glemt passord, passord, kontakt, jobb) */
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||e.shiftKey||e.ctrlKey||e.metaKey)return;const t=e.target;
+ if(!t||t.tagName!=="INPUT"||/^(checkbox|radio|button|submit|file|search)$/.test(t.type))return;
+ const c=t.closest("#a1,#a2,#a3,#pwside,#kontakt,#jobb");if(!c)return;
+ const b=[...c.querySelectorAll("button.guest,button.primary,button.sek")].filter(x=>x.offsetParent&&!x.disabled&&x.getAttribute("onclick")&&!/visA|Tilbake/.test(x.getAttribute("onclick")+x.textContent));
+ if(!b.length)return;e.preventDefault();b[b.length-1].click()});
 /* «Fyll ut alle felt»: forsvinner med en gang alle obligatoriske felt er fylt ut */
 (function(){const G=[["k_err",["k_n","k_e","k_t","k_m"]],["j_err",["j_id","j_ntr","j_n","j_e","j_s"]]];
  const sjekk=()=>G.forEach(g=>{const m=$(g[0]);if(m&&/^Fyll ut/.test(m.textContent)&&g[1].every(i=>$(i)&&$(i).value.trim())&&(g[0]!=="j_err"||$("j_led").querySelector("input:checked")))m.textContent=""});
