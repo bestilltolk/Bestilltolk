@@ -536,6 +536,10 @@ img{filter:brightness(.95)}
 <style>
 button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:0 0 10px}.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:2px;animation:ventfyll 7s cubic-bezier(.12,.6,.25,1) forwards}@keyframes ventfyll{to{width:94%}}
 .tok{display:none;text-align:center;background:#e8f6ee;border:1px solid #b9e0c8;color:#1f5a37;border-radius:12px;padding:18px 16px;margin:0 0 14px;animation:sideinn .35s ease both}.tok b{display:block;font-size:20px;margin-bottom:4px}.tok span{font-size:34px;display:block;margin-bottom:4px}
+.endrskille{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:var(--blue);font-weight:600;font-size:14px}.endrskille:before,.endrskille:after{content:"";flex:1;border-top:2px solid var(--blue);opacity:.5}
+.sekbar{display:none}
+@media(max-width:700px){section[id]{scroll-margin-top:56px}.sekbar{display:flex;position:sticky;top:0;z-index:30;gap:6px;overflow-x:auto;background:#fff;padding:9px 12px;border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(25,48,71,.08);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;scrollbar-width:none}.sekbar::-webkit-scrollbar{display:none}.sekbar.vis{transform:none;opacity:1;pointer-events:auto}.sekbar a{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--blue);font-size:14px;font-weight:600;text-decoration:none}.sekbar a.on{background:var(--blue);color:#fff}}
+@media(prefers-color-scheme:dark){.sekbar{background:#0f1c27}.sekbar a.on{color:#0f1c27}}
 </style>
 </head>
 <body>
@@ -546,6 +550,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
  <div class="logo" onclick="tilStart()" style="cursor:pointer" title="Til forsiden"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 8h64a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H44L22 98V82h-4A14 14 0 0 1 4 68V22A14 14 0 0 1 18 8z" fill="#174b70"/><g fill="#fff"><rect x="20" y="38" width="8" height="14" rx="4"/><rect x="33" y="26" width="8" height="38" rx="4"/><rect x="46" y="32" width="8" height="26" rx="4"/><rect x="59" y="22" width="8" height="46" rx="4" fill="#7fc0ea"/><rect x="72" y="36" width="8" height="18" rx="4"/></g></svg><span>Tolke<span class="e">ekspert</span></span></div>
  <button class="burger" aria-label="Meny" aria-expanded="false" onclick="var n=document.querySelector('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button><nav onclick="this.classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded',false)"><a href="#tjenester">Tjenester</a><a href="#om">Om oss</a><a href="#" onclick="visVilkar();return false">Vilkår</a><a href="#" onclick="openJobb();return false">Jobb som tolk</a><a href="#kontakt">Kontakt</a><a href="#" id="navlogin" onclick="openLogin();return false">Logg inn</a></nav>
 </header>
+<div class="sekbar" id="sekbar" role="navigation" aria-label="Seksjoner"><a href="#tjenester">Tjenester</a><a href="#slik">Slik fungerer det</a><a href="#hvem">Hvem vi hjelper</a><a href="#sprak">Språk</a><a href="#faq">Spørsmål</a><a href="#om">Om oss</a><a href="#kontakt">Kontakt</a></div>
 <div id="homebar" role="status"></div>
 <div class="hero">
  <h1>Vi tilbyr kun kvalifiserte tolker.</h1>
@@ -829,6 +834,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
      <div id="err" role="alert"></div>
      <div class="actions">
       <button class="back" id="backBtn" onclick="prev()">← Tilbake</button>
+      <button class="back" id="avbQ" style="display:none" onclick="visOrdre()">Avbryt</button>
       <button class="next" onclick="next()">Fortsett</button>
      </div>
     </div>
@@ -1323,7 +1329,7 @@ async function finn(){
  try{return await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"finn",id:vals.jobid,e:vals.jobmail})})).json()}
  catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}
 }
-const oppdragRader=()=>[["Oppdragsnummer","#"+vals.jobid],["Dato",fant.dato],["Klokkeslett",fant.kl],["Språk",fant.sprak],["Type",fant.metode]].map(x=>'<div class="row"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("");
+const oppdragRader=(ny)=>[["Oppdragsnummer","#"+vals.jobid],["Språk",fant.sprak],["Type",fant.metode],[ny?"Nåværende dato":"Dato",fant.dato],[ny?"Nåværende klokkeslett":"Klokkeslett",fant.kl]].map(x=>'<div class="row"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("");
 function summaryAvb(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
@@ -1341,10 +1347,10 @@ async function sendAvb(){
 }
 function summaryEndre(){
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
- s.innerHTML='<h2>Kontroller endringen</h2>'+oppdragRader()+
- '<div class="row"><b>Nytt tidspunkt</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date)+", "+shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
+ s.innerHTML='<h2>Kontroller endringen</h2>'+oppdragRader(true)+
+ '<div class="endrskille" aria-hidden="true"><span>↓ endres til</span></div><div class="row"><b>Nytt tidspunkt</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date)+", "+shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
  '<div class="note2">'+(fant.tatt?
- 'Vi sender forespørselen først til tolken som har oppdraget. Takker hun ja til nytt tidspunkt innen rimelig tid, flyttes oppdraget uten kostnad. Kan hun ikke, eller svarer hun ikke, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.'+(fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Kan ikke tolken ta nytt tidspunkt, faktureres det opprinnelige oppdraget for hele avtalt tid.</b>':"")
+ 'Vi sender forespørselen først til tolken som har oppdraget. Takker tolken ja til nytt tidspunkt innen rimelig tid, flyttes oppdraget uten kostnad. Kan ikke tolken, eller svarer tolken ikke, avbestilles oppdraget, og vi sender ny forespørsel til andre tolker på det nye tidspunktet. Inntil da gjelder det opprinnelige oppdraget.'+(fant.gebyr?'<br><b>Du endrer mindre enn 24 timer før oppdraget starter. Kan ikke tolken ta nytt tidspunkt, faktureres det opprinnelige oppdraget for hele avtalt tid.</b>':"")
  :'Ingen tolk har takket ja til oppdraget ennå. Vi sender ny forespørsel til tolkene på det nye tidspunktet, og det opprinnelige oppdraget avbestilles uten kostnad.')+'</div>'+
  '<div id="err2" style="color:var(--err);font-size:14px;min-height:22px" role="alert"></div>'+
  '<div class="actions"><button class="back" onclick="FRA_ORD?visOrdre():(window.__ut=true,location.reload())">Avbryt</button><button class="next" id="send" onclick="sendEndre()">Send endring</button></div>';
@@ -1354,7 +1360,7 @@ async function sendEndre(){
  try{const r=await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"endre",id:vals.jobid,e:vals.jobmail,date:vals.date,time:vals.time})})).json();
   if(!r.ok)throw new Error(r.melding||"");
   try{ORD_OK=false;hentOrdre()}catch(x){}
-  ferdig("Endringen er sendt",r.venter?"Forespørselen er sendt til tolken som har oppdraget. Takker hun ja, flyttes oppdraget uten kostnad, og du får en oppdatert oppdragsbekreftelse på e-post. Kan hun ikke ta det nye tidspunktet, avbestilles oppdraget og vi sender ny forespørsel til andre tolker. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
+  ferdig("Endringen er sendt",r.venter?"Forespørselen er sendt til tolken som har oppdraget. Takker tolken ja, flyttes oppdraget uten kostnad, og du får en oppdatert oppdragsbekreftelse på e-post. Kan ikke tolken ta det nye tidspunktet, avbestilles oppdraget og vi sender ny forespørsel til andre tolker. Inntil da gjelder det opprinnelige oppdraget.":"Endringen er registrert (#"+r.nyId+"). Du får en oppdragsbekreftelse på e-post når vi har funnet tolk.");
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
 function startSamme(data,id,e,t){
@@ -1703,6 +1709,7 @@ function render(){kontolinje();{const qb=$("qbox");if(qb&&FORRIGE_I!==i&&FORRIGE
  }
  if(q.note){const nn=document.createElement("div");nn.className="note2";nn.innerHTML=q.note;a.appendChild(nn)}
  if(first)first.focus();
+ {const x=$("avbQ");if(x)x.style.display=(FRA_ORD&&modus!=="bestill"&&modus!=="samme")?"":"none"}
  $("backBtn").style.visibility=L.slice(0,i).some(x=>!hoppNav(x))?"visible":"hidden";
  cards(false);
 }
@@ -1755,7 +1762,8 @@ function cards(done){
    s.appendChild(g)}
  });lastK=null;
 }
-function bad(msg){$("err").textContent=msg;const e=$("cur")||$("dd")||$("t1");if(e){e.classList.add("bad");e.focus()}}
+let SERVERERR=null;
+function bad(msg,sticky){SERVERERR=null;if(sticky){try{const q=act()[i];SERVERERR={k:q.k,snap:JSON.stringify(read(q).v)}}catch(x){}}$("err").textContent=msg;const e=$("cur")||$("dd")||$("t1");if(e){e.classList.add("bad");e.focus()}}
 function read(q){
  if(q.type==="flyt"){
   if(!vals.language)return{err:"Velg språk for å fortsette."};
@@ -1792,6 +1800,7 @@ function feilFor(q,R){const v=R.v;if(R.err)return R.err;
  if(q.r&&!v)return q.type==="choice"?"Velg et alternativ.":"Dette feltet må fylles ut.";
  if(q.type==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return "Skriv en gyldig e-postadresse.";
  if(q.type==="tel"&&v&&!gyldigTlf(v))return TLF_FEIL;
+ if(q.k==="jobid"&&v&&String(v).replace(/\D/g,"").length!==6)return "Oppdragsnummeret har 6 siffer.";
  if(q.k==="link"&&!/^https?:\/\/\S{6,}$/i.test(String(v||"").trim()))return "Lenken må starte med https://. Lim inn hele lenken.";
  if(q.k==="place"&&!/\b\d{4}\b/.test(v))return "Skriv adresse med postnummer, for eksempel Storgata 1 1601 Fredrikstad.";
  if(q.k==="orgnr"&&!gyldigOrg(v))return "Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
@@ -1808,6 +1817,7 @@ function liveTom(q){   // feltet er tomt eller ufullstendig: ingen feilmelding e
 function errVis(m){const e=$("err");e.textContent=m;BADID.forEach(id=>{const x=$(id);if(x)x.classList.toggle("bad",!!m)})}
 /* Feilmeldinger: vises når kunden trykker Fortsett, og forsvinner med en gang svaret er rettet. Ingen advarsler mens kunden fortsatt skriver. */
 function errSjekk(){const e=$("err");if(!e||!e.textContent||e.textContent==="Sjekker …")return;const q=act()[i];if(!q)return;let m;try{m=feilFor(q,read(q))}catch(x){return}
+ if(SERVERERR&&SERVERERR.k===q.k)return;   // «Fant ikke oppdraget» står til neste Fortsett, så ingen kan prøve seg frem til riktig nummer
  if(!m||liveTom(q))errVis("")}
 document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.id==="ok2")){const a=$("ok1"),b=$("ok2"),m=$("err2");if(a&&b&&m&&a.checked&&b.checked&&/krysse/.test(m.textContent))m.textContent=""}});
 /* Skjemaer (innlogging, konto, passord, kontakt, jobb): feilmeldingen kommer ved innsending og forsvinner med en gang feltet er rettet */
@@ -1819,25 +1829,28 @@ document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.i
  const gyldig=(r,el)=>{const v=r[0].indexOf("_p")>0||r[3]?el.value:el.value.trim();return !v||!r[2](v)};
  function sjekk(r){const el=$(r[0]),fe=$(r[1]);if(!el||!fe||!gyldig(r,el))return;el.classList.remove("bad");const m0=r[2]("\u0001x").slice(0,18);if(fe.textContent&&fe.textContent.indexOf(m0)===0)fe.textContent=""}
  R.forEach(r=>{const el=$(r[0]);if(!el)return;el.addEventListener("input",()=>{sjekk(r);const n=R.find(x=>x[0]===r[0]+"2");if(n&&$(n[0]).value)sjekk(n)})})})();
+(function(){const b=$("sekbar");if(!b)return;const L=[...b.querySelectorAll("a")],S=L.map(a=>document.querySelector(a.getAttribute("href")));let t=0;
+ function opp(){t=0;const y=window.scrollY,h=document.querySelector(".hero"),vis=y>(h?h.offsetHeight*.6:300);b.classList.toggle("vis",vis);let on=-1;S.forEach((s,k)=>{if(s&&s.offsetParent&&s.getBoundingClientRect().top<120)on=k});L.forEach((a,k)=>{a.classList.toggle("on",k===on);if(k===on&&vis){const l=a.offsetLeft-b.clientWidth/2+a.offsetWidth/2;if(Math.abs(b.scrollLeft-l)>40)b.scrollLeft=l}})}
+ addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(opp)},{passive:true});opp()})();
 window.__sendt=false;window.__ut=false;
 window.addEventListener("beforeunload",e=>{const b=$("booking");if(window.__sendt||window.__ut||!b||b.style.display!=="block")return;if(!Object.keys(vals||{}).length)return;e.preventDefault();e.returnValue=""});
 document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#qbox"))errSjekk()});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#qbox"))setTimeout(errSjekk,30)});
 async function next(){
- const q=act()[i],R=read(q);let v=R.v;
+ const q=act()[i],R=read(q);let v=R.v;SERVERERR=null;
  {const m=feilFor(q,R);if(m)return bad(m)}
  if(q.k==="jobid"){v=String(v).replace(/\D/g,"");if(v&&v.length!==6)return bad("Oppdragsnummeret har 6 siffer.")}
  if(v&&q.k==="orgnr")v=String(v).replace(/\D/g,"");if(v&&q.type==="tel")v=String(v).replace(/[\s().-]/g,"").replace(/^0047/,"+47");
  if(v){vals[q.k]=v;lastK=q.k}else delete vals[q.k];
  if(modus==="samme"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
   $("err").textContent="Sjekker …";const r=await api({a:"samme",id:vals.jobid,e:vals.jobmail});
-  if(!r.ok){cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
+  if(!r.ok){cards(false);return bad(r.melding||"Fant ikke oppdraget.",true)}
   $("err").textContent="";return startSamme(r.data,vals.jobid,vals.jobmail)}
  if(modus!=="bestill"&&modus!=="samme"&&(q.k==="jobmail"||(q.k==="jobid"&&vals.jobmail))){
   $("err").textContent="Sjekker …";
   const r=await finn();
-  if(!r.ok){cards(false);return bad(r.melding||"Fant ikke oppdraget.")}
+  if(!r.ok){cards(false);return bad(r.melding||"Fant ikke oppdraget.",true)}
   fant=r;$("err").textContent="";
  }
  const A=act();
