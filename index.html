@@ -537,7 +537,8 @@ img{filter:brightness(.95)}
 <style>
 button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:0 0 10px}.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:2px;animation:ventfyll 7s cubic-bezier(.12,.6,.25,1) forwards}@keyframes ventfyll{to{width:94%}}
 .tok{display:none;text-align:center;background:#e8f6ee;border:1px solid #b9e0c8;color:#1f5a37;border-radius:12px;padding:18px 16px;margin:0 0 14px;animation:sideinn .35s ease both}.tok b{display:block;font-size:20px;margin-bottom:4px}.tok span{font-size:34px;display:block;margin-bottom:4px}
-.bakgen{display:flex;gap:18px;margin:0 0 14px}.bakgen .lnk{padding:6px 0}
+.bakgen{display:flex;gap:10px;margin:0 0 16px;justify-content:flex-start}.auth .bakgen{justify-content:center;margin:0 0 16px}
+.auth button.lnk.bakk,button.lnk.bakk{width:auto;background:none;border:1.5px solid color-mix(in srgb,var(--blue) 45%,transparent);color:var(--blue);text-decoration:none;font-weight:600;font-size:14px;padding:7px 16px;border-radius:999px;margin:0;cursor:pointer}button.lnk.bakk:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
 .endrskille{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:var(--blue);font-weight:600;font-size:14px}.endrskille:before,.endrskille:after{content:"";flex:1;border-top:2px solid var(--blue);opacity:.5}
 .sekbar{display:none}
 @media(max-width:700px){section[id]{scroll-margin-top:56px}.sekbar{display:flex;position:sticky;top:0;z-index:30;gap:6px;overflow-x:auto;background:#fff;padding:9px 12px;border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(25,48,71,.08);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;scrollbar-width:none}.sekbar::-webkit-scrollbar{display:none}.sekbar.vis{transform:none;opacity:1;pointer-events:auto}.sekbar a{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--blue);font-size:14px;font-weight:600;text-decoration:none}.sekbar a.on{background:var(--blue);color:#fff}}
@@ -684,7 +685,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
    <div><button type="button" class="bmlnk" onclick="bmLegg(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>Finn oss raskt: legg oss i bokmerkene</button></div></div>
   <div class="kbox kfare"><h2>Slett konto</h2><p>Fjerner kontoen din og opplysningene vi har lagret på den.</p>
    <button class="slett" onclick="visSlett()">Slett konto</button></div>
-  <button class="lnk" onclick="kontoHjem()">Tilbake</button>
+  <button class="lnk bakold" onclick="kontoHjem()">Tilbake</button>
  </div></div>
 </div>
 
@@ -701,7 +702,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
   <p class="nb"><span class="ast">*</span> Viser bestillinger lagt inn med kontoens e-postadresse. Bestiller en kollega med en annen kontakt-e-post, vises den ikke her.</p>
   <div class="ferr" id="o_m" role="alert"></div>
   <div id="o_liste"></div>
-  <button class="lnk" onclick="visKonto()">Tilbake til Min konto</button>
+  <button class="lnk bakold" onclick="visKonto()">Tilbake til Min konto</button>
  </div>
 </div>
 
@@ -716,7 +717,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
    <label for="k_pn2">Gjenta nytt passord</label><input class="field" id="k_pn2" type="password" autocomplete="new-password">
    <div class="ferr" id="k_m2" role="alert"></div>
    <button class="guest" onclick="endrePw()">Lagre nytt passord</button></div>
-  <button class="lnk" onclick="visKonto()">Tilbake til Min konto</button>
+  <button class="lnk bakold" onclick="visKonto()">Tilbake til Min konto</button>
  </div></div>
 </div>
 <div id="slettside" style="display:none">
@@ -791,6 +792,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
    <button class="lnk" onclick="visA('a3')">Glemt passord?</button> <button class="lnk" onclick="visA('a0')">Tilbake</button>
   </div>
   <div id="a2" style="display:none">
+   <span class="bakgen" id="a2nav" style="display:none"><button type="button" class="lnk bakk" onclick="fraAuthTilbake()">← Tilbake</button><button type="button" class="lnk bakk" onclick="fraAuthTilbake()">Avbryt</button></span>
    <div id="r_fra" style="display:none">Opplysningene fra bestillingen din er fylt inn. Du trenger bare å velge et passord.</div>
    <h1>Opprett konto</h1>
    <p>Fyll inn én gang. Så slipper du det neste gang.</p>
@@ -805,8 +807,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
    <div class="ferr" id="e2" role="alert"></div>
    <button class="guest" id="r_b" onclick="opprett()">Opprett konto</button>
    <div id="r_k2" style="display:none"><label for="r_k">Kode fra e-posten</label><input class="field" id="r_k" inputmode="numeric" maxlength="6"><button class="guest" onclick="bekreft()" style="margin-top:10px">Bekreft og fortsett</button></div>
-   <button class="lnk" onclick="visA('a0')">Tilbake</button>
-   <button class="lnk" id="a2bak" style="display:none" onclick="fraAuthTilbake()">← Tilbake</button> <button class="lnk" id="a2avb" style="display:none" onclick="fraAuthTilbake()">Avbryt</button>
+   <button class="lnk" id="a2old" onclick="visA('a0')">Tilbake</button>
   </div>
   <div id="a3" style="display:none">
    <h1>Nytt passord</h1>
@@ -1034,7 +1035,7 @@ function kontoTilbud(v0,fra){const v=v0||vals||{};if(!(v.company&&v.orgnr&&/^[^\
  +'<div class="kn">Du kan slette kontoen når som helst. Vi lagrer bare firmaopplysninger, kontaktnavn, telefonnummer og referanse, ikke detaljer om selve oppdraget.</div></div>'}
 let BAKTAKK=null;
 function gjestKonto(){const g=GJEST;if(!g)return;BAKTAKK=$("sum")&&$("sum").style.display==="block"?{h:$("headlabel").textContent}:null;KFG=true;nullstillAuth();$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";$("headlabel").textContent="Opprett konto";visA("a2");
- $("r_f").value=g.firma;$("r_o").value=fmtOrg(g.org);$("r_e").value=g.epost;{const x=$("a2bak"),y=$("a2avb");if(x)x.style.display=BAKTAKK?"":"none";if(y)y.style.display=BAKTAKK?"":"none"}window.scrollTo(0,0);setTimeout(()=>{const p=$("r_p");if(p)p.focus()},50)}
+ $("r_f").value=g.firma;$("r_o").value=fmtOrg(g.org);$("r_e").value=g.epost;{const x=$("a2nav"),y=$("a2old");if(x)x.style.display=BAKTAKK?"flex":"none";if(y)y.style.display=BAKTAKK?"none":""}window.scrollTo(0,0);setTimeout(()=>{const p=$("r_p");if(p)p.focus()},50)}
 async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e=$("r_e").value.trim(),p=$("r_p").value;
  if(!f)return $("e2").textContent="Skriv firmanavn.";
  if(!gyldigOrg(o))return $("e2").textContent="Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
@@ -1058,7 +1059,7 @@ function kspFyll(id){const a=KSP_AKT[id];if(!a||!(konto&&SES))return;const e=doc
  e.innerHTML='<div class="kspp">'+avHtml(true)+'<div><b>'+esc(konto.firma)+'</b><small>'+esc(konto.epost)+'</small></div></div>'}
 function kspFak(){if($("kontoside").style.display!=="block")visKonto();const d=document.querySelector(".kdet");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}
 let NAV=[];
-function bakLinje(id){const e=$(id);if(!e||id==="booking"||id==="home")return;let b=e.querySelector(":scope>.bakgen");if(!b){b=document.createElement("div");b.className="bakgen";b.innerHTML='<button type="button" class="lnk" data-b="t">← Tilbake</button><button type="button" class="lnk" data-b="a">Avbryt</button>';b.querySelector('[data-b="t"]').onclick=()=>gaTilbake();b.querySelector('[data-b="a"]').onclick=()=>avbrytNav();e.insertBefore(b,e.firstChild)}b.style.display=NAV.length>1?"":"none"}
+function bakLinje(id){const e=$(id);if(!e||id==="booking"||id==="home")return;let b=e.querySelector(":scope>.bakgen");if(!b){b=document.createElement("div");b.className="bakgen";b.innerHTML='<button type="button" class="lnk bakk" data-b="t">← Tilbake</button><button type="button" class="lnk bakk" data-b="a">Avbryt</button>';b.querySelector('[data-b="t"]').onclick=()=>gaTilbake();b.querySelector('[data-b="a"]').onclick=()=>avbrytNav();e.insertBefore(b,e.firstChild)}b.style.display=NAV.length>1?"flex":"none";e.querySelectorAll(".bakold").forEach(x=>x.style.display=NAV.length>1?"none":"")}
 function visNav(p){SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(p).style.display="block";const kl=$("kontolinje");if(kl&&p==="booking")kl.style.display="";window.scrollTo(0,0)}
 function gaTilbake(){if(NAV.length<2)return;NAV.pop();visNav(NAV[NAV.length-1])}
 function avbrytNav(){if(NAV.length<2)return;const o=NAV[0];NAV=[o];visNav(o)}
@@ -1433,7 +1434,7 @@ function oppdaterHome(){selvTekst();const h=$("homebar"),n=$("navlogin");if(kont
 function openLogin(){openFlow("bestill");visA("a1")}
 function tilForside(){const paagaar=Object.keys(vals||{}).length&&$("wizard").style.display!=="none"&&!document.querySelector("#sum .done");if(paagaar&&!confirm("Du mister det du har fylt ut hvis du går til forsiden nå. Fortsette?"))return;tilStart()}
 function bnavOppdater(){const b=$("bnLogg");if(b)b.style.display=konto&&SES?"none":""}
-function fraAuthTilbake(){if(!BAKTAKK)return;$("auth").style.display="none";$("wizard").style.display="block";$("headlabel").textContent=BAKTAKK.h;KFG=false;BAKTAKK=null;window.scrollTo(0,0)}
+function fraAuthTilbake(){if(!BAKTAKK)return;$("auth").style.display="none";$("wizard").style.display="block";$("headlabel").textContent=BAKTAKK.h;KFG=false;BAKTAKK=null;{const y=$("a2old");if(y)y.style.display=""}window.scrollTo(0,0)}
 function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
 
