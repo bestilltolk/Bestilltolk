@@ -537,6 +537,7 @@ img{filter:brightness(.95)}
 <style>
 button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e8ee;overflow:hidden;margin:0 0 10px}.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:2px;animation:ventfyll 7s cubic-bezier(.12,.6,.25,1) forwards}@keyframes ventfyll{to{width:94%}}
 .tok{display:none;text-align:center;background:#e8f6ee;border:1px solid #b9e0c8;color:#1f5a37;border-radius:12px;padding:18px 16px;margin:0 0 14px;animation:sideinn .35s ease both}.tok b{display:block;font-size:20px;margin-bottom:4px}.tok span{font-size:34px;display:block;margin-bottom:4px}
+.bakgen{display:flex;gap:18px;margin:0 0 14px}.bakgen .lnk{padding:6px 0}
 .endrskille{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:var(--blue);font-weight:600;font-size:14px}.endrskille:before,.endrskille:after{content:"";flex:1;border-top:2px solid var(--blue);opacity:.5}
 .sekbar{display:none}
 @media(max-width:700px){section[id]{scroll-margin-top:56px}.sekbar{display:flex;position:sticky;top:0;z-index:30;gap:6px;overflow-x:auto;background:#fff;padding:9px 12px;border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(25,48,71,.08);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s;scrollbar-width:none}.sekbar::-webkit-scrollbar{display:none}.sekbar.vis{transform:none;opacity:1;pointer-events:auto}.sekbar a{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--soft);color:var(--blue);font-size:14px;font-weight:600;text-decoration:none}.sekbar a.on{background:var(--blue);color:#fff}}
@@ -805,6 +806,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
    <button class="guest" id="r_b" onclick="opprett()">Opprett konto</button>
    <div id="r_k2" style="display:none"><label for="r_k">Kode fra e-posten</label><input class="field" id="r_k" inputmode="numeric" maxlength="6"><button class="guest" onclick="bekreft()" style="margin-top:10px">Bekreft og fortsett</button></div>
    <button class="lnk" onclick="visA('a0')">Tilbake</button>
+   <button class="lnk" id="a2bak" style="display:none" onclick="fraAuthTilbake()">← Tilbake</button> <button class="lnk" id="a2avb" style="display:none" onclick="fraAuthTilbake()">Avbryt</button>
   </div>
   <div id="a3" style="display:none">
    <h1>Nytt passord</h1>
@@ -966,7 +968,7 @@ const QE=QA.concat([
  Object.assign({},Q.find(q=>q.k==="date"),{l:"Ny dato",t:"Ny dato",h:"Trykk på en av datoene under, eller skriv dag, måned og år i feltene."}),
  Object.assign({},Q.find(q=>q.k==="time"),{l:"Nytt tidspunkt",t:"Nytt tidspunkt",h:"Trykk på starttid og hvor lenge oppdraget varer, eller skriv klokkeslettene selv, for eksempel 11:23 og 12:45."})
 ]);
-let FLOW0=0;function openFlow(m){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";ordTilb(false);FLOW0=performance.now();nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;SIDER.forEach(x=>{if(x!=="booking"){const e=$(x);if(e)e.style.display="none"}});$("booking").style.display="block";window.scrollTo(0,0);
+let FLOW0=0;function openFlow(m){NAV=[];const kl0=$("kontolinje");if(kl0)kl0.style.display="none";ordTilb(false);FLOW0=performance.now();nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;SIDER.forEach(x=>{if(x!=="booking"){const e=$(x);if(e)e.style.display="none"}});$("booking").style.display="block";window.scrollTo(0,0);
  samme=null;$("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":m==="samme"?"Bestill samme tolk igjen":"Avbestill et oppdrag";
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
@@ -1030,8 +1032,9 @@ function kontoTilbud(v0,fra){const v=v0||vals||{};if(!(v.company&&v.orgnr&&/^[^\
  +'<li>'+I('<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/>')+'Opplysningene fylles ut for deg neste gang</li>'
  +'</ul><button class="kb1" onclick="gjestKonto()">Opprett konto og følg bestillingen</button>'
  +'<div class="kn">Du kan slette kontoen når som helst. Vi lagrer bare firmaopplysninger, kontaktnavn, telefonnummer og referanse, ikke detaljer om selve oppdraget.</div></div>'}
-function gjestKonto(){const g=GJEST;if(!g)return;KFG=true;nullstillAuth();$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";$("headlabel").textContent="Opprett konto";visA("a2");
- $("r_f").value=g.firma;$("r_o").value=fmtOrg(g.org);$("r_e").value=g.epost;window.scrollTo(0,0);setTimeout(()=>{const p=$("r_p");if(p)p.focus()},50)}
+let BAKTAKK=null;
+function gjestKonto(){const g=GJEST;if(!g)return;BAKTAKK=$("sum")&&$("sum").style.display==="block"?{h:$("headlabel").textContent}:null;KFG=true;nullstillAuth();$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";$("headlabel").textContent="Opprett konto";visA("a2");
+ $("r_f").value=g.firma;$("r_o").value=fmtOrg(g.org);$("r_e").value=g.epost;{const x=$("a2bak"),y=$("a2avb");if(x)x.style.display=BAKTAKK?"":"none";if(y)y.style.display=BAKTAKK?"":"none"}window.scrollTo(0,0);setTimeout(()=>{const p=$("r_p");if(p)p.focus()},50)}
 async function opprett(){const f=$("r_f").value.trim(),o=$("r_o").value.trim(),e=$("r_e").value.trim(),p=$("r_p").value;
  if(!f)return $("e2").textContent="Skriv firmanavn.";
  if(!gyldigOrg(o))return $("e2").textContent="Sjekk organisasjonsnummeret. Det skal ha 9 siffer.";
@@ -1054,7 +1057,12 @@ const KSP_AKT={kontoside:"konto",pwside:"pw",slettside:"slett"};
 function kspFyll(id){const a=KSP_AKT[id];if(!a||!(konto&&SES))return;const e=document.querySelector("#"+id+" .ksp");if(!e)return;const b=(k,t,f,c)=>'<button class="'+(a===k?"on ":"")+(c||"")+'" onclick="'+f+'"><i></i>'+t+'</button>';
  e.innerHTML='<div class="kspp">'+avHtml(true)+'<div><b>'+esc(konto.firma)+'</b><small>'+esc(konto.epost)+'</small></div></div>'}
 function kspFak(){if($("kontoside").style.display!=="block")visKonto();const d=document.querySelector(".kdet");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}
-function visSide(id){const kl0=$("kontolinje");if(kl0)kl0.style.display="none";const hl=$("hentLast");if(hl)hl.style.display="none";ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";sideInn($(id));kbarFyll(id);kspFyll(id);window.scrollTo(0,0);kbarTittel()}
+let NAV=[];
+function bakLinje(id){const e=$(id);if(!e||id==="booking"||id==="home")return;let b=e.querySelector(":scope>.bakgen");if(!b){b=document.createElement("div");b.className="bakgen";b.innerHTML='<button type="button" class="lnk" data-b="t">← Tilbake</button><button type="button" class="lnk" data-b="a">Avbryt</button>';b.querySelector('[data-b="t"]').onclick=()=>gaTilbake();b.querySelector('[data-b="a"]').onclick=()=>avbrytNav();e.insertBefore(b,e.firstChild)}b.style.display=NAV.length>1?"":"none"}
+function visNav(p){SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(p).style.display="block";const kl=$("kontolinje");if(kl&&p==="booking")kl.style.display="";window.scrollTo(0,0)}
+function gaTilbake(){if(NAV.length<2)return;NAV.pop();visNav(NAV[NAV.length-1])}
+function avbrytNav(){if(NAV.length<2)return;const o=NAV[0];NAV=[o];visNav(o)}
+function visSide(id){{const cur=SIDER.find(x=>x!==id&&$(x)&&$(x).style.display==="block");if(cur&&cur!=="home"){if(NAV[NAV.length-1]!==cur&&NAV.indexOf(cur)<0)NAV=[cur];const k=NAV.indexOf(id);if(k>=0)NAV=NAV.slice(0,k+1);else NAV.push(id)}else if(!cur&&NAV.length){const k=NAV.indexOf(id);if(k>=0)NAV=NAV.slice(0,k+1)}else NAV=[id]}bakLinje(id);const kl0=$("kontolinje");if(kl0)kl0.style.display="none";const hl=$("hentLast");if(hl)hl.style.display="none";ordTilb(false);nullstillAuth();SIDER.forEach(x=>{const e=$(x);if(e)e.style.display="none"});$(id).style.display="block";sideInn($(id));kbarFyll(id);kspFyll(id);window.scrollTo(0,0);kbarTittel()}
 function sideInn(e){if(!e||matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.classList.remove("sideinn");void e.offsetWidth;e.classList.add("sideinn")}
 /* Frostet statuslinje: skygge når man blar, og sidens tittel glir inn i linjen når overskriften er ute av syne */
 function kbarTittel(){document.querySelectorAll(".kbar").forEach(k=>{const side=k.closest("[id]");if(!side||side.style.display==="none")return;const h=side.querySelector("h1");const y=window.scrollY>4;k.classList.toggle("skygge",y);
@@ -1324,7 +1332,7 @@ async function sendTb(){const t=$("tb_t").value.trim();if(!t)return;
  else{b.disabled=false;b.textContent="Send tilbakemelding";$("tb_e").textContent=(r&&r.melding)||"Noe gikk galt. Prøv igjen."}}
 function ferdig(t,x,k){$("qbox").style.display="none";const s=$("sum");s.style.display="block";
  s.innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>'+esc(t)+'</h2><p class="hint">'+esc(x)+'</p>'+(konto&&SES?folgBoks():'<div id="ftKonto"></div>')+bmKort()+tbBoks(k||"Endring")+(konto&&SES?'':ordTilbKnapp())+'<button class="'+(konto&&SES?'outline':'primary')+'" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
- if(!(konto&&SES)&&vals&&vals.jobid&&vals.jobmail)api({a:"samme",id:vals.jobid,e:vals.jobmail}).then(r=>{const b=$("ftKonto");if(b&&r&&r.ok&&r.data)b.innerHTML=kontoTilbud(Object.assign({},r.data,{email:r.data.email||vals.jobmail}),true)}).catch(()=>{});
+ if(!(konto&&SES)&&GJESTD){const b=$("ftKonto");if(b)b.innerHTML=kontoTilbud(GJESTD,true)}else if(!(konto&&SES)&&vals&&vals.jobid&&vals.jobmail)api({a:"samme",id:vals.jobid,e:vals.jobmail}).then(r=>{const b=$("ftKonto");if(b&&r&&r.ok&&r.data)b.innerHTML=kontoTilbud(Object.assign({},r.data,{email:r.data.email||vals.jobmail}),true)}).catch(()=>{});
  document.querySelector(".layout").style.display="block";$("stack").style.display="none";window.scrollTo(0,0)}
 async function finn(){
  if(!SUBMIT_URL.includes("script.google.com"))return{ok:false,melding:"Tjenesten er ikke koblet til ennå."};
@@ -1332,7 +1340,7 @@ async function finn(){
  catch(e){return{ok:false,melding:"Noe gikk galt. Prøv igjen."}}
 }
 const oppdragRader=(ny)=>[["Oppdragsnummer","#"+vals.jobid],["Språk",fant.sprak],["Type",fant.metode],[ny?"Nåværende dato":"Dato",fant.dato],[ny?"Nåværende klokkeslett":"Klokkeslett",fant.kl]].map(x=>'<div class="row"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("");
-function summaryAvb(){
+function summaryAvb(){forhent();
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Er du sikker på at du vil avbestille?</h2>'+oppdragRader()+
  '<div class="note2"><b>'+(fant.gebyr?"Du avbestiller mindre enn 24 timer før oppdragets start, og en tolk har takket ja. Du faktureres derfor for hele oppdraget.":fant.kort?"Ingen tolk har takket ja til oppdraget ennå. Avbestillingen er derfor kostnadsfri.":"Du avbestiller mer enn 24 timer før oppdragets start. Avbestillingen er derfor kostnadsfri.")+'</b></div>'+
@@ -1347,7 +1355,11 @@ async function sendAvb(){
   ferdig("Oppdraget er avbestilt","Du får en avbestillingsbekreftelse på e-post."+(r.gebyr?" Siden avbestillingen skjedde mindre enn 24 timer før starttidspunktet, faktureres du for hele oppdraget.":""),"Avbestilling");
  }catch(e){stoppFremdrift(fd,false);b.disabled=false;b.textContent="Bekreft avbestilling";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
-function summaryEndre(){
+let GJESTD=null,GJESTP=false;
+function forhent(){if(konto&&SES||GJESTP||!vals||!vals.jobid||!vals.jobmail)return;GJESTP=true;api({a:"samme",id:vals.jobid,e:vals.jobmail}).then(r=>{if(r&&r.ok&&r.data)GJESTD=Object.assign({},r.data,{email:r.data.email||vals.jobmail})}).catch(()=>{GJESTP=false})}
+function summaryEndre(){forhent();
+ {const A=fant||{},iso=vals.date,nyD=shown(Q.find(q=>q.k==="date"),iso),nyK=String(vals.time||"").replace("-","–").replace("–","–");const gK=String(A.kl||"").replace("-","–");
+  if(A.dato===nyD&&gK&&nyK.replace(/\s/g,"")===gK.replace(/\s/g,"")){i=act().findIndex(q=>q.k==="time");render();bad("Du har valgt samme dato og klokkeslett som opprinnelig bestilt. Velg et annet klokkeslett, eller gå tilbake og velg en annen dato.",true);return}}
  $("qbox").style.display="none";const s=$("sum");s.style.display="block";cards(true);
  s.innerHTML='<h2>Kontroller endringen</h2>'+oppdragRader(true)+
  '<div class="endrskille" aria-hidden="true"><span>↓ endres til</span></div><div class="row"><b>Ny dato</b><span>'+esc(shown(Q.find(q=>q.k==="date"),vals.date))+'</span></div><div class="row"><b>Nytt klokkeslett</b><span>'+esc(shown(Q.find(q=>q.k==="time"),vals.time))+'</span></div>'+
@@ -1421,6 +1433,7 @@ function oppdaterHome(){selvTekst();const h=$("homebar"),n=$("navlogin");if(kont
 function openLogin(){openFlow("bestill");visA("a1")}
 function tilForside(){const paagaar=Object.keys(vals||{}).length&&$("wizard").style.display!=="none"&&!document.querySelector("#sum .done");if(paagaar&&!confirm("Du mister det du har fylt ut hvis du går til forsiden nå. Fortsette?"))return;tilStart()}
 function bnavOppdater(){const b=$("bnLogg");if(b)b.style.display=konto&&SES?"none":""}
+function fraAuthTilbake(){if(!BAKTAKK)return;$("auth").style.display="none";$("wizard").style.display="block";$("headlabel").textContent=BAKTAKK.h;KFG=false;BAKTAKK=null;window.scrollTo(0,0)}
 function tilInnlogging(){if(Object.keys(vals).length&&!confirm("Du mister det du har fylt ut hvis du logger inn nå. Fortsette?"))return;$("kontolinje").style.display="none";$("wizard").style.display="none";$("auth").style.display="block";visA("a0")}
 
 
