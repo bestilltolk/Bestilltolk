@@ -159,6 +159,10 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .auth label.consent{display:flex;color:#46586a;font-size:14px;margin:12px 0 0}
 .auth label.consent span{text-align:left}
 .auth textarea.field{min-height:90px}
+.jsn{display:grid;grid-template-columns:1fr 128px 44px;gap:8px;align-items:center;margin:6px 0}.jsn .field{margin:0;padding:17px 8px 17px 12px;font-size:16px;min-width:0}
+.jsn button.jx{width:44px;height:44px;margin:0;padding:0;font-size:22px;line-height:1;border:1px solid #cfd8e0;background:#fff;color:var(--mut);border-radius:8px;cursor:pointer}
+.auth button.jadd{width:100%;margin:6px 0;padding:13px;border:1px dashed var(--blue);background:none;color:var(--blue);font-weight:600;border-radius:8px;cursor:pointer}.auth button.jadd.av{opacity:.45;cursor:not-allowed}
+@media(max-width:420px){.jsn{grid-template-columns:1fr 112px 40px;gap:6px}.jsn button.jx{width:40px}}
 .auth .hintj{display:block;font-size:12px;color:#5f6f80;margin-top:2px}
 .kf{max-width:520px;margin:22px auto 0;text-align:left}
 .kf label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
@@ -694,11 +698,11 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
   <h1 style="font-size:28px">Er du interessert i å jobbe som tolk hos Tolkeekspert?</h1>
   <p>Så hyggelig at du er interessert i å jobbe som tolk hos Tolkeekspert! Fyll ut skjemaet, så tar vi kontakt med deg hvis vi får behov for en ny tolk i språket ditt. Du forplikter deg ikke til noe.</p>
   <label for="j_id">Tolke-ID i NTR *<span class="hintj">Du finner den i Nasjonalt tolkeregister.</span></label><input class="field" id="j_id" autocomplete="off" maxlength="15">
-  <label for="j_ntr">NTR-kategori *</label>
-  <select class="field" id="j_ntr"><option value="">Velg</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
   <label for="j_n">Navn *</label><input class="field" id="j_n" autocomplete="name" maxlength="80">
   <label for="j_e">E-post *</label><input class="field" id="j_e" type="email" autocomplete="email" maxlength="120">
-  <label for="j_s">Hvilket språk tolker du? *<span class="hintj">Språket du tolker til og fra norsk. Velg ett språk fra listen.</span></label><select class="field" id="j_s"><option value="">Velg språk fra listen …</option></select>
+  <label>Hvilke språk tolker du, og hvilken NTR-kategori har du i hvert språk? *<span class="hintj">Språkene du tolker til og fra norsk. Du kan legge til opptil 4 språk. Kategorien står i Nasjonalt tolkeregister.</span></label>
+  <div id="j_sn"></div>
+  <button type="button" class="jadd" id="j_add">+ Legg til språk</button>
   <label>Når kan du ta oppdrag? *</label>
   <div id="j_led"></div>
   <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
@@ -906,7 +910,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
 
 <script>
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec";
-const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk","Persisk","Kurdisk","Annet"];
+const LANGS=["Arabisk","Engelsk","Somali","Tigrinja","Polsk","Ukrainsk","Tyrkisk","Persisk","Kurdisk","Russisk","Annet"];
 // Samme lister som i Apps Script (DIALEKTER, FAGFELT). Endrer du en, må du endre den andre.
 const DIAL={Arabisk:[["Syrisk","Syria, Libanon, Palestina"],["Sudansk","Sudan"],["Marokkansk","Marokko, Algerie, Tunisia"]],Somali:[["Maxaatiri","Standard somali"],["Maay","Af-Maay, sør i Somalia"]],Persisk:[["Dari","Afghansk persisk"],["Farsi","Iransk persisk"]],Kurdisk:[["Sorani","Irak og Iran"],["Kurmanji","Tyrkia og Syria"]]};
 const FAG=["Medisin og helse","Psykisk helse","Tannhelse","Juridisk og rettsvesen","Barnevern","Skole og undervisning","NAV og sosial","Asyl og utlendingsforvaltning"];
@@ -1465,13 +1469,26 @@ function jTegn(){$("j_chips").innerHTML=jSprak.map((x,i)=>'<span class="chip">'+
 const LEDIG=["Hverdager dagtid","Hverdager kveld (17–22)","Natt (22–06)","Helg","Helligdager"];
 let jobbStart=0;
 function openJobb(){nullstillAuth();$("home").style.display="none";$("jobb").style.display="block";$("j_skjema").style.display="block";$("j_takk").style.display="none";jobbStart=Date.now();window.scrollTo(0,0);
- if($("j_s").options.length<2){ALLE_SPRAK.forEach(x=>{const o=document.createElement("option");o.textContent=x;$("j_s").appendChild(o)});}
+ if(!$("j_sn").children.length)jRad();
  if(!$("j_led").children.length)$("j_led").innerHTML=LEDIG.map(x=>'<label class="consent" style="margin:6px 0"><input type="checkbox" value="'+esc(x)+'"><span>'+esc(x)+'</span></label>').join("")}
+/* Språk og NTR-kategori per språk (opptil 4). Legg-til-knappen deaktiveres ikke (da ville den fått fremdriftsstripe), den dempes bare. */
+const J_MAKS=4;
+function jOpp(){const rs=[...$("j_sn").children];rs.forEach(r=>{r.querySelector("button").style.visibility=rs.length>1?"visible":"hidden"});
+ const valgt=rs.map(r=>r.querySelector("select").value).filter(Boolean);
+ rs.forEach(r=>{const s=r.querySelector("select");[...s.options].forEach(o=>{o.disabled=!!o.value&&o.value!==s.value&&valgt.includes(o.value)})});
+ const a=$("j_add");a.classList.toggle("av",rs.length>=J_MAKS);a.setAttribute("aria-disabled",rs.length>=J_MAKS?"true":"false");a.textContent=rs.length>=J_MAKS?"Maks "+J_MAKS+" språk":"+ Legg til språk"}
+function jRad(){if($("j_sn").children.length>=J_MAKS)return;const d=document.createElement("div");d.className="jsn";
+ d.innerHTML='<select class="field" aria-label="Språk"><option value="">Velg språk …</option>'+ALLE_SPRAK.map(x=>"<option>"+esc(x)+"</option>").join("")+'</select><select class="field" aria-label="NTR-kategori"><option value="">Kategori</option>'+["A","B","C","D","E"].map(x=>"<option>"+x+"</option>").join("")+'</select><button type="button" class="jx" aria-label="Fjern språk">&times;</button>';
+ d.querySelector("button").onclick=()=>{if($("j_sn").children.length>1){d.remove();jOpp()}};
+ d.querySelectorAll("select").forEach(x=>x.onchange=jOpp);$("j_sn").appendChild(d);jOpp()}
+$("j_add").onclick=jRad;
+function jVerdi(){let delvis=false;const l=[...$("j_sn").children].map(r=>{const s=r.querySelectorAll("select"),a=s[0].value,k=s[1].value;if(a&&k)return a+"="+k;if(a||k)delvis=true;return ""}).filter(Boolean);return{sn:l.join(", "),delvis}}
 function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
 async function sendJobb(){
- const g=id=>$(id).value.trim(),v={id:g("j_id"),ntr:g("j_ntr"),n:g("j_n"),e:g("j_e"),s:g("j_s"),kom:g("j_k"),ok:$("j_ok").checked,
+ const g=id=>$(id).value.trim(),jv=jVerdi(),v={id:g("j_id"),sn:jv.sn,n:g("j_n"),e:g("j_e"),kom:g("j_k"),ok:$("j_ok").checked,
   led:[...$("j_led").querySelectorAll("input:checked")].map(x=>x.value).join(", ")},err=t=>{$("j_err").textContent=t};
- if(!v.id||!v.ntr||!v.n||!v.e||!v.s||!v.led)return err("Fyll ut alle felt med stjerne.");
+ if(jv.delvis)return err("Velg både språk og NTR-kategori på hver rad.");
+ if(!v.id||!v.sn||!v.n||!v.e||!v.led)return err("Fyll ut alle felt med stjerne.");
  if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
  if(!v.ok)return err("Du må godta at vi lagrer opplysningene.");
@@ -1936,8 +1953,8 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||e.shi
  const b=[...c.querySelectorAll("button.guest,button.primary,button.sek")].filter(x=>x.offsetParent&&!x.disabled&&x.getAttribute("onclick")&&!/visA|Tilbake/.test(x.getAttribute("onclick")+x.textContent));
  if(!b.length)return;e.preventDefault();b[b.length-1].click()});
 /* «Fyll ut alle felt»: forsvinner med en gang alle obligatoriske felt er fylt ut */
-(function(){const G=[["k_err",["k_n","k_e","k_t","k_m"]],["j_err",["j_id","j_ntr","j_n","j_e","j_s"]]];
- const sjekk=()=>G.forEach(g=>{const m=$(g[0]);if(m&&/^Fyll ut/.test(m.textContent)&&g[1].every(i=>$(i)&&$(i).value.trim())&&(g[0]!=="j_err"||$("j_led").querySelector("input:checked")))m.textContent=""});
+(function(){const G=[["k_err",["k_n","k_e","k_t","k_m"]],["j_err",["j_id","j_n","j_e"]]];
+ const sjekk=()=>G.forEach(g=>{const m=$(g[0]);if(m&&/^Fyll ut/.test(m.textContent)&&g[1].every(i=>$(i)&&$(i).value.trim())&&(g[0]!=="j_err"||($("j_led").querySelector("input:checked")&&jVerdi().sn)))m.textContent=""});
  document.addEventListener("input",sjekk);document.addEventListener("change",sjekk)})();
 window.__sendt=false;window.__ut=false;
 window.addEventListener("beforeunload",e=>{const b=$("booking");if(window.__sendt||window.__ut||!b||b.style.display!=="block")return;if(!Object.keys(vals||{}).length)return;e.preventDefault();e.returnValue=""});
