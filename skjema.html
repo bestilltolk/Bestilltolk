@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tolkeekspert</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;color:#193047;margin:0;padding:48px 20px;text-align:center}img{width:200px;max-width:70%;height:auto}p{font-size:16px;line-height:1.5}a{color:#174b70}</style>
+</head>
+<body>
+<p><img src="/logo.png" alt="Tolkeekspert" onerror="this.style.display='none'"></p>
+<p>Åpner skjemaet …</p>
+<p id="fb" style="display:none">Åpner det seg ikke? <a id="l" href="#">Trykk her.</a></p>
+<script>
+(function () {
+  var W = "https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec";
+  var u = W + (location.search || "");
+  document.getElementById("l").href = u;
+  setTimeout(function () { document.getElementById("fb").style.display = "block"; }, 2500);
+  location.replace(u);
+})();
+</script>
+<noscript><p><a href="https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec">Åpne skjemaet</a></p></noscript>
+</body>
+</html>
