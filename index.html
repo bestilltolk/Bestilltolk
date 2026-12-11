@@ -2056,6 +2056,7 @@ async function send(){
  }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
 }
 if(location.hash==="#test"||new URLSearchParams(location.search).has("test"))visTest();
+if(location.hash==="#jobb")openJobb();   // direkte lenke: tolkeekspert.no/#jobb åpner søknadsskjemaet for tolker
 (async()=>{const sp=new URLSearchParams(location.search),id=sp.get("samme"),e=sp.get("e");if(!id||!e)return;
  modus="samme";$("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
  $("auth").style.display="block";$("wizard").style.display="none";visA("a9");$("a9").innerHTML="<h1>Henter oppdraget …</h1>";
