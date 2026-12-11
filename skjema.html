@@ -5,21 +5,78 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Tolkeekspert</title>
-<style>body{font-family:Arial,Helvetica,sans-serif;color:#193047;margin:0;padding:48px 20px;text-align:center}img{width:200px;max-width:70%;height:auto}p{font-size:16px;line-height:1.5}a{color:#174b70}</style>
+<style id="ls_stil">body{font-family:Arial,Helvetica,sans-serif;color:#193047;margin:0;padding:48px 20px;text-align:center}img{width:200px;max-width:70%;height:auto}p{font-size:16px;line-height:1.5}a{color:#174b70}.kn{display:inline-block;margin-top:6px;padding:13px 22px;background:#174b70;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}</style>
 </head>
 <body>
+<div id="ls_boks">
 <p><img src="/logo.png" alt="Tolkeekspert" onerror="this.style.display='none'"></p>
-<p>Åpner skjemaet …</p>
-<p id="fb" style="display:none">Åpner det seg ikke? <a id="l" href="#">Trykk her.</a></p>
+<p id="ls_t">Åpner skjemaet …</p>
+<p id="ls_fb" style="display:none">Tar det lang tid? <a id="ls_l" href="#">Åpne skjemaet her.</a></p>
+</div>
+<noscript><p><a href="https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec">Åpne skjemaet</a></p></noscript>
 <script>
+/* Skjema 1 og 2 for tolker. Siden henter skjemaet fra skriptet i bakgrunnen (uten Google-innlogging) og viser det her.
+   Feiler det, vises en lenke til den vanlige Google-siden som reserve. */
 (function () {
   var W = "https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec";
-  var u = W + (location.search || "");
-  document.getElementById("l").href = u;
-  setTimeout(function () { document.getElementById("fb").style.display = "block"; }, 2500);
-  location.replace(u);
+  var q = new URLSearchParams(location.search), b = q.get("a"), e = q.get("e") || "", t = q.get("t") || "";
+  var gammel = W + (location.search || "");
+  if (b !== "tolk1" && b !== "tolk2") { location.replace(gammel); return; }   // alt annet åpnes som før
+  document.getElementById("ls_l").href = gammel;
+  var treg = setTimeout(function () { document.getElementById("ls_fb").style.display = "block"; }, 7000);
+
+  /* Erstatter google.script.run slik at skjemakoden er den samme som på Google-siden. */
+  function kall(fn, arg, ok, fail) {
+    var f;
+    try { f = fetch(W, { method: "POST", keepalive: true, body: JSON.stringify({ a: "tolkrpc", fn: fn, arg: arg }) }); }
+    catch (x) { if (fail) fail(x); return; }
+    f.then(function (r) { return r.json(); }).then(
+      function (x) { if (ok) { try { ok(x); } catch (z) { if (window.console) console.error(z); } } },
+      function (x) { if (fail) fail(x); });
+  }
+  function lag(ok, fail) {
+    return new Proxy({}, { get: function (o, fn) {
+      if (fn === "withSuccessHandler") return function (f) { return lag(f, fail); };
+      if (fn === "withFailureHandler") return function (f) { return lag(ok, f); };
+      return function (arg) { kall(String(fn), arg, ok, fail); };
+    } });
+  }
+  window.google = { script: { run: lag(null, null) } };
+
+  function visFeil(melding, reserve) {
+    clearTimeout(treg);
+    document.getElementById("ls_t").textContent = melding;
+    document.getElementById("ls_fb").style.display = "none";
+    if (reserve) {
+      var p = document.createElement("p"); p.innerHTML = '<a class="kn" href="' + gammel.replace(/"/g, "&quot;") + '">Åpne skjemaet på den vanlige måten</a>';
+      document.getElementById("ls_boks").appendChild(p);
+    }
+  }
+  function vis(res) {
+    clearTimeout(treg);
+    var d = new DOMParser().parseFromString(res.html, "text/html");
+    document.title = res.tittel || "Tolkeekspert";
+    var ls = document.getElementById("ls_stil"); if (ls) ls.remove();
+    var bx = document.getElementById("ls_boks"); if (bx) bx.remove();
+    [].forEach.call(d.querySelectorAll("style"), function (s) { var n = document.createElement("style"); n.textContent = s.textContent; document.head.appendChild(n); });
+    [].forEach.call(d.body.childNodes, function (n) {
+      if (n.nodeName === "STYLE") return;
+      if (n.nodeName === "SCRIPT") { var sc = document.createElement("script"); sc.text = n.textContent; document.body.appendChild(sc); }
+      else document.body.appendChild(document.importNode(n, true));
+    });
+    var app = document.getElementById("app");
+    if (!app || !app.children.length) { document.body.innerHTML = '<div style="font-family:Arial,sans-serif;text-align:center;padding:48px 20px"><p>Skjemaet kunne ikke vises her.</p><p><a href="' + gammel.replace(/"/g, "&quot;") + '">Åpne det på den vanlige måten</a></p></div>'; }
+  }
+
+  var ctl = (typeof AbortController === "function") ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+  var url = W + "?a=tolkpakke&b=" + b + "&e=" + encodeURIComponent(e) + "&t=" + encodeURIComponent(t) + "&_=" + Date.now();
+  fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (res) {
+    clearTimeout(tm);
+    if (res && res.ok && res.html) vis(res);
+    else if (res && res.melding && !res.teknisk) visFeil(res.melding, false);
+    else visFeil("Skjemaet kunne ikke åpnes her.", true);
+  }).catch(function () { clearTimeout(tm); visFeil("Skjemaet kunne ikke åpnes her.", true); });
 })();
 </script>
-<noscript><p><a href="https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec">Åpne skjemaet</a></p></noscript>
 </body>
 </html>
