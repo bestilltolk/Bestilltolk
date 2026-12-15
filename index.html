@@ -656,7 +656,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
  <p>Slik behandler Tolkeekspert personopplysninger. Sist oppdatert 12. desember 2026.</p>
  <div class="vilkinn pv">
   <h3>Hvem er ansvarlig</h3>
-  <p>Tolkeekspert, org.nr. 836 686 462, Fredrikstad, er ansvarlig for behandlingen av opplysningene som beskrives her. Spørsmål om personvern kan sendes til <a href="mailto:bestilltolk@gmail.com">bestilltolk@gmail.com</a>.</p>
+  <p>Tolkeekspert, org.nr. 836 686 462, Fredrikstad, er ansvarlig for behandlingen av opplysningene som beskrives her. Spørsmål om personvern kan sendes til <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</p>
   <h3>Hvilke opplysninger vi lagrer</h3>
   <p><b>Kunder:</b> firmanavn, organisasjonsnummer, kontaktperson, e-post, telefonnummer, faktura-e-post, referanse og opplysninger om bestillingene dine. Har du opprettet konto, lagrer vi også innloggingen din.</p>
   <p><b>Tolker:</b> navn, adresse, telefonnummer, e-post, NTR-kategori, språk og fagfelt, organisasjons- eller kontonummer og signerte avtaler.</p>
@@ -1052,7 +1052,7 @@ let husk=true;const lagreS=s=>{try{const st=husk?localStorage:sessionStorage;st.
 const TS_SITE="0x4AAAAAAGdIW_uUD0KjYuKZ";   // Site key fra Cloudflare Turnstile. Tom = captcha av.
 const tsTok={},tsId={};
 function tsLast(){return new Promise(ok=>{if(window.turnstile)return ok();if(document.getElementById("tsjs"))return document.getElementById("tsjs").addEventListener("load",()=>ok());const s=document.createElement("script");s.id="tsjs";s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>ok();document.head.appendChild(s)})}
-async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til bestilltolk@gmail.com.";return}
+async function tsMount(id){if(!TS_SITE||tsId[id]!==undefined)return;const el=$(id);if(!el)return;tsId[id]=null;await tsLast();if(!window.turnstile){el.textContent="Sikkerhetssjekken kunne ikke lastes. Skru av annonseblokkering, eller send e-post til post@tolkeekspert.no.";return}
  tsId[id]=turnstile.render(el,{sitekey:TS_SITE,language:"no",appearance:id==="ts_pre"?"interaction-only":"always",callback:t=>{tsTok[id]=t;if(id==="ts_pre")forvarm(t)},"expired-callback":()=>{tsTok[id]=""},"timeout-callback":()=>{try{turnstile.reset(tsId[id])}catch(e){}},"error-callback":()=>{tsTok[id]="";tsFeil[id]=(tsFeil[id]||0)+1;if(tsFeil[id]<=4)setTimeout(()=>{try{turnstile.reset(tsId[id])}catch(e){}},1500);return true},"refresh-expired":"auto"})}
 const tsFeil={};let tsForv=null;
 function forvarm(t){if(!SUBMIT_URL.includes("script.google.com"))return;try{tsForv=fetch(SUBMIT_URL,{method:"POST",keepalive:true,body:JSON.stringify(t?{a:"forvarm",_ts:t}:{a:"forvarm"})}).then(r=>r.text()).catch(()=>{})}catch(e){}return tsForv}
@@ -2053,7 +2053,7 @@ async function send(){
   KAL={dato:vals.date,kl:vals.time,sprak:vals.language==="Annet"?(vals.otherlang||"Annet"):vals.language,metode:vals.method,sted:vals.method==="Fremmøtetolking"?(vals.place||""):""};
   $("sum").innerHTML='<div class="done"><div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><h2>Bestillingen er sendt</h2><p class="hint">'+(SUBMIT_URL?"Du får bekreftelse med oppdragsnummer på e-post så snart en tolk er funnet.":"Demomodus: ingenting er sendt ennå.")+'</p><button class="sek kalb" onclick="lagKal(KAL)">'+KAL_IK+'Legg i kalenderen</button>'+(konto&&SES?'':kontoTilbud())+(konto&&SES?folgBoks():'')+bmKort()+tbBoks(modus==="samme"?"Samme tolk igjen":"Bestilling")+(konto&&SES?'':ordTilbKnapp())+'<button class="'+(konto&&SES?'outline':'primary')+'" onclick="(window.__ut=true,location.reload())">Til forsiden</button></div>';
   document.querySelector(".layout").style.display="block";$("stack").style.display="none";window.scrollTo(0,0);
- }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til bestilltolk@gmail.com."}
+ }catch(e){stoppFremdrift(fd2,false);tsReset("ts_pre");btn.disabled=false;btn.textContent="Send bestilling";$("err2").textContent="Noe gikk galt. Prøv igjen, eller send e-post til post@tolkeekspert.no."}
 }
 if(location.hash==="#test"||new URLSearchParams(location.search).has("test"))visTest();
 if(location.hash==="#jobb")openJobb();   // direkte lenke: tolkeekspert.no/#jobb åpner søknadsskjemaet for tolker
