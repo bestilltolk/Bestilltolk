@@ -13,12 +13,12 @@
 <p id="ls_t">Åpner skjemaet …</p>
 <p id="ls_fb" style="display:none">Tar det lang tid? <a id="ls_l" href="#">Åpne skjemaet her.</a></p>
 </div>
-<noscript><p><a href="https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec">Åpne skjemaet</a></p></noscript>
+<noscript><p><a href="https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec">Åpne skjemaet</a></p></noscript>
 <script>
 /* Skjema 1 og 2 for tolker. Siden henter skjemaet fra skriptet i bakgrunnen (uten Google-innlogging) og viser det her.
    Feiler det, vises en lenke til den vanlige Google-siden som reserve. */
 (function () {
-  var W = "https://script.google.com/macros/s/AKfycbzXmqYNJXsxdNs6xQadRpgTAdXylXsPvkxHaGUvtDeBpXojiHUkWl2GmK0BISEq-SMz/exec";
+  var W = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
   var q = new URLSearchParams(location.search), b = q.get("a"), e = q.get("e") || "", t = q.get("t") || "";
   var gammel = W + (location.search || "");
   if (b !== "tolk1" && b !== "tolk2") { location.replace(gammel); return; }   // alt annet åpnes som før
