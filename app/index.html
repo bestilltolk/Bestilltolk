@@ -111,7 +111,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var PUSH_PA = false;   // settes til true i fase 2, når push-varsler er klare. Styrer tekstene i veiviseren og varselbryteren i profilen.
+var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
 try { ST.data = JSON.parse(localStorage.getItem("tk_data") || "null"); } catch (x) {}
@@ -149,11 +149,11 @@ function api(fn, arg, keepalive) {
     .then(function (x) { clearTimeout(tid); return x; })
     .catch(function () { clearTimeout(tid); return { ok: false, nett: true, melding: "Ingen kontakt med Tolkeekspert. Sjekk nettet og prøv igjen." }; });
 }
-function medVent(btn, fn) {
+function medVent(btn, fn, ankerEl) {
   if (!btn || btn.disabled) return Promise.resolve();
   btn.disabled = true;
   var bar = document.createElement("div"); bar.className = "vbar"; bar.innerHTML = "<i></i>";
-  btn.parentNode.insertBefore(bar, btn);
+  var anker = ankerEl || btn; anker.parentNode.insertBefore(bar, anker);
   return Promise.resolve().then(fn).then(function (x) { done(); return x; }, function (e) { done(); throw e; });
   function done() { if (bar.parentNode) bar.remove(); btn.disabled = false; }
 }
@@ -162,6 +162,8 @@ function toast(t) {
   setTimeout(function () { el.remove(); }, 3500);
 }
 function loggUt(medMelding) {
+  if (ST.s && lagret(TOK)) { try { api("pushav", { s: ST.s, token: lagret(TOK) }, true); } catch (x) {} }
+  sett("tk_push", "0");
   ST.s = ""; ST.data = null; try { localStorage.removeItem("tk_s"); localStorage.removeItem("tk_data"); } catch (x) {}
   history.replaceState(null, "", location.pathname);
   tegn();
@@ -177,6 +179,68 @@ function hent(stille) {
   });
 }
 
+/* ===== Push-varsler ===== */
+var TOK = "tk_ptok";
+function lagret(k) { try { return localStorage.getItem(k) || ""; } catch (x) { return ""; } }
+function sett(k, v) { try { localStorage.setItem(k, v); } catch (x) {} }
+function pushStotte() { return "Notification" in window && "serviceWorker" in navigator && "PushManager" in window; }
+function pushStatus() {
+  if (!pushStotte()) return "ustotta";
+  if (Notification.permission === "denied") return "blokkert";
+  if (Notification.permission === "granted" && lagret("tk_push") === "1") return "pa";
+  return "av";
+}
+function lastFcm() {
+  if (window.TKFCM) return Promise.resolve(window.TKFCM);
+  return new Promise(function (ok, feil) { var el = document.createElement("script"); el.src = "fcm.js"; el.onload = function () { window.TKFCM ? ok(window.TKFCM) : feil(new Error("fcm")); }; el.onerror = function () { feil(new Error("fcm")); }; document.head.appendChild(el); });
+}
+function registrerPush() {   // henter telefonens varselnøkkel og lagrer den hos Tolkeekspert
+  return Promise.all([lastFcm(), navigator.serviceWorker.ready]).then(function (x) {
+    return x[0].token(x[1]).then(function (tok) {
+      if (!tok) throw new Error("ingen nøkkel");
+      return api("pushreg", { s: ST.s, token: tok, plattform: navigator.userAgent }).then(function (r) {
+        if (r.utlogget) { loggUt(true); return { ok: false }; }
+        if (!r.ok) return { ok: false, mel: r.melding };
+        sett("tk_push", "1"); sett("tk_valgtav", ""); sett(TOK, tok); sett("tk_pdato", String(Date.now()));
+        return { ok: true };
+      });
+    });
+  });
+}
+function slaaPaPush() {   // må kalles direkte fra et trykk
+  if (!pushStotte()) return Promise.resolve({ ok: false });
+  return Notification.requestPermission().then(function (p) {
+    if (p !== "granted") { sett("tk_spurt", "1"); return { ok: false, nektet: p === "denied" }; }
+    sett("tk_spurt", "1");
+    return registrerPush().catch(function () { return { ok: false }; });
+  });
+}
+function slaaAvPush() {
+  var tok = lagret(TOK); sett("tk_push", "0"); sett("tk_valgtav", "1");
+  return tok ? api("pushav", { s: ST.s, token: tok }) : Promise.resolve();
+}
+function skalSpoerrePush() { return PUSH_PA && standalone() && pushStotte() && Notification.permission === "default" && !lagret("tk_spurt"); }
+function pushHjelp() {
+  return /iPhone|iPad/.test(navigator.userAgent) ? "Varsler er blokkert i telefonen. Åpne Innstillinger, velg Varsler, Tolkeekspert, og slå på Tillat varsler." : "Varsler er blokkert i telefonen. Hold inne appikonet, velg Appinfo, Varsler, og slå dem på.";
+}
+function pushBanner() {   // alltid synlig når varsler ikke er på
+  if (!PUSH_PA || !ST.s || installBanner()) return "";
+  var s = pushStatus(); if (s === "pa") return "";
+  if (s === "ustotta") return '<div class="banner"><div style="flex:1"><b>Varsler er av</b>Denne nettleseren kan ikke vise varsler. Du får forespørslene på e-post.</div></div>';
+  if (s === "blokkert") return '<div class="banner"><div style="flex:1"><b>Varsler er av</b>Du får ikke beskjed om nye forespørsler.</div><button data-a="varselhjelp">Vis hvordan</button></div>';
+  return '<div class="banner"><div style="flex:1"><b>Varsler er av</b>Du får ikke beskjed om nye forespørsler.</div><button data-a="varslerpa">Slå på</button></div>';
+}
+function pushVedStart() {   // fornyer nøkkelen i bakgrunnen (nøkler kan skifte), høyst hver 12. time
+  if (!PUSH_PA || !ST.s || pushStatus() !== "pa") return;
+  if (Date.now() - Number(lagret("tk_pdato") || 0) < 12 * 3600 * 1000) return;
+  registrerPush().catch(function () {});
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (ev) {
+  var d = ev.data || {};
+  if (d.hash && ST.s) location.hash = d.hash;   // trykk på varselet
+  if (d.ny && ST.s) hent(true);                 // nytt varsel mens appen er åpen
+});
+
 /* ===== Navigasjon ===== */
 function rute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { v: h[0] || "", id: h[1] || "" }; }
 function gaa(h) { location.hash = "#/" + h; }
@@ -191,6 +255,7 @@ function tabbar(aktiv) {
   function t(h, tx, id, badge) { return '<a href="#/' + h + '"' + (aktiv === id ? ' aria-current="page"' : "") + ">" + tx + (badge ? '<span class="n" aria-label="' + badge + ' nye">' + badge + "</span>" : "") + "</a>"; }
   return '<nav class="tab" aria-label="Hovedmeny">' + t("", "Oppdrag", "oppdrag") + t("foresp", "Forespørsler", "foresp", n) + t("logg", "Logg", "logg") + t("profil", "Profil", "profil") + "</nav>";
 }
+function pauseLinje() { return ST.data && ST.data.pause ? '<div class="gul" role="status">Kontoen din er satt på pause. Du får ingen nye forespørsler før den er aktiv igjen. Egne oppdrag ser du her som vanlig.</div>' : ""; }
 function nettLinje() { return ST.nett ? "" : '<div class="nett" role="status">Ingen kontakt akkurat nå. Du ser sist hentede oppdrag.</div>'; }
 function felt(e, v, stor) { return '<div class="felt"><div class="e">' + esc(e) + '</div><div class="v' + (stor ? " s" : "") + '">' + v + "</div></div>"; }
 function nyKort(o) {
@@ -228,7 +293,7 @@ function vLogin(trinn, e) {
 }
 function vOppdrag() {
   var d = ST.data || {}, nye = d.nye || [], utf = d.utfore || [], kom = d.kommende || [];
-  var h = toppLinje() + nettLinje() + '<div class="body"><h1>Mine oppdrag</h1>' + installBanner();
+  var h = toppLinje() + nettLinje() + '<div class="body"><h1>Mine oppdrag</h1>' + pauseLinje() + installBanner() + pushBanner();
   utf.forEach(function (o) { h += '<button class="vent" data-a="utfort" data-id="' + esc(o.id) + '"><b>Bekreft utført oppdrag</b><span>' + esc(tittel(o)) + ", " + esc(kortDato(o.dato)) + '</span><u>Bekreft nå ›</u></button>'; });
   nye.slice(0, 2).forEach(function (o) { h += nyKort(o); });
   if (nye.length > 2) h += '<button class="s2" data-a="alle">Se alle forespørsler (' + nye.length + ")</button>";
@@ -239,7 +304,7 @@ function vOppdrag() {
 }
 function vForesp() {
   var nye = ledigeNye();
-  appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Forespørsler</h1>' + installBanner() +
+  appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Forespørsler</h1>' + pauseLinje() + installBanner() + pushBanner() +
     (nye.length ? nye.map(nyKort).join("") : '<div class="tom">Ingen nye forespørsler akkurat nå. Kommer det en, ser du den her og får den på e-post.</div>') +
     '<div style="text-align:center"><button class="lenke g" data-a="oppdater">Oppdater</button></div></div>' + tabbar("foresp");
 }
@@ -333,7 +398,9 @@ function vLogg() {
 }
 function vProfil() {
   var d = ST.data || {}, n = d.navn || "", ini = n.trim().charAt(0).toUpperCase() || "T";
-  var varsler = PUSH_PA ? '<div class="kort" style="gap:10px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div id="vl" style="font-size:16px;font-weight:600">Varsler på mobilen</div><div class="liten">Nye forespørsler som varsel</div></div><button class="bryter" role="switch" aria-labelledby="vl" aria-checked="true" data-a="bryter" style="background:#174b70"><span style="left:25px"></span></button></div></div>' : "";
+  var ps = pushStatus(), pa = ps === "pa";
+  var vtekst = pa ? "Nye forespørsler som varsel" : ps === "blokkert" ? pushHjelp() : ps === "ustotta" ? "Denne nettleseren kan ikke vise varsler. Du får forespørslene på e-post." : "Varslene er av. Forespørslene ligger fortsatt i appen, og du får dem på e-post.";
+  var varsler = PUSH_PA ? '<div class="kort" style="gap:10px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div id="vl" style="font-size:16px;font-weight:600">Varsler på mobilen</div><div class="liten">' + esc(vtekst) + '</div></div><button class="bryter" role="switch" aria-labelledby="vl" aria-checked="' + pa + '"' + (ps === "ustotta" ? ' aria-disabled="true"' : "") + ' data-a="bryter" style="background:' + (pa ? "#174b70" : "#b9c4cd") + (ps === "ustotta" ? ";opacity:.5" : "") + '"><span style="left:' + (pa ? 25 : 3) + 'px"></span></button></div></div>' : "";
   appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Profil</h1><div class="kort" style="flex-direction:row;align-items:center;gap:14px;padding:16px 18px"><div class="avatar" style="width:46px;height:46px;font-size:18px;flex:none">' + esc(ini) + '</div><div><div style="font-size:17px;font-weight:600">' + esc(n) + '</div><div class="liten" style="font-size:14px">' + esc(String(d.sprak || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ")) + "</div></div></div>" + varsler +
     '<div class="liten">Logget inn som ' + esc(d.epost || "") + "</div>" +
     ((!standalone() && mobil()) ? '<div><button class="lenke" data-a="installer">Legg appen på hjemskjermen</button></div>' : "") +
@@ -362,6 +429,12 @@ function vInstaller() {
   h += "</div>" + (os ? '<div class="bar"><button class="p" data-a="fortsett">Fortsett</button></div>' : "");
   appEl.innerHTML = h;
 }
+function vVarsler() {
+  appEl.innerHTML = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body"><h1 class="k">Få forespørslene som varsel</h1>' +
+    "<p>Da får du beskjed med en gang en kunde trenger tolk, og den første som svarer, får oppdraget.</p>" +
+    '<div class="kort" style="gap:6px"><div style="font-size:15px;font-weight:600">Telefonen spør deg</div><div class="liten" style="font-size:14px">Trykk <b>Slå på varsler</b>, og velg <b>Tillat</b> når telefonen spør. Du kan slå varslene av og på igjen i Profil.</div></div>' +
+    '<div><button class="lenke" data-a="ikkenaa">Ikke nå</button></div></div><div class="bar"><button class="p" data-a="varslerstart">Slå på varsler</button></div>';
+}
 function vLaster(t) { appEl.innerHTML = '<div class="sentrert"><div class="spinn" role="status" aria-label="' + esc(t) + '"></div><p>' + esc(t) + "</p></div>"; }
 
 function tegn() {
@@ -374,6 +447,7 @@ function tegn() {
   if (r.v === "utfort") return vUtfort(r.id);
   if (r.v === "logg") return vLogg();
   if (r.v === "profil") return vProfil();
+  if (r.v === "varsler") return vVarsler();
   if (r.v === "installer") return vInstaller();
   vOppdrag();
 }
@@ -445,7 +519,20 @@ var handl = {
     else toast("Åpne menyen i Chrome (de tre prikkene) og velg Installer app.");
   },
   fortsett: function () { sessionStorage.setItem("tk_wiz", "1"); ST.velkommen = false; gaa(""); },
-  bryter: function () { toast("Varsler kommer snart."); }
+  bryter: function (b) {
+    var s = pushStatus();
+    if (s === "pa") return medVent(b, function () { return slaaAvPush().then(function () { toast("Varsler er av."); tegn(); }); }, b.parentNode);
+    if (s === "av") return medVent(b, function () { return slaaPaPush().then(function (r) { if (r.ok) toast("Varsler er på."); else if (!r.nektet) toast("Kunne ikke slå på varsler. Prøv igjen."); tegn(); }); }, b.parentNode);
+    toast(s === "blokkert" ? "Slå på varsler i telefonens innstillinger." : "Varsler støttes ikke her.");
+  },
+  varslerpa: function (b) {
+    return medVent(b, function () { return slaaPaPush().then(function (r) { if (r.ok) toast("Varsler er på."); else if (!r.nektet) toast("Kunne ikke slå på varsler. Prøv igjen."); tegn(); }); }, b.closest(".banner"));
+  },
+  varselhjelp: function () { gaa("profil"); },
+  varslerstart: function (b) {
+    return medVent(b, function () { return slaaPaPush().then(function (r) { if (r.ok) toast("Varsler er på."); else if (!r.nektet) toast("Kunne ikke slå på varsler. Du kan prøve igjen i Profil."); gaa(""); }); });
+  },
+  ikkenaa: function () { sett("tk_spurt", "1"); gaa(""); }
 };
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-a]");
@@ -459,7 +546,9 @@ function innlogget(r, fraLenke) {
   ST.data = ST.data || { navn: r.navn };
   vLaster("Henter oppdragene dine …");
   hent(true).then(function () {
-    if (mobil() && !standalone() && (ST.velkommen || !sessionStorage.getItem("tk_wiz"))) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
+    if (PUSH_PA && pushStotte() && Notification.permission === "granted" && !lagret("tk_valgtav")) registrerPush().then(function () { tegn(); }).catch(function () {});   // ny innlogging på en telefon som allerede har gitt tillatelse
+    if (skalSpoerrePush()) location.hash = "#/varsler";
+    else if (mobil() && !standalone() && (ST.velkommen || !sessionStorage.getItem("tk_wiz"))) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
     else if (!location.hash || location.hash === "#/installer") location.hash = "#/";
     tegn();
   });
@@ -487,7 +576,8 @@ if ("serviceWorker" in navigator) window.addEventListener("load", function () { 
   }
   if (ST.s) {
     if (mobil() && !standalone() && !sessionStorage.getItem("tk_wiz")) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
-    tegn(); hent(true);
+    if (skalSpoerrePush() && (!location.hash || location.hash === "#/")) location.hash = "#/varsler";
+    tegn(); hent(true); pushVedStart();
   } else vLogin("epost", "");
 })();
 })();
