@@ -154,7 +154,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-m";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-n";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -511,7 +511,7 @@ function vProfil() {
   var d = ST.data || {}, n = d.navn || "", ini = n.trim().charAt(0).toUpperCase() || "T";
   var ps = pushStatus(), pa = ps === "pa";
   var vtekst = pa ? "Nye forespørsler som varsel" : ps === "blokkert" ? pushHjelp() : ps === "ustotta" ? "Denne nettleseren kan ikke vise varsler. Du får forespørslene på e-post." : "Varslene er av. Forespørslene ligger fortsatt i appen, og du får dem på e-post.";
-  var varsler = PUSH_PA ? '<div class="kort" style="gap:10px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div id="vl" style="font-size:16px;font-weight:600">Varsler på mobilen</div><div class="liten">' + esc(vtekst) + '</div></div><button class="bryter" role="switch" aria-labelledby="vl" aria-checked="' + pa + '"' + (ps === "ustotta" ? ' aria-disabled="true"' : "") + ' data-a="bryter" style="background:' + (pa ? "#174b70" : "#b9c4cd") + (ps === "ustotta" ? ";opacity:.5" : "") + '"><span style="left:' + (pa ? 25 : 3) + 'px"></span></button></div></div>' : "";
+  var varsler = PUSH_PA ? '<div class="kort" style="gap:10px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div id="vl" style="font-size:16px;font-weight:600">Varsler på mobilen</div><div class="liten">' + esc(vtekst) + '</div></div><button class="bryter" role="switch" aria-labelledby="vl" aria-checked="' + pa + '"' + (ps === "ustotta" ? ' aria-disabled="true"' : "") + ' data-a="bryter" style="background:' + (pa ? "#174b70" : "#b9c4cd") + (ps === "ustotta" ? ";opacity:.5" : "") + '"><span style="left:' + (pa ? 25 : 3) + 'px"></span></button></div>' + (pa ? '<div id="ptres" class="liten" role="status"></div><div><button class="lenke" data-a="pushtest" style="padding:2px 0">Send meg et testvarsel</button></div>' : "") + '</div>' : "";
   var ul = d.utilg || [];
   var tilgj = '<div class="kort ug" style="gap:12px"><div class="ugkh"><div class="ugic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg></div><div><b>Utilgjengelig</b><div class="liten">' + (ul.length ? "Du får ikke forespørsler i disse tidene. Trykk på en dato for å endre den." : "Er du opptatt, kan du markere det her. Oppdrag du allerede har, blir ikke berørt.") + "</div></div></div>" + ul.map(utilgKort).join("") + '<button class="ugn" data-a="utilgny">+ Marker utilgjengelig</button></div>';
   appEl.innerHTML = toppLinje() + '<div class="body"><h1>Profil</h1><div class="kort pk"><div class="avatar" style="width:54px;height:54px;font-size:21px;flex:none">' + esc(ini) + '</div><div class="pt"><b>' + esc(n) + '</b><span>' + esc(String(d.sprak || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ")) + '</span><span class="e">' + esc(d.epost || "") + "</span></div></div>" + tilgj + varsler +
@@ -759,6 +759,16 @@ var handl = {
   },
   ikkenaa: function () { sett("tk_spurt", "1"); gaa(""); },
   nymelding: function () { vHjelp(false); },
+  pushtest: function (b) {
+    var res = document.getElementById("ptres"); if (res) res.textContent = "";
+    return medVent(b, function () {
+      return api("pushtest", { s: ST.s }).then(function (r) {
+        if (r.utlogget) return loggUt(true);
+        var t = !r.ok ? r.melding : !r.enheter ? "Ingen telefon er registrert for varsler. Slå varsler av og på igjen her i Profil." : r.pause ? "Kontoen din er satt på pause, så den får ikke varsler akkurat nå." : r.sendt ? "Testvarselet er sendt. Kommer det ikke i løpet av et halvt minutt, sjekk at Tolkeekspert har lov til å varsle i telefonens innstillinger, og at ikke fokusmodus er på." : "Varselet kom ikke fram fra tjeneren. Si fra til oss, så ser vi på det.";
+        if (res) res.textContent = t;
+      });
+    });
+  },
   utilgny: function () { visUtilgSheet(); },
   utilgredig: function (b) { var o = ((ST.data && ST.data.utilg) || []).filter(function (x) { return x.id === b.dataset.id; })[0]; if (o) visUtilgSheet(o); },
   utilgendre: function () { gaa("profil"); },
