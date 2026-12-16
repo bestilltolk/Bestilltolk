@@ -167,7 +167,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-v";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-y";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -327,9 +327,17 @@ function oppdaterBadge(n) {   // rødt tall på ikonet på hjemskjermen = antall
 }
 
 /* ===== Navigasjon ===== */
-function rute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { v: h[0] || "", id: h[1] || "" }; }
+function rute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { v: h[0] || "", id: h[1] || "", d: h[2] || "" }; }
 function gaa(h) { location.hash = "#/" + h; }
-function laster() {   // åpnet rett på en detaljside (for eksempel fra et varsel) før ferske data er hentet: vent i stedet for å vise «ikke ledig»
+function forhLes(d, id) {   // oppdraget fra varselet: vises med en gang, mens tjeneren sjekker at det fortsatt er ledig
+  if (ST.forh && ST.forh.id === id) return;
+  try { var b = atob(d.replace(/-/g, "+").replace(/_/g, "/")), by = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) by[i] = b.charCodeAt(i); var o = JSON.parse(new TextDecoder().decode(by)); if (o && String(o.id) === id && o.t) ST.forh = o; } catch (x) {}
+}
+function forhFor(id) { return ST.forh && ST.forh.id === id && (ST.sist || 0) < ST.forh.t ? ST.forh : null; }   // bare til ferske data er hentet
+function laster() {
+  var rr = rute();
+  if (rr.v === "f" && rr.d) forhLes(rr.d, rr.id);
+  if (rr.v === "f" && forhFor(rr.id)) { if (!ST.forhHent) { ST.forhHent = true; ST.venter = true; hent(true); } return false; }   // åpnet rett på en detaljside (for eksempel fra et varsel) før ferske data er hentet: vent i stedet for å vise «ikke ledig»
   if (ST.sist || ST.forsokt) return false;
   ST.forsokt = true; ST.venter = true; vLaster("Henter …"); hent(true); return true;
 }
@@ -430,7 +438,7 @@ function vForesp() {
 }
 function vForesporsel(id) {
   if (laster()) return;
-  var o = finn(ledigeNye(), id);
+  var o = finn(ledigeNye(), id) || forhFor(id);
   if (!o) { appEl.innerHTML = tilbakeLinje("Forespørsler", "foresp") + '<div class="body"><h1>Forespørselen er ikke ledig</h1><p>Oppdraget er tatt av en annen tolk, eller trukket tilbake.</p></div><div class="bar"><button class="p" data-a="alle">Se andre forespørsler</button></div>'; return; }
   merkSett(o.id);
   var h = o.honorar, f = "";
@@ -586,7 +594,7 @@ function vHjelp(ferdig) {
   appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Hjelp og kontakt</h1>' + kontakt + '<div class="sek">Vanlige spørsmål</div>' + faq + "</div>" + tabbar("hjelp");
 }
 function vInstaller() {
-  if (!ST.os && !ST.osM) { var ua = navigator.userAgent; ST.os = /iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/.test(ua) ? "android" : ""; }   // telefonen sier selv hva den er, så tolken slipper å velge
+  if (!ST.os && !ST.osM) { var ua = navigator.userAgent; ST.os = /iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Android/.test(ua) ? "android" : ""; }   // telefonen sier selv hva den er. Kjennes den ikke igjen, vises valget som før
   var velkommen = !!ST.velkommen, os = ST.os, h;
   h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body"><h1 class="k">' + (velkommen ? "Avtalen er signert. Velkommen!" : "Legg appen på hjemskjermen") + "</h1>" +
     "<p>" + (PUSH_PA ? "Legg appen på hjemskjermen. Da får du hver forespørsel som varsel, og den første som svarer, får oppdraget." : "Legg appen på hjemskjermen, så har du oppdragene ett trykk unna. Nye forespørsler ser du med en gang du åpner appen, og de kommer fortsatt på e-post.") + "</p>";
@@ -733,7 +741,7 @@ var handl = {
         if (r.utlogget) return loggUt(true);
         if (!r.ok) { feilTekst(r.melding); return hent(true).then(function () { if (!finn(ledigeNye(), id)) setTimeout(function () { tegn(); }, 1800); }); }
         api("etter", { s: ST.s, id: id }, true);
-        var o = finn(ledigeNye(), id);   // vis oppdraget med en gang. Kontaktopplysningene kommer når dataene er hentet på nytt i bakgrunnen
+        var o = finn(ledigeNye(), id) || forhFor(id);   // vis oppdraget med en gang. Kontaktopplysningene kommer når dataene er hentet på nytt i bakgrunnen
         if (o && ST.data) {
           ST.data.nye = ST.data.nye.filter(function (x) { return x.id !== id; });
           ST.data.kommende = (ST.data.kommende || []).concat([Object.assign({}, o, { kan: true })]).sort(function (a, c) { return (a.dato + a.kl).localeCompare(c.dato + c.kl); });
