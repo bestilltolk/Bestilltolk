@@ -167,7 +167,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-r";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-v";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -586,6 +586,7 @@ function vHjelp(ferdig) {
   appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Hjelp og kontakt</h1>' + kontakt + '<div class="sek">Vanlige spørsmål</div>' + faq + "</div>" + tabbar("hjelp");
 }
 function vInstaller() {
+  if (!ST.os && !ST.osM) { var ua = navigator.userAgent; ST.os = /iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/.test(ua) ? "android" : ""; }   // telefonen sier selv hva den er, så tolken slipper å velge
   var velkommen = !!ST.velkommen, os = ST.os, h;
   h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body"><h1 class="k">' + (velkommen ? "Avtalen er signert. Velkommen!" : "Legg appen på hjemskjermen") + "</h1>" +
     "<p>" + (PUSH_PA ? "Legg appen på hjemskjermen. Da får du hver forespørsel som varsel, og den første som svarer, får oppdraget." : "Legg appen på hjemskjermen, så har du oppdragene ett trykk unna. Nye forespørsler ser du med en gang du åpner appen, og de kommer fortsatt på e-post.") + "</p>";
@@ -598,13 +599,10 @@ function vInstaller() {
     if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)) h += '<div class="gul">Du bruker ikke Safari. På iPhone må appen legges til fra Safari. Åpne <b>tolkeekspert.no/app</b> i Safari først.</div>';
     var sv = function (inn) { return '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#174b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 6px">' + inn + "</svg>"; };
     var chip = function (ikon, t) { return '<div style="flex:1;border:1px solid #e3e9ee;border-radius:12px;padding:10px 6px 9px;text-align:center;font-size:12.5px;line-height:1.3;background:#f3f7fa">' + ikon + t + "</div>"; };
-    var tre = '<div style="display:flex;gap:8px;margin-top:10px">' +
-      chip(sv('<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/>'), "Firkant med pil opp") +
-      chip(sv('<path d="M4 7h16M4 12h16M4 17h16"/>'), "Tre streker. Velg så <b>Del</b>") +
-      chip(sv('<circle cx="5" cy="12" r="1.3" fill="#174b70"/><circle cx="12" cy="12" r="1.3" fill="#174b70"/><circle cx="19" cy="12" r="1.3" fill="#174b70"/>'), "Tre prikker. Velg så <b>Del</b>") + "</div>";
-    h += '<div class="kort" style="padding:4px 18px;gap:0"><div class="trinn"><div class="nr">1</div><div>Trykk på <b>Del</b> nederst i Safari. Avhengig av telefonen din ser den slik ut:' + tre + "</div></div>" + '</div><div class="trinn"><div class="nr">2</div><div>Bla ned i menyen, velg <b>Legg til på Hjem-skjerm</b>, og trykk <b>Legg til</b>.</div></div><div class="trinn"><div class="nr">3</div><div>Åpne appen fra hjemskjermen og ' + (PUSH_PA ? "trykk <b>Slå på varsler</b>." : "logg inn med en kode på e-post. Det gjør du bare én gang.") + "</div></div></div>" +
+    h += '<div class="kort" style="padding:4px 18px;gap:0"><div class="trinn"><div class="nr">1</div><div>Trykk på de <b>tre strekene</b> nederst i Safari.<div style="display:flex;align-items:center;gap:12px;margin-top:8px;border:1px solid #e3e9ee;border-radius:12px;padding:10px 12px;background:#f3f7fa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#174b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 7h16M4 12h16M4 17h16"/></svg><div style="font-size:15px;line-height:1.35">Tre streker, nederst til høyre.</div></div></div></div><div class="trinn"><div class="nr">2</div><div>I menyen som kommer opp, trykk på <b>Del</b>. Bla ned og velg <b>Legg til på Hjem-skjerm</b>, og trykk <b>Legg til</b>.</div></div><div class="trinn"><div class="nr">3</div><div>Åpne appen fra hjemskjermen og ' + (PUSH_PA ? "trykk <b>Slå på varsler</b>." : "logg inn med en kode på e-post. Det gjør du bare én gang.") + '</div></div></div>' +
       '<div class="gul">Kom du hit fra en e-post? Åpne lenken i Safari, ellers finner du ikke Del-knappen. <button class="lenke" data-a="kopier" style="font-size:13.5px">Kopier lenken</button></div>' +
       (PUSH_PA ? '<div class="liten">På iPhone virker varsler bare når appen ligger på hjemskjermen.</div>' : "") +
+      '<div class="liten">Trenger du hjelp med dette? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div>' +
       '<div><button class="lenke" data-a="os" data-os="">Jeg har en annen telefon</button></div>';
   } else {
     h += '<div class="kort" style="gap:12px">' + (ST.installert ? '<div style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div style="font-size:15px;font-weight:600">Appen er installert</div></div><div style="font-size:14px;line-height:1.45">Åpne appen fra startskjermen og logg inn med en kode på e-post. Det gjør du bare én gang.</div>' :
@@ -787,7 +785,7 @@ var handl = {
   },
   loggut: function () { loggUt(false); },
   installer: function () { gaa("installer"); },
-  os: function (b) { ST.os = b.dataset.os; vInstaller(); },
+  os: function (b) { ST.os = b.dataset.os; ST.osM = 1; vInstaller(); },
   "installer-android": function (b) {
     if (installHendelse) { installHendelse.prompt(); installHendelse.userChoice.then(function (v) { if (v.outcome === "accepted") { ST.installert = true; vInstaller(); } installHendelse = null; }); }
     else toast("Åpne menyen i Chrome (de tre prikkene) og velg Installer app.");
