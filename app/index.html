@@ -72,7 +72,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 .lenke{background:none;border:0;padding:8px 0;color:#174b70;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-align:left}
 .lenke.g{color:#5a6a7b;font-weight:400;font-size:13px}
 .vbar{height:6px;background:#dbe7f0;border-radius:3px;overflow:hidden}
-.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:3px;animation:fyll 7s cubic-bezier(.12,.6,.25,1) forwards}
+.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:3px;animation:fyll 3.5s cubic-bezier(.1,.7,.25,1) forwards}
 @keyframes fyll{to{width:94%}}
 @media (prefers-reduced-motion:reduce){.vbar i{animation-duration:.01s}}
 .tab{display:flex;border-top:1px solid #e3e9ee;background:#fff;padding:8px 8px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0}
@@ -154,7 +154,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-k";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-m";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -182,7 +182,7 @@ function tlfHref(t) { return "tel:" + String(t).replace(/[^\d+]/g, ""); }
 function trygg(u) { return /^https:\/\//i.test(String(u)) ? u : ""; }
 var standalone = function () { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; };
 var mobil = function () { return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent); };
-function ledigeNye() { return (ST.data && ST.data.nye) || []; }
+function ledigeNye() { return ((ST.data && ST.data.nye) || []).filter(function (o) { return !(ST.avvist && ST.avvist[o.id]); }); }   // forespørsler tolken nettopp har takket nei til skjules med en gang, før tjeneren har svart
 function lesSett() { try { return JSON.parse(localStorage.getItem("tk_sett") || "[]"); } catch (x) { return []; } }
 function erSett(id) { return lesSett().indexOf(id) >= 0; }
 function usette() { var s = lesSett(); return ledigeNye().filter(function (o) { return s.indexOf(o.id) < 0; }); }   // forespørsler tolken ennå ikke har åpnet: dette tallet vises på menyen og på app-ikonet
@@ -228,12 +228,15 @@ function loggUt(medMelding) {
   tegn();
   if (medMelding) toast("Du er logget ut. Logg inn på nytt.");
 }
-function hent(stille) {
+function hent(stille, forsok) {
   if (!ST.s) return Promise.resolve();
   return api("hent", { s: ST.s, app: standalone() ? 1 : 0, ua: String(navigator.userAgent).slice(0, 200), push: PUSH_PA ? pushStatus() : "" }).then(function (r) {
     if (r.utlogget) { loggUt(true); return; }
     if (r.ok) { var uu = utilgUnder_ > 0 && ST.data ? ST.data.utilg : null; ST.data = r; if (uu) ST.data.utilg = uu; ST.sist = Date.now(); ST.nett = true; ryddSett(); oppdaterBadge(usette().length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
-    else if (r.nett) ST.nett = false;
+    else if (r.nett) {   // nettet kan være borte et øyeblikk når telefonen våkner: prøv igjen to ganger før vi sier ifra
+      if ((forsok || 0) < 2) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return hent(stille, (forsok || 0) + 1); });
+      ST.nett = false;
+    }
     if (ST.venter) { ST.venter = false; tegn(); }
     else if (!stille || listeVisning()) tegn();
   });
@@ -451,7 +454,7 @@ function vOppdragDetalj(id) {
   f += felt("Kunde", esc(o.kunde));
   if (o.metode === "Telefontolking" && o.tolkTlf) f += felt("Kunden ringer deg på", '<a href="' + esc(tlfHref(o.tolkTlf)) + '">' + esc(o.tolkTlf) + "</a>");
   if (o.info) f += felt("Kommentar", esc(o.info));
-  var flash = ST.flash; ST.flash = "";
+  var flash = ST.flash;   // står til tolken forlater siden (tegn() tømmer den på andre sider)
   appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Oppdraget</h1>' + (flash ? '<div class="ok" role="status">' + esc(flash) + "</div>" : "") + '<div class="kort">' + f + "</div>" +
     '<div class="liten">Oppdragsnummer #' + esc(o.id) + ". Bekreftelsen er sendt til e-posten din.</div></div>" +
     (o.kan ? '<div class="bar" style="text-align:center;padding-top:16px"><button class="lenke g" data-a="avbud" data-id="' + esc(o.id) + '">Meld avbud</button></div>' : "");
@@ -575,6 +578,7 @@ function vLaster(t) { appEl.innerHTML = '<div class="sentrert"><div class="spinn
 function tegn() {
   if (!ST.s) { if (!document.getElementById("go")) vLogin("epost", ST.loginE); return; }
   var r = rute();
+  if (r.v !== "o") ST.flash = "";
   if (r.v === "foresp") return vForesp();
   if (r.v === "f") return vForesporsel(r.id);
   if (r.v === "o") return vOppdragDetalj(r.id);
@@ -685,14 +689,26 @@ var handl = {
         if (r.utlogget) return loggUt(true);
         if (!r.ok) { feilTekst(r.melding); return hent(true).then(function () { if (!finn(ledigeNye(), id)) setTimeout(function () { tegn(); }, 1800); }); }
         api("etter", { s: ST.s, id: id }, true);
+        var o = finn(ledigeNye(), id);   // vis oppdraget med en gang. Kontaktopplysningene kommer når dataene er hentet på nytt i bakgrunnen
+        if (o && ST.data) {
+          ST.data.nye = ST.data.nye.filter(function (x) { return x.id !== id; });
+          ST.data.kommende = (ST.data.kommende || []).concat([Object.assign({}, o, { kan: true })]).sort(function (a, c) { return (a.dato + a.kl).localeCompare(c.dato + c.kl); });
+        }
         ST.flash = "Du har oppdraget. Bekreftelsen kommer på e-post.";
-        return hent(true).then(function () { gaa("o/" + id); });
+        gaa("o/" + id);
+        hent(true).then(function () { var v = rute(); if (v.v === "o" && v.id === id) tegn(); });
       });
     });
   },
   nei: function (b) {
     var id = b.dataset.id;
-    return medVent(b, function () { return api("nei", { s: ST.s, id: id }).then(function (r) { if (r.utlogget) return loggUt(true); if (r.nett) return feilTekst(r.melding); return hent(true).then(function () { toast("Takk for svaret."); gaa("foresp"); }); }); });
+    ST.avvist = ST.avvist || {}; ST.avvist[id] = true;   // borte fra listen med en gang, lagres i bakgrunnen
+    toast("Takk for svaret."); gaa("foresp");
+    api("nei", { s: ST.s, id: id }).then(function (r) {
+      if (r.utlogget) return loggUt(true);
+      if (!r.ok) { delete ST.avvist[id]; toast(r.melding || "Kunne ikke lagre svaret. Prøv igjen."); }
+      return hent(true).then(function () { delete ST.avvist[id]; if (listeVisning()) tegn(); });
+    });
   },
   behold: function (b) { gaa("o/" + b.dataset.id); },
   meldavbud: function (b) {
