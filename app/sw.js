@@ -1,7 +1,7 @@
 /* Tolkeekspert-appen: service worker.
    Fase 1: gjør at appen åpner raskt og viser sist hentede skall selv uten nett. Oppdragsdata hentes alltid fra nett (aldri mellomlagret her).
    Fase 2: push-varsler (Firebase Cloud Messaging). Meldingene er "data-only", og vi viser alltid selv et varsel (iPhone krever det for hver push). */
-const NAVN = "tk-app-v2";
+const NAVN = "tk-app-v4";
 const SKALL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./fcm.js"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || !u.pathname.startsWith("/app/")) return;   // alt annet (blant annet kall til skriptet) går rett til nett
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, { cache: "reload" }).then(res => {   // forbi nettleserens egen mellomlagring (GitHub Pages sier 10 minutter), så nye versjoner kommer med en gang
       if (res.ok) { const kopi = res.clone(); caches.open(NAVN).then(c => c.put(e.request, kopi)); }
       return res;
     }).catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
@@ -28,7 +28,10 @@ self.addEventListener("push", e => {
   const d = j.data || j.notification || j || {};
   const tittel = d.title || "Tolkeekspert";
   const valg = { body: d.body || "Åpne appen for å se.", icon: "./icon-192.png", badge: "./icon-192.png", tag: d.id ? "oppdrag-" + d.id : undefined, renotify: !!d.id, data: { url: d.url || "./" } };
-  e.waitUntil(self.registration.showNotification(tittel, valg).then(() => self.clients.matchAll({ type: "window" })).then(liste => liste.forEach(c => c.postMessage({ ny: true }))));
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(tittel, valg),
+    oekBadge()
+  ]).then(() => self.clients.matchAll({ type: "window" })).then(liste => liste.forEach(c => c.postMessage({ ny: true }))));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
@@ -41,3 +44,12 @@ self.addEventListener("notificationclick", e => {
     return self.clients.openWindow(url);
   }));
 });
+
+/* Rødt tall på ikonet: antall forespørsler appen sist viste, pluss nye varsler siden da. Appen setter riktig tall hver gang den åpnes. */
+async function oekBadge() {
+  try {
+    const c = await caches.open("tk-badge"), r = await c.match("badge"), n = (r ? Number(await r.text()) || 0 : 0) + 1;
+    await c.put("badge", new Response(String(n)));
+    if (self.navigator && self.navigator.setAppBadge) await self.navigator.setAppBadge(n);
+  } catch (x) {}
+}
