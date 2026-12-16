@@ -30,7 +30,7 @@ h1{margin:4px 0 0;font-size:26px;line-height:1.2}
 h1.k{font-size:25px;margin-top:6px}
 p{margin:0;font-size:15px;line-height:1.5}
 .sek{font-size:14px;font-weight:600;color:#5a6a7b;margin-top:6px}
-.kort{background:#fff;border:1px solid #e3e9ee;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.kort{background:#fff;border:1px solid #e3e9ee;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(25,48,71,.04),0 6px 16px rgba(25,48,71,.04)}
 .kort.l{padding:16px 18px;gap:6px;text-decoration:none;color:#193047;cursor:pointer;text-align:left;font:inherit;width:100%}
 .felt .e{font-size:12px;color:#5a6a7b}.felt .v{font-size:16px;line-height:1.4;word-break:break-word}.felt .v.s{font-size:18px;font-weight:600}
 .felt .v a{font-weight:600}
@@ -48,6 +48,12 @@ p{margin:0;font-size:15px;line-height:1.5}
 .chip.b{background:#e4eef6;color:#174b70}
 .vent{background:#fff6dd;border:1px solid #f0dfa8;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:#193047;cursor:pointer;width:100%}
 .vent b{font-size:16px}.vent span{font-size:14px;color:#6b4a00}.vent u{font-size:13px;color:#174b70;font-weight:600;text-decoration:none}
+.opp .mt>span{display:block}.opp .mt>.a{display:flex}.opp{flex-direction:row;align-items:flex-start;gap:14px}.opp .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.mi{flex:none;width:42px;height:42px;border-radius:13px;background:#e6f0f7;color:#174b70;display:flex;align-items:center;justify-content:center}
+.fk .th{display:flex;align-items:center;gap:12px;min-width:0}.fk .th .mi{width:38px;height:38px;border-radius:12px}
+.vent{flex-direction:row;align-items:flex-start;gap:14px;box-shadow:0 1px 2px rgba(120,80,0,.06)}.vent .vi{flex:none;width:42px;height:42px;border-radius:13px;background:#ffe9a8;color:#7a5200;display:flex;align-items:center;justify-content:center}
+.vent .vt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pk{flex-direction:row;align-items:center;gap:16px;padding:18px}.pk .pt{display:flex;flex-direction:column;gap:2px;min-width:0}.pk .pt b{font-size:18px;color:#193047}.pk .pt span{font-size:14px;color:#5a6a7b}.pk .pt .e{font-size:13px;color:#7b8794;word-break:break-all}
 .opp .a{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .opp .a b{font-size:17px;font-weight:600}.opp .a span{font-size:13px;color:#5a6a7b;white-space:nowrap}
 .opp .b{font-size:14px;color:#5a6a7b}.opp .c{margin-top:2px;font-size:13px;color:#174b70;font-weight:600}
@@ -107,9 +113,12 @@ p{margin:0;font-size:15px;line-height:1.5}
 @keyframes rot{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#193047;color:#fff;font-size:14px;border-radius:12px;padding:11px 16px;max-width:88%;z-index:9;text-align:center}
 .tomstor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 20px 60px}
-.tomstor .em{font-size:96px;line-height:1}.tomstor b{font-size:20px;color:#193047}.tomstor span{font-size:14.5px;line-height:1.5;color:#5a6a7b;max-width:280px}
+.tomstor .em{font-size:60px;line-height:1}.tomstor b{font-size:20px;color:#193047}.tomstor span{font-size:14.5px;line-height:1.5;color:#5a6a7b;max-width:280px}
 .tom .em{font-size:34px;line-height:1;margin-bottom:8px}
-.tab{padding-left:2px;padding-right:2px}.tab a{font-size:11.5px}
+.tab{padding:6px 6px calc(10px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -4px 14px rgba(25,48,71,.06)}
+.tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:6px 0;border-radius:16px;font-size:11.5px;font-weight:500;color:#5a6a7b;-webkit-tap-highlight-color:transparent}
+.tab a:active{background:#eef3f7}.tab a[aria-current=page]{background:#e3eef7;color:#174b70;font-weight:700}
+.tab .ik{position:relative;display:block;line-height:0}.tab .n{top:-7px;right:-12px}
 .gul.rad{display:flex;gap:12px;align-items:center}.gul.rad>div{flex:1}.gul.rad button{flex:none;border:0;background:#174b70;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer}
 .sheetbg{position:fixed;inset:0;background:rgba(25,48,71,.45);z-index:20;display:flex;align-items:flex-end}
 .sheet{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;max-height:85vh;overflow:auto}
@@ -122,16 +131,18 @@ p{margin:0;font-size:15px;line-height:1.5}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:#174b70;font-size:20px;line-height:1}.faq details[open] summary:after{content:"–"}
 .faq details p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#34495c}
 .kf textarea{width:100%;min-height:120px;border:1px solid #c9d6e0;border-radius:12px;padding:12px;font:inherit;font-size:16px;resize:vertical}
-.ut{display:flex;align-items:center;gap:10px;background:#f3f7fa;border:1px solid #e3e9ee;border-radius:14px;padding:11px 8px 11px 14px}
-.ut>div{flex:1;min-width:0}.ut b{display:block;font-size:15px;color:#193047}.ut span{display:block;font-size:13px;color:#5a6a7b;margin-top:2px;line-height:1.35}
-.ut .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:#5a6a7b;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}.ut .x:active{background:#e3e9ee}
-.tid{display:flex;align-items:center;gap:6px;margin-top:6px}.tid span{font-weight:700;color:#5a6a7b}
-.tid select,.sheet select.vel{font-size:17px;padding:13px 6px;border:1px solid #c9d6e0;border-radius:12px;background:#fff;box-sizing:border-box;font-family:inherit;flex:1;min-width:0;text-align:center}
-.sheet select.vel{width:100%;text-align:left;padding:13px}
+.kort.ug{background:#fff;border:1px solid #e3e9ee;box-shadow:0 1px 2px rgba(25,48,71,.05)}
+.ug .ugkh{display:flex;gap:12px;align-items:center}.ug .ugic{flex:none;width:42px;height:42px;border-radius:50%;background:#fdebe8;color:#c8564a;display:flex;align-items:center;justify-content:center}
+.ug .ugkh b{font-size:17px;color:#193047;display:block}.ug .ugkh .liten{margin-top:2px}
+.ugk{display:flex;align-items:center;gap:2px;background:#fff7f5;border:1px solid #f6e0dc;border-left:4px solid #e4857a;border-radius:12px;padding:2px 4px 2px 2px}
+.ugk .ugi{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:10px 8px 10px 12px;text-align:left;font:inherit;color:#8a97a5;cursor:pointer;border-radius:10px}
+.ugk .ugi:active{background:#fdeeea}.ugk .ugt{display:block;min-width:0}.ugk b{display:block;font-size:15px;font-weight:600;color:#193047}.ugk .ugt span{display:block;font-size:13.5px;color:#6b7a89;margin-top:2px;line-height:1.35}
+.ugk .ugx{flex:none;width:42px;height:42px;border:0;background:transparent;color:#8a97a5;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}.ugk .ugx:active{background:#fdeeea}
+.ug .ugn{margin:0;background:#f3f7fa;border:1px solid #d5e1ea;color:#174b70;border-radius:12px;min-height:46px;font-weight:600;font-size:15px;cursor:pointer}.ug .ugn:active{background:#e6eef5}
 .sheet .fl{font-size:14px;font-weight:600;color:#193047;margin-top:4px}
 .sheet input[type=time],.sheet select{font-size:17px;padding:13px;border:1px solid #c9d6e0;border-radius:12px;width:100%;background:#fff;box-sizing:border-box;font-family:inherit}
 .sheet input[type=date]{box-sizing:border-box;background:#fff}.sheet .rad{display:flex;gap:10px;align-items:center;font-size:16px}.sheet .rad input{width:22px;height:22px}
-.tomstor .em svg{width:170px;height:auto;display:block}
+.tomstor .em svg{width:104px;height:auto;display:block}
 .tak{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0}.tak .em{font-size:56px;line-height:1}border:1px dashed #c9d6e0;border-radius:16px;padding:22px 18px;text-align:center;font-size:14.5px;line-height:1.5;color:#5a6a7b}
 </style>
 </head>
@@ -143,7 +154,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-h";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-k";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -221,9 +232,10 @@ function hent(stille) {
   if (!ST.s) return Promise.resolve();
   return api("hent", { s: ST.s, app: standalone() ? 1 : 0, ua: String(navigator.userAgent).slice(0, 200), push: PUSH_PA ? pushStatus() : "" }).then(function (r) {
     if (r.utlogget) { loggUt(true); return; }
-    if (r.ok) { ST.data = r; ST.sist = Date.now(); ST.nett = true; ryddSett(); oppdaterBadge(usette().length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
+    if (r.ok) { var uu = utilgUnder_ > 0 && ST.data ? ST.data.utilg : null; ST.data = r; if (uu) ST.data.utilg = uu; ST.sist = Date.now(); ST.nett = true; ryddSett(); oppdaterBadge(usette().length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
     else if (r.nett) ST.nett = false;
-    if (!stille || listeVisning()) tegn();
+    if (ST.venter) { ST.venter = false; tegn(); }
+    else if (!stille || listeVisning()) tegn();
   });
 }
 
@@ -300,15 +312,29 @@ function oppdaterBadge(n) {   // rødt tall på ikonet på hjemskjermen = antall
 /* ===== Navigasjon ===== */
 function rute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { v: h[0] || "", id: h[1] || "" }; }
 function gaa(h) { location.hash = "#/" + h; }
+function laster() {   // åpnet rett på en detaljside (for eksempel fra et varsel) før ferske data er hentet: vent i stedet for å vise «ikke ledig»
+  if (ST.sist || ST.forsokt) return false;
+  ST.forsokt = true; ST.venter = true; vLaster("Henter …"); hent(true); return true;
+}
 function listeVisning() { var v = rute().v; return v === "" || v === "foresp" || v === "logg"; }
 window.addEventListener("hashchange", function () { ST.visNy = null; ST.fra = true; tegn(); window.scrollTo(0, 0); });
 
 /* ===== Felles deler ===== */
 function toppLinje() { var n = ST.data && ST.data.navn ? ST.data.navn.trim().charAt(0).toUpperCase() : "T"; return '<div class="top"><div class="logo">Tolkeekspert</div><a class="avatar" href="#/profil" aria-label="Profil">' + esc(n) + '</a></div>'; }
 function tilbakeLinje(tekst, mal) { return '<div class="back"><button data-a="tilbake" data-m="' + esc(mal || "") + '">‹ ' + esc(tekst) + '</button></div>'; }
+var IK = {
+  oppdrag: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  foresp: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',
+  logg: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  hjelp: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01"/>',
+  profil: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+};
 function tabbar(aktiv) {
   var n = ledigeNye().length;   // menyen viser alle åpne forespørsler. Appikonet viser bare de du ikke har sett.
-  function t(h, tx, id, badge) { return '<a href="#/' + h + '"' + (aktiv === id ? ' aria-current="page"' : "") + "><span class=\"tl\">" + tx + (badge ? '<span class="n" aria-label="' + badge + ' nye">' + badge + "</span>" : "") + "</span></a>"; }
+  function t(h, tx, id, badge) {
+    return '<a href="#/' + h + '"' + (aktiv === id ? ' aria-current="page"' : "") + '><span class="ik"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + IK[id] + "</svg>" +
+      (badge ? '<span class="n" aria-label="' + badge + ' nye">' + badge + "</span>" : "") + '</span><span class="tx">' + tx + "</span></a>";
+  }
   return '<nav class="tab" aria-label="Hovedmeny">' + t("", "Oppdrag", "oppdrag") + t("foresp", "Forespørsler", "foresp", n) + t("logg", "Logg", "logg") + t("hjelp", "Hjelp", "hjelp") + t("profil", "Profil", "profil") + "</nav>";
 }
 function pauseLinje() { return ST.data && ST.data.pause ? '<div class="gul" role="status">Kontoen din er satt på pause. Du får ingen nye forespørsler før den er aktiv igjen. Egne oppdrag ser du her som vanlig.</div>' : ""; }
@@ -326,15 +352,24 @@ function nyKort(o) {
 }
 function listeKort(o) {
   var ny = !!(ST.visNy && ST.visNy.indexOf(o.id) >= 0), h = o.honorar;
-  return '<div class="kort fk' + (ny ? " ny2" : "") + '"><div class="t"><div class="h">' + esc(tittel(o)) + "</div><div>" + (o.haste ? '<span class="chip h">Haster</span>' : ny ? '<span class="chip b">Ny</span>' : "") + "</div></div>" +
+  return '<div class="kort fk' + (ny ? " ny2" : "") + '"><div class="t"><div class="th">' + metodeIkon(o.metode) + '<div class="h">' + esc(tittel(o)) + "</div></div><div>" + (o.haste ? '<span class="chip h">Haster</span>' : ny ? '<span class="chip b">Ny</span>' : "") + "</div></div>" +
     '<div class="s">' + esc(langDato(o.dato)) + " kl. " + esc(klTil(o.kl)) + "</div>" +
     (o.igjen ? '<div><span class="chip g">Kunden ønsker deg igjen</span></div>' : "") +
     (h ? '<div class="k">Honorar ' + kr(h.sum) + ", eks. mva</div>" : "") +
     '<button data-a="apne" data-id="' + esc(o.id) + '">Se forespørselen</button></div>';
 }
+var MIK = {
+  tlf: '<path d="M6.6 3.5h3l1.4 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/>',
+  video: '<rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3"/>',
+  sted: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'
+};
+function metodeIkon(m, str) {
+  var k = erSkjerm(m) ? "video" : erFremmote(m) ? "sted" : "tlf";
+  return '<span class="mi"' + (str ? ' style="width:' + str + "px;height:" + str + 'px"' : "") + '><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + MIK[k] + "</svg></span>";
+}
 function oppKort(o) {
   var info = erSkjerm(o.metode) ? (o.video ? "videolenken er klar" : "videolenke kommer 2 timer før") : erFremmote(o.metode) ? "møt opp" : "ringes av kunden";
-  return '<button class="kort l opp" data-a="oppdrag" data-id="' + esc(o.id) + '"><div class="a"><b>' + esc(o.sprak + ", " + kortMetode(o.metode)) + "</b><span>" + esc(kortDato(o.dato)) + '</span></div><div class="b">Kl. ' + esc(klTil(o.kl)) + " · " + esc(info) + '</div><div class="c">' + (o.pagar ? "Pågår nå" : "Åpne oppdraget") + " ›</div></button>";
+  return '<button class="kort l opp" data-a="oppdrag" data-id="' + esc(o.id) + '">' + metodeIkon(o.metode) + '<span class="mt"><span class="a"><b>' + esc(o.sprak + ", " + kortMetode(o.metode)) + "</b><span>" + esc(kortDato(o.dato)) + '</span></span><span class="b">Kl. ' + esc(klTil(o.kl)) + " · " + esc(info) + '</span><span class="c">' + (o.pagar ? "Pågår nå" : "Åpne oppdraget") + " ›</span></span></button>";
 }
 function installBanner() {
   if (standalone() || !mobil()) return "";
@@ -361,7 +396,7 @@ function vLogin(trinn, e) {
 function vOppdrag() {
   var d = ST.data || {}, utf = d.utfore || [], kom = d.kommende || [];
   var h = toppLinje() + nettLinje() + '<div class="body"><h1>Mine oppdrag</h1>' + pauseLinje() + utilgLinje() + installBanner() + pushBanner();
-  utf.forEach(function (o) { h += '<button class="vent" data-a="utfort" data-id="' + esc(o.id) + '"><b>Bekreft utført oppdrag</b><span>' + esc(tittel(o)) + ", " + esc(kortDato(o.dato)) + '</span><u>Bekreft nå ›</u></button>'; });
+  utf.forEach(function (o) { h += '<button class="vent" data-a="utfort" data-id="' + esc(o.id) + '"><span class="vi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="vt"><b>Bekreft utført oppdrag</b><span>' + esc(tittel(o)) + ", " + esc(kortDato(o.dato)) + '</span><u>Bekreft nå ›</u></span></button>'; });
   if (kom.length) h += '<div class="sek">Kommende</div>' + kom.map(oppKort).join("");
   else if (utf.length) h += '<div class="tom">Du har ingen kommende oppdrag</div>';
   else h += '<div class="tomstor"><div class="em" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 150" width="170" height="150" aria-hidden="true" focusable="false"><defs><radialGradient id="mf" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#FFF08A"/><stop offset=".5" stop-color="#FFD43D"/><stop offset="1" stop-color="#F59E0B"/></radialGradient><radialGradient id="mh" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#FFEA70"/><stop offset=".6" stop-color="#FFC933"/><stop offset="1" stop-color="#F29A0A"/></radialGradient><linearGradient id="me" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3A06"/><stop offset="1" stop-color="#2E1700"/></linearGradient><linearGradient id="mgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="ms" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#8a4b00" flood-opacity=".28"/></filter></defs><g filter="url(#ms)"><circle cx="70" cy="72" r="56" fill="url(#mf)"/></g><circle cx="70" cy="72" r="55.2" fill="none" stroke="#E58A00" stroke-opacity=".55" stroke-width="1.6"/><ellipse cx="52" cy="38" rx="30" ry="15" fill="url(#mgl)" transform="rotate(-24 52 38)"/><path d="M38 50 q9 -8 19 -3" fill="none" stroke="#9A5B00" stroke-width="3.6" stroke-linecap="round"/><path d="M78 46 q10 -7 20 0" fill="none" stroke="#9A5B00" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="48" cy="66" rx="6.4" ry="9.2" fill="url(#me)"/><ellipse cx="46.2" cy="62" rx="2.3" ry="3" fill="#fff" opacity=".9"/><path d="M78 68 q10 -10 21 0" fill="none" stroke="#3a1e00" stroke-width="5.2" stroke-linecap="round"/><ellipse cx="33" cy="86" rx="8.5" ry="5.4" fill="#FF7A59" opacity=".38"/><ellipse cx="106" cy="86" rx="8.5" ry="5.4" fill="#FF7A59" opacity=".38"/><path d="M44 90 Q70 120 98 90 Q70 98 44 90Z" fill="#7a2b00"/><path d="M50 92.5 Q70 100 92 92.5 Q86 107 70 108 Q55 107 50 92.5Z" fill="#FF8A8A" opacity=".0"/><path d="M44 90 Q70 120 98 90" fill="none" stroke="#3a1e00" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 93 Q70 99 90 93" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/><g filter="url(#ms)" stroke="#D98300" stroke-opacity=".7" stroke-width="1.6" stroke-linejoin="round"><rect x="112" y="64" width="19" height="52" rx="9.5" fill="url(#mh)" transform="rotate(6 121 90)"/><rect x="100" y="98" width="58" height="48" rx="15" fill="url(#mh)"/></g><g fill="none" stroke="#D98300" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"><path d="M107 110q18-4 44 0"/><path d="M107 122q18-4 44 0"/><path d="M109 134q16-3 40 0"/></g><path d="M107 102q20-5 44 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><ellipse cx="119" cy="78" rx="3" ry="9" fill="#fff" opacity=".45" transform="rotate(6 119 78)"/></svg></div><b>Du har ingen kommende oppdrag</b><span>Nye forespørsler finner du under Forespørsler.</span></div>';
@@ -377,6 +412,7 @@ function vForesp() {
     '<div style="text-align:center"><button class="lenke g" data-a="oppdater">Oppdater</button></div></div>' + tabbar("foresp");
 }
 function vForesporsel(id) {
+  if (laster()) return;
   var o = finn(ledigeNye(), id);
   if (!o) { appEl.innerHTML = tilbakeLinje("Forespørsler", "foresp") + '<div class="body"><h1>Forespørselen er ikke ledig</h1><p>Oppdraget er tatt av en annen tolk, eller trukket tilbake.</p></div><div class="bar"><button class="p" data-a="alle">Se andre forespørsler</button></div>'; return; }
   merkSett(o.id);
@@ -401,6 +437,7 @@ function vForesporsel(id) {
     '<div class="bar"><button class="p" data-a="ta" data-id="' + esc(o.id) + '">Ta oppdraget</button><button class="s2" data-a="nei" data-id="' + esc(o.id) + '">Kan ikke denne gangen</button></div>';
 }
 function vOppdragDetalj(id) {
+  if (laster()) return;
   var o = finn(ST.data && ST.data.kommende, id) || finn(ST.data && ST.data.utfore, id);
   if (!o) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Fant ikke oppdraget</h1><p>Det kan være avlyst eller ferdig. Se Logg for ferdige oppdrag.</p></div>'; return; }
   var f = felt("Språk", esc(o.sprak), 1) + felt("Type", esc(o.metode)) + felt("Når", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl)));
@@ -420,8 +457,9 @@ function vOppdragDetalj(id) {
     (o.kan ? '<div class="bar" style="text-align:center;padding-top:16px"><button class="lenke g" data-a="avbud" data-id="' + esc(o.id) + '">Meld avbud</button></div>' : "");
 }
 function vAvbud(id) {
+  if (laster()) return;
   var o = finn(ST.data && ST.data.kommende, id);
-  if (!o || !o.kan) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Avbud kan ikke meldes her</h1><p>Oppdraget har startet eller er ikke lenger ditt. Spørsmål? Skriv til post@tolkeekspert.no.</p></div>'; return; }
+  if (!o || !o.kan) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Avbud kan ikke meldes her</h1><p>Oppdraget har startet eller er ikke lenger ditt. Har du spørsmål, bruk fanen Hjelp.</p></div>'; return; }
   appEl.innerHTML = tilbakeLinje("Oppdraget", "o/" + id) + '<div class="body"><h1>Melde avbud?</h1><div class="kort">' + felt("Oppdrag", "<b>" + esc(tittel(o)) + "</b>") + felt("Når", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl).split(" til ")[0])) + "</div>" +
     "<p>Takk for at du sier fra i god tid, så kan vi spørre andre tolker. Gjentatte avbud kan gi færre forespørsler fremover, eller at samarbeidet avsluttes.</p>" +
     '<div class="sek" style="margin-top:0">Hvorfor kan du ikke?</div>' + ARSAKER.map(function (a) { return '<label class="rad"><input type="radio" name="arsak" value="' + esc(a) + '">' + esc(a) + "</label>"; }).join("") +
@@ -430,6 +468,7 @@ function vAvbud(id) {
   Array.prototype.forEach.call(document.querySelectorAll("input[name=arsak]"), function (r) { r.addEventListener("change", function () { document.getElementById("kmw").style.display = r.value === "Annen årsak" ? "flex" : "none"; }); });
 }
 function vUtfort(id) {
+  if (laster()) return;
   var o = finn(ST.data && ST.data.utfore, id);
   if (!o) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Ingenting å bekrefte</h1><p>Oppdraget er allerede bekreftet, eller fristen er passert og bestilt tid er brukt.</p></div>'; return; }
   appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Bekreft utført oppdrag</h1><div class="kort">' + felt("Oppdrag", "<b>" + esc(tittel(o)) + "</b>") + felt("Avtalt tid", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl))) +
@@ -471,19 +510,18 @@ function vProfil() {
   var vtekst = pa ? "Nye forespørsler som varsel" : ps === "blokkert" ? pushHjelp() : ps === "ustotta" ? "Denne nettleseren kan ikke vise varsler. Du får forespørslene på e-post." : "Varslene er av. Forespørslene ligger fortsatt i appen, og du får dem på e-post.";
   var varsler = PUSH_PA ? '<div class="kort" style="gap:10px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div id="vl" style="font-size:16px;font-weight:600">Varsler på mobilen</div><div class="liten">' + esc(vtekst) + '</div></div><button class="bryter" role="switch" aria-labelledby="vl" aria-checked="' + pa + '"' + (ps === "ustotta" ? ' aria-disabled="true"' : "") + ' data-a="bryter" style="background:' + (pa ? "#174b70" : "#b9c4cd") + (ps === "ustotta" ? ";opacity:.5" : "") + '"><span style="left:' + (pa ? 25 : 3) + 'px"></span></button></div></div>' : "";
   var ul = d.utilg || [];
-  var tilgj = '<div class="kort" style="gap:12px"><div><div style="font-size:16px;font-weight:600">Utilgjengelig</div><div class="liten">' + (ul.length ? "Du får ikke forespørsler i disse tidene." : "Er du opptatt, kan du markere det her, så får du ikke forespørsler i de tidene. Oppdrag du allerede har, blir ikke berørt.") + "</div></div>" + ul.map(utilgKort).join("") + '<button class="s2" data-a="utilgny" style="margin:0">Marker utilgjengelig</button></div>';
-  appEl.innerHTML = toppLinje() + '<div class="body"><h1>Profil</h1><div class="kort" style="flex-direction:row;align-items:center;gap:14px;padding:16px 18px"><div class="avatar" style="width:46px;height:46px;font-size:18px;flex:none">' + esc(ini) + '</div><div><div style="font-size:17px;font-weight:600">' + esc(n) + '</div><div class="liten" style="font-size:14px">' + esc(String(d.sprak || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ")) + "</div></div></div>" + tilgj + varsler +
-    '<div class="liten">Logget inn som ' + esc(d.epost || "") + "</div>" +
+  var tilgj = '<div class="kort ug" style="gap:12px"><div class="ugkh"><div class="ugic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg></div><div><b>Utilgjengelig</b><div class="liten">' + (ul.length ? "Du får ikke forespørsler i disse tidene. Trykk på en dato for å endre den." : "Er du opptatt, kan du markere det her. Oppdrag du allerede har, blir ikke berørt.") + "</div></div></div>" + ul.map(utilgKort).join("") + '<button class="ugn" data-a="utilgny">+ Marker utilgjengelig</button></div>';
+  appEl.innerHTML = toppLinje() + '<div class="body"><h1>Profil</h1><div class="kort pk"><div class="avatar" style="width:54px;height:54px;font-size:21px;flex:none">' + esc(ini) + '</div><div class="pt"><b>' + esc(n) + '</b><span>' + esc(String(d.sprak || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ")) + '</span><span class="e">' + esc(d.epost || "") + "</span></div></div>" + tilgj + varsler +
     ((!standalone() && mobil()) ? '<div><button class="lenke" data-a="installer">Legg appen på hjemskjermen</button></div>' : "") +
-    '<div style="font-size:14px;padding:4px 0"><button class="lenke g" style="font-size:14px" data-a="loggut">Logg ut av denne telefonen</button></div>' +
-    '<div class="liten"><a href="https://tolkeekspert.no/#personvern" target="_blank" rel="noopener">Personvern</a> · Spørsmål? <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a></div><div class="liten" style="font-size:12px;opacity:.7">Appversjon ' + VERSJON + "</div></div>" + tabbar("profil");
+    '<button class="s2 m" data-a="loggut">Logg ut av denne telefonen</button>' +
+    '<div class="liten" style="text-align:center"><a href="https://tolkeekspert.no/#personvern" target="_blank" rel="noopener">Personvern</a></div><div class="liten" style="font-size:12px;opacity:.7;text-align:center">Appversjon ' + VERSJON + "</div></div>" + tabbar("profil");
 }
 var IKON_TLF = '<svg aria-hidden="true" width="40" height="52" viewBox="0 0 40 52" fill="none" stroke="#174b70" stroke-width="2.4" stroke-linejoin="round"><rect x="4" y="2" width="32" height="48" rx="RX"/><PRIKK/></svg>';
 function vHjelp(ferdig) {
   var d = ST.data || {};
   var sp = [
     ["Hvordan slår jeg på varsler?", "Gå til Profil og slå på «Varsler på mobilen». På iPhone må appen ligge på hjemskjermen."],
-    ["Jeg kan ikke ta et oppdrag jeg har takket ja til", "Åpne oppdraget under Oppdrag og velg «Meld avbud». Si fra så tidlig som mulig, så får vi spurt andre tolker."],
+    ["Jeg kan ikke utføre et oppdrag", "Åpne oppdraget under Oppdrag og velg «Meld avbud». Si fra så tidlig som mulig, så får vi spurt andre tolker. Gjentatte avbud kan gi færre forespørsler fremover, eller at samarbeidet avsluttes."],
     ["Hvordan bekrefter jeg at et oppdrag er utført?", "Når oppdraget er ferdig, står det «Bekreft utført oppdrag» øverst under Oppdrag. Trykk på det, og bekreft hvor lenge oppdraget varte."],
     ["Jeg er opptatt eller på ferie", "Gå til Profil og trykk «Marker utilgjengelig». Velg dato og klokkeslett, eller hele dagen, og eventuelt at det gjentas, for eksempel hver mandag. Hver dato kommer som egen oppføring som du kan slette. Du får ikke forespørsler i de tidene, og oppdrag du allerede har, blir ikke berørt."],
     ["Når får jeg utbetalt honorar?", "Utbetalingen følger månedens utbetalingsoversikt. Beregnet honorar for hvert oppdrag ser du under Logg."]
@@ -556,8 +594,9 @@ function isoDato(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).pa
 function ukedagAv(iso) { var p = String(iso).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
 function utilgTittel(o) { return langDato(o.dato); }
 function utilgUnder(o) { return o.hele ? "Hele dagen" : o.fra + " til " + o.til; }
+var IK_PENN = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/></svg>';
 function utilgKort(o) {
-  return '<div class="ut"><div><b>' + esc(utilgTittel(o)) + '</b><span>' + esc(utilgUnder(o)) + '</span></div><button class="x" data-a="utilgslett" data-id="' + esc(o.id) + '" aria-label="Slett: ' + esc(utilgTittel(o)) + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  return '<div class="ugk"><button class="ugi" data-a="utilgredig" data-id="' + esc(o.id) + '" aria-label="Endre: ' + esc(utilgTittel(o)) + '"><span class="ugt"><b>' + esc(utilgTittel(o)) + '</b><span>' + esc(utilgUnder(o)) + '</span></span>' + IK_PENN + '</button><button class="ugx" data-a="utilgslett" data-id="' + esc(o.id) + '" aria-label="Slett: ' + esc(utilgTittel(o)) + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
 }
 function lukkSheet() { var e = document.getElementById("sheetbg"); if (e) e.remove(); }
 function tidVelger(id, tittel) {
@@ -567,10 +606,10 @@ function tidVelger(id, tittel) {
   return '<div style="flex:1"><div class="fl" id="' + id + 'l">' + tittel + '</div><div class="tid" role="group" aria-labelledby="' + id + 'l"><select id="' + id + 't" aria-label="' + tittel + ", time" + '">' + t + '</select><span>:</span><select id="' + id + 'm" aria-label="' + tittel + ", minutt" + '">' + m + "</select></div></div>";
 }
 function tidVerdi(id) { var t = document.getElementById(id + "t").value, m = document.getElementById(id + "m").value; return t && m ? t + ":" + m : ""; }
-function visUtilgSheet() {
-  lukkSheet();
+function visUtilgSheet(o) {
+  lukkSheet(); ST.rediger = o ? o.id : "";
   var el = document.createElement("div"); el.className = "sheetbg"; el.id = "sheetbg";
-  el.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><h2 id="sh">Marker utilgjengelig</h2><p>Du får ikke forespørsler som ligger i tiden du velger. Oppdrag du allerede har, blir ikke berørt.</p>' +
+  el.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><h2 id="sh">' + (o ? "Endre utilgjengelig" : "Marker utilgjengelig") + '</h2><p>' + (o ? "Når du lagrer, erstatter dette oppføringen din. Velg Gjenta for å legge inn flere datoer med samme tid. " : "") + 'Du får ikke forespørsler som ligger i tiden du velger. Oppdrag du allerede har, blir ikke berørt.</p>' +
     '<label class="fl" for="ud">Dato</label><input type="date" id="ud" min="' + isoDato(new Date()) + '" value="' + isoDato(new Date()) + '">' +
     '<label class="rad" style="margin:2px 0"><input type="checkbox" id="uh">Hele dagen</label>' +
     '<div id="utid" style="display:flex;gap:12px">' + tidVerdiFelt() + "</div>" +
@@ -581,11 +620,40 @@ function visUtilgSheet() {
   el.addEventListener("click", function (ev) { if (ev.target === el) lukkSheet(); });
   document.body.appendChild(el);
   var $ = function (i) { return document.getElementById(i); };
+  if (o) {
+    $("ud").value = o.dato; $("uh").checked = !!o.hele; $("utid").style.display = o.hele ? "none" : "flex";
+    if (!o.hele) { $("uft").value = o.fra.slice(0, 2); $("ufm").value = o.fra.slice(3, 5); $("utt").value = o.til.slice(0, 2); $("utm").value = o.til.slice(3, 5); }
+  }
   $("uh").addEventListener("change", function () { $("utid").style.display = $("uh").checked ? "none" : "flex"; });
   $("ug").addEventListener("change", function () { $("uslw").style.display = $("ug").value ? "block" : "none"; });
   ["ft", "tt"].forEach(function (p) { $("u" + p).addEventListener("change", function () { var m = $("u" + p.charAt(0) + "m"); if ($("u" + p).value && !m.value) m.value = "00"; }); });
 }
 function tidVerdiFelt() { return tidVelger("uf", "Fra klokken") + tidVelger("ut", "Til klokken"); }
+function nyId() { return "u" + Math.random().toString(36).slice(2).padEnd(7, "0").slice(0, 7); }
+function utilgSort(a, b) { return (a.dato + a.fra).localeCompare(b.dato + b.fra); }
+function utilgUtvid(a) {   // samme regler som i skriptet: én dato per forekomst
+  if (a.gjenta === "ingen") return [a.dato];
+  var ut = [], p = a.dato.split("-"), start = new Date(+p[0], +p[1] - 1, +p[2]), sd = start.getDay(), dm = start.getDate();
+  for (var n = 0; n < 800; n++) {
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + n), iso = isoDato(d);
+    if (iso > a.slutt) break;
+    var u = d.getDay(), ok = a.gjenta === "daglig" || (a.gjenta === "ukentlig" && u === sd) || (a.gjenta === "ukedager" && u >= 1 && u <= 5) || (a.gjenta === "manedlig" && d.getDate() === dm);
+    if (ok) ut.push(iso);
+  }
+  return ut;
+}
+var utilgKo = Promise.resolve(), utilgUnder_ = 0;
+function utilgIKo(fn, arg) {   // lagrer i bakgrunnen, i rekkefølge. Tolken venter aldri
+  utilgUnder_++;
+  utilgKo = utilgKo.then(function () {
+    return api(fn, arg).then(function (r) {
+      utilgUnder_--;
+      if (r.utlogget) return loggUt(true);
+      if (!r.ok) { toast(r.melding || "Kunne ikke lagre. Prøv igjen."); if (!utilgUnder_) return hent(true).then(function () { tegn(); }); return; }
+      if (!utilgUnder_ && ST.data && r.utilg) { ST.data.utilg = r.utilg; if (rute().v === "profil") tegn(); }
+    });
+  }).catch(function () { utilgUnder_ = Math.max(0, utilgUnder_ - 1); });
+}
 function utilgFeil(t) { var f = document.getElementById("ufeil"); if (f) f.textContent = t || ""; }
 
 /* ===== Handlinger ===== */
@@ -676,31 +744,30 @@ var handl = {
   ikkenaa: function () { sett("tk_spurt", "1"); gaa(""); },
   nymelding: function () { vHjelp(false); },
   utilgny: function () { visUtilgSheet(); },
+  utilgredig: function (b) { var o = ((ST.data && ST.data.utilg) || []).filter(function (x) { return x.id === b.dataset.id; })[0]; if (o) visUtilgSheet(o); },
   utilgendre: function () { gaa("profil"); },
   utilglukk: function () { lukkSheet(); },
-  utilglagre: function (b) {
-    var $ = function (i) { return document.getElementById(i); }, hele = $("uh").checked, arg = { s: ST.s, dato: $("ud").value, hele: hele, fra: hele ? "" : tidVerdi("uf"), til: hele ? "" : tidVerdi("ut"), gjenta: $("ug").value || "ingen", slutt: $("ug").value ? $("usl").value : "" };
+  utilglagre: function () {
+    var $ = function (i) { return document.getElementById(i); }, hele = $("uh").checked, gj = $("ug").value || "ingen";
+    var arg = { s: ST.s, dato: $("ud").value, hele: hele, fra: hele ? "" : tidVerdi("uf"), til: hele ? "" : tidVerdi("ut"), gjenta: gj, slutt: gj !== "ingen" ? $("usl").value : "", erstatt: ST.rediger || "" };
     utilgFeil("");
     if (!arg.dato) return utilgFeil("Velg en dato.");
     if (!hele && (!arg.fra || !arg.til)) return utilgFeil("Velg klokkeslett, eller kryss av for hele dagen.");
     if (!hele && arg.til <= arg.fra) return utilgFeil("Sluttidspunktet må være senere enn starten.");
-    if (arg.gjenta !== "ingen" && (!arg.slutt || arg.slutt <= arg.dato)) return utilgFeil("Velg en sluttdato etter første dato, så vet vi hvor lenge det gjentas.");
-    return medVent(b, function () {
-      return api("utilgny", arg).then(function (r) {
-        if (r.utlogget) return loggUt(true);
-        if (!r.ok) return utilgFeil(r.melding || "Noe gikk galt. Prøv igjen.");
-        if (ST.data) ST.data.utilg = r.utilg || [];
-        lukkSheet(); toast(r.antall > 1 ? "Lagret: " + r.antall + " datoer" : "Lagret"); tegn(); hent(true);
-      });
-    }, b);
+    if (gj !== "ingen" && (!arg.slutt || arg.slutt <= arg.dato)) return utilgFeil("Velg en sluttdato etter første dato, så vet vi hvor lenge det gjentas.");
+    var datoer = utilgUtvid(arg);
+    if (datoer.length > 120) return utilgFeil("Det blir for mange datoer på en gang (" + datoer.length + "). Velg en kortere periode.");
+    arg.ider = datoer.map(nyId);
+    var nye = datoer.map(function (d, i) { return { id: arg.ider[i], dato: d, hele: hele, fra: arg.fra, til: arg.til, gjenta: "ingen", slutt: "" }; });
+    ST.data.utilg = ((ST.data && ST.data.utilg) || []).filter(function (x) { return x.id !== arg.erstatt; }).concat(nye).sort(utilgSort);   // vises med en gang. Lagringen skjer i bakgrunnen
+    lukkSheet(); toast(datoer.length > 1 ? "Lagret: " + datoer.length + " datoer" : "Lagret"); tegn();
+    utilgIKo("utilgny", arg);
   },
   utilgslett: function (b) {
-    return api("utilgslett", { s: ST.s, id: b.dataset.id }).then(function (r) {
-      if (r.utlogget) return loggUt(true);
-      if (!r.ok) return toast(r.melding || "Noe gikk galt. Prøv igjen.");
-      if (ST.data) ST.data.utilg = r.utilg || [];
-      toast("Slettet"); tegn(); hent(true);
-    });
+    var id = b.dataset.id;
+    ST.data.utilg = ((ST.data && ST.data.utilg) || []).filter(function (x) { return x.id !== id; });
+    toast("Slettet"); tegn();
+    utilgIKo("utilgslett", { s: ST.s, id: id });
   },
   sendmelding: function (b) {
     var t = (document.getElementById("km") || {}).value || ""; feilTekst("");
@@ -752,6 +819,7 @@ if ("serviceWorker" in navigator) {
     return;
   }
   if (ST.s) {
+    if (!ST.data) ST.venter = true;
     if (mobil() && !standalone() && !sessionStorage.getItem("tk_wiz")) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
     if (skalSpoerrePush() && (!location.hash || location.hash === "#/")) location.hash = "#/varsler";
     tegn(); hent(true); pushVedStart();
