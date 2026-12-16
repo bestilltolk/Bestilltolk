@@ -154,7 +154,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-n";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-o";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -764,7 +764,7 @@ var handl = {
     return medVent(b, function () {
       return api("pushtest", { s: ST.s }).then(function (r) {
         if (r.utlogget) return loggUt(true);
-        var t = !r.ok ? r.melding : !r.enheter ? "Ingen telefon er registrert for varsler. Slå varsler av og på igjen her i Profil." : r.pause ? "Kontoen din er satt på pause, så den får ikke varsler akkurat nå." : r.sendt ? "Testvarselet er sendt. Kommer det ikke i løpet av et halvt minutt, sjekk at Tolkeekspert har lov til å varsle i telefonens innstillinger, og at ikke fokusmodus er på." : "Varselet kom ikke fram fra tjeneren. Si fra til oss, så ser vi på det.";
+        var t = !r.ok ? r.melding : !r.enheter ? "Ingen telefon er registrert for varsler. Slå varsler av og på igjen her i Profil." : r.pause ? "Kontoen din er satt på pause, så den får ikke varsler akkurat nå." : r.sendt ? "Testvarselet er sendt. Kommer det ikke i løpet av et halvt minutt, sjekk at Tolkeekspert har lov til å varsle i telefonens innstillinger, og at ikke fokusmodus er på." : "Varselet kom ikke fram fra tjeneren." + (r.feil ? " Svar fra Google: " + r.feil : "");
         if (res) res.textContent = t;
       });
     });
