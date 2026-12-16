@@ -41,6 +41,11 @@ p{margin:0;font-size:15px;line-height:1.5}
 .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
 .chip.h{background:#fdecee;color:#a3283a}.chip.g{background:#fff3da;color:#8a5a00}
 .ny .chip{background:rgba(255,255,255,.2);color:#fff}
+.fk{gap:8px;padding:16px 18px}.fk.ny2{border-left:4px solid #174b70;padding-left:15px}
+.fk .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fk .h{font-size:18px;font-weight:600;color:#193047}.fk .s{font-size:14px;color:#5a6a7b}.fk .k{font-size:15px;font-weight:600;color:#174b70}
+.fk button{margin-top:6px;background:#174b70;color:#fff;border:0;font-weight:600;font-size:16px;border-radius:12px;padding:13px 0;cursor:pointer;width:100%}
+.chip.b{background:#e4eef6;color:#174b70}
 .vent{background:#fff6dd;border:1px solid #f0dfa8;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:#193047;cursor:pointer;width:100%}
 .vent b{font-size:16px}.vent span{font-size:14px;color:#6b4a00}.vent u{font-size:13px;color:#174b70;font-weight:600;text-decoration:none}
 .opp .a{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -67,7 +72,8 @@ p{margin:0;font-size:15px;line-height:1.5}
 .tab{display:flex;border-top:1px solid #e3e9ee;background:#fff;padding:8px 8px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0}
 .tab a{flex:1;text-align:center;color:#5a6a7b;font-size:12px;padding:6px 0;text-decoration:none;position:relative}
 .tab a[aria-current=page]{color:#174b70;font-weight:600}
-.tab .n{position:absolute;top:0;left:calc(50% + 14px);min-width:18px;height:18px;border-radius:9px;background:#b83c3c;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.tab .tl{position:relative;display:inline-block}
+.tab .n{position:absolute;top:-12px;right:-20px;min-width:18px;height:18px;border-radius:9px;background:#b83c3c;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
 .in{display:flex;flex-direction:column;gap:6px}
 .in label{font-size:13px;color:#5a6a7b}
 .in input,.in textarea{width:100%;min-height:50px;border:1px solid #c9d6e0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:#193047;font-family:inherit}
@@ -111,7 +117,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-c";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-e";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -140,6 +146,20 @@ function trygg(u) { return /^https:\/\//i.test(String(u)) ? u : ""; }
 var standalone = function () { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; };
 var mobil = function () { return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent); };
 function ledigeNye() { return (ST.data && ST.data.nye) || []; }
+function lesSett() { try { return JSON.parse(localStorage.getItem("tk_sett") || "[]"); } catch (x) { return []; } }
+function erSett(id) { return lesSett().indexOf(id) >= 0; }
+function usette() { var s = lesSett(); return ledigeNye().filter(function (o) { return s.indexOf(o.id) < 0; }); }   // forespørsler tolken ennå ikke har åpnet: dette tallet vises på menyen og på app-ikonet
+function merkSett(id) {
+  var s = lesSett(); if (s.indexOf(id) < 0) { s.push(id); try { localStorage.setItem("tk_sett", JSON.stringify(s)); } catch (x) {} }
+  oppdaterBadge(usette().length);
+}
+function merkAlleSett() {   // åpner tolken Forespørsler-fanen, regnes alle forespørslene som sett
+  var s = lesSett(), ids = ledigeNye().map(function (o) { return o.id; });
+  ids.forEach(function (i) { if (s.indexOf(i) < 0) s.push(i); });
+  try { localStorage.setItem("tk_sett", JSON.stringify(s)); } catch (x) {}
+  oppdaterBadge(0);
+}
+function ryddSett() { var ids = ledigeNye().map(function (o) { return o.id; }); try { localStorage.setItem("tk_sett", JSON.stringify(lesSett().filter(function (i) { return ids.indexOf(i) >= 0; }))); } catch (x) {} }
 function finn(liste, id) { return (liste || []).filter(function (x) { return x.id === id; })[0]; }
 
 /* ===== Kall mot skriptet ===== */
@@ -175,7 +195,7 @@ function hent(stille) {
   if (!ST.s) return Promise.resolve();
   return api("hent", { s: ST.s, app: standalone() ? 1 : 0, ua: String(navigator.userAgent).slice(0, 200), push: PUSH_PA ? pushStatus() : "" }).then(function (r) {
     if (r.utlogget) { loggUt(true); return; }
-    if (r.ok) { ST.data = r; ST.sist = Date.now(); ST.nett = true; oppdaterBadge((r.nye || []).length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
+    if (r.ok) { ST.data = r; ST.sist = Date.now(); ST.nett = true; ryddSett(); oppdaterBadge(usette().length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
     else if (r.nett) ST.nett = false;
     if (!stille || listeVisning()) tegn();
   });
@@ -255,14 +275,14 @@ function oppdaterBadge(n) {   // rødt tall på ikonet på hjemskjermen = antall
 function rute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { v: h[0] || "", id: h[1] || "" }; }
 function gaa(h) { location.hash = "#/" + h; }
 function listeVisning() { var v = rute().v; return v === "" || v === "foresp" || v === "logg"; }
-window.addEventListener("hashchange", function () { ST.fra = true; tegn(); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", function () { ST.visNy = null; ST.fra = true; tegn(); window.scrollTo(0, 0); });
 
 /* ===== Felles deler ===== */
 function toppLinje() { var n = ST.data && ST.data.navn ? ST.data.navn.trim().charAt(0).toUpperCase() : "T"; return '<div class="top"><div class="logo">Tolkeekspert</div><a class="avatar" href="#/profil" aria-label="Profil">' + esc(n) + '</a></div>'; }
 function tilbakeLinje(tekst, mal) { return '<div class="back"><button data-a="tilbake" data-m="' + esc(mal || "") + '">‹ ' + esc(tekst) + '</button></div>'; }
 function tabbar(aktiv) {
-  var n = ledigeNye().length;
-  function t(h, tx, id, badge) { return '<a href="#/' + h + '"' + (aktiv === id ? ' aria-current="page"' : "") + ">" + tx + (badge ? '<span class="n" aria-label="' + badge + ' nye">' + badge + "</span>" : "") + "</a>"; }
+  var n = usette().length;
+  function t(h, tx, id, badge) { return '<a href="#/' + h + '"' + (aktiv === id ? ' aria-current="page"' : "") + "><span class=\"tl\">" + tx + (badge ? '<span class="n" aria-label="' + badge + ' nye">' + badge + "</span>" : "") + "</span></a>"; }
   return '<nav class="tab" aria-label="Hovedmeny">' + t("", "Oppdrag", "oppdrag") + t("foresp", "Forespørsler", "foresp", n) + t("logg", "Logg", "logg") + t("profil", "Profil", "profil") + "</nav>";
 }
 function pauseLinje() { return ST.data && ST.data.pause ? '<div class="gul" role="status">Kontoen din er satt på pause. Du får ingen nye forespørsler før den er aktiv igjen. Egne oppdrag ser du her som vanlig.</div>' : ""; }
@@ -270,8 +290,16 @@ function nettLinje() { return ST.nett ? "" : '<div class="nett" role="status">In
 function felt(e, v, stor) { return '<div class="felt"><div class="e">' + esc(e) + '</div><div class="v' + (stor ? " s" : "") + '">' + v + "</div></div>"; }
 function nyKort(o) {
   var h = o.honorar;
-  return '<div class="ny"><div class="t"><span>Ny forespørsel</span>' + (o.haste ? '<span class="chip">Haster</span>' : o.igjen ? '<span class="chip">Kunden ønsker deg igjen</span>' : "") + "</div>" +
+  return '<div class="ny"><div class="t"><span>' + (erSett(o.id) ? "Forespørsel" : "Ny forespørsel") + '</span>' + (o.haste ? '<span class="chip">Haster</span>' : o.igjen ? '<span class="chip">Kunden ønsker deg igjen</span>' : "") + "</div>" +
     '<div class="h">' + esc(tittel(o)) + '</div><div class="s">' + esc(langDato(o.dato)) + " kl. " + esc(klTil(o.kl)) + "</div>" +
+    (h ? '<div class="k">Honorar ' + kr(h.sum) + ", eks. mva</div>" : "") +
+    '<button data-a="apne" data-id="' + esc(o.id) + '">Se forespørselen</button></div>';
+}
+function listeKort(o) {
+  var ny = !!(ST.visNy && ST.visNy.indexOf(o.id) >= 0), h = o.honorar;
+  return '<div class="kort fk' + (ny ? " ny2" : "") + '"><div class="t"><div class="h">' + esc(tittel(o)) + "</div><div>" + (o.haste ? '<span class="chip h">Haster</span>' : ny ? '<span class="chip b">Ny</span>' : "") + "</div></div>" +
+    '<div class="s">' + esc(langDato(o.dato)) + " kl. " + esc(klTil(o.kl)) + "</div>" +
+    (o.igjen ? '<div><span class="chip g">Kunden ønsker deg igjen</span></div>' : "") +
     (h ? '<div class="k">Honorar ' + kr(h.sum) + ", eks. mva</div>" : "") +
     '<button data-a="apne" data-id="' + esc(o.id) + '">Se forespørselen</button></div>';
 }
@@ -314,13 +342,16 @@ function vOppdrag() {
 }
 function vForesp() {
   var nye = ledigeNye();
+  ST.visNy = (ST.visNy || []).concat(usette().map(function (o) { return o.id; }).filter(function (i) { return (ST.visNy || []).indexOf(i) < 0; }));   // de som var nye da fanen ble åpnet, beholder «Ny»-merket mens fanen vises
+  merkAlleSett();
   appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Forespørsler</h1>' + pauseLinje() + installBanner() + pushBanner() +
-    (nye.length ? nye.map(nyKort).join("") : '<div class="tom">Ingen nye forespørsler akkurat nå. Kommer det en, ser du den her og får den på e-post.</div>') +
+    (nye.length ? nye.map(listeKort).join("") : '<div class="tom">Ingen nye forespørsler akkurat nå. Kommer det en, ser du den her og får den på e-post.</div>') +
     '<div style="text-align:center"><button class="lenke g" data-a="oppdater">Oppdater</button></div></div>' + tabbar("foresp");
 }
 function vForesporsel(id) {
   var o = finn(ledigeNye(), id);
   if (!o) { appEl.innerHTML = tilbakeLinje("Forespørsler", "foresp") + '<div class="body"><h1>Forespørselen er ikke ledig</h1><p>Oppdraget er tatt av en annen tolk, eller trukket tilbake.</p></div><div class="bar"><button class="p" data-a="alle">Se andre forespørsler</button></div>'; return; }
+  merkSett(o.id);
   var h = o.honorar, f = "";
   f += felt("Språk", esc(o.sprak), 1) + felt("Type", esc(o.metode)) + felt("Når", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl)));
   if (erFremmote(o.metode)) f += felt("Hvor", esc(by(o.sted) || o.sted)) + (o.rv != null ? felt("Reisetid fra deg", "ca. " + esc(o.rv) + " min hver vei") : "");
