@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tolkeekspert</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#174b70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tolkeekspert">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f3f7fa;color:#193047;-webkit-text-size-adjust:100%}
+a{color:#174b70}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #7fb0d4;outline-offset:2px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#f3f7fa;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top)) 20px 14px}
+.logo{font-size:20px;font-weight:700;color:#174b70}
+.avatar{width:38px;height:38px;border-radius:50%;background:#174b70;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;border:0;font-size:16px;cursor:pointer;text-decoration:none}
+.back{padding:calc(22px + env(safe-area-inset-top)) 20px 10px}
+.back button{background:none;border:0;padding:6px 0;font-size:15px;color:#174b70;font-weight:600;cursor:pointer}
+.body{flex:1;padding:0 20px 24px;display:flex;flex-direction:column;gap:14px}
+h1{margin:4px 0 0;font-size:26px;line-height:1.2}
+h1.k{font-size:25px;margin-top:6px}
+p{margin:0;font-size:15px;line-height:1.5}
+.sek{font-size:14px;font-weight:600;color:#5a6a7b;margin-top:6px}
+.kort{background:#fff;border:1px solid #e3e9ee;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.kort.l{padding:16px 18px;gap:6px;text-decoration:none;color:#193047;cursor:pointer;text-align:left;font:inherit;width:100%}
+.felt .e{font-size:12px;color:#5a6a7b}.felt .v{font-size:16px;line-height:1.4;word-break:break-word}.felt .v.s{font-size:18px;font-weight:600}
+.felt .v a{font-weight:600}
+.ny{background:#174b70;color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ny .t{font-size:13px;opacity:.85;display:flex;justify-content:space-between;align-items:center}
+.ny .h{font-size:18px;font-weight:600}.ny .s{font-size:14px;opacity:.9}.ny .k{font-size:15px;font-weight:600}
+.ny button{margin-top:4px;background:#fff;color:#174b70;border:0;font-weight:600;font-size:16px;border-radius:12px;padding:13px 0;cursor:pointer;width:100%}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.chip.h{background:#fdecee;color:#a3283a}.chip.g{background:#fff3da;color:#8a5a00}
+.ny .chip{background:rgba(255,255,255,.2);color:#fff}
+.vent{background:#fff6dd;border:1px solid #f0dfa8;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:#193047;cursor:pointer;width:100%}
+.vent b{font-size:16px}.vent span{font-size:14px;color:#6b4a00}.vent u{font-size:13px;color:#174b70;font-weight:600;text-decoration:none}
+.opp .a{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.opp .a b{font-size:17px;font-weight:600}.opp .a span{font-size:13px;color:#5a6a7b;white-space:nowrap}
+.opp .b{font-size:14px;color:#5a6a7b}.opp .c{margin-top:2px;font-size:13px;color:#174b70;font-weight:600}
+.hon{background:#eaf6ef;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.hon .t{font-size:12px;color:#1f5a37;font-weight:600}
+.hon .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hon .r b{font-size:28px;font-weight:800;color:#193047}.hon .r span{font-size:13px;color:#3d4d5c}
+.hon .l{font-size:13px;color:#3d4d5c;display:flex;justify-content:space-between;gap:10px;padding-top:2px}
+.hon .n{font-size:12.5px;color:#4b6b5a;line-height:1.45;margin-top:2px}
+.liten{font-size:13px;color:#5a6a7b;line-height:1.45}
+.bar{padding:14px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:#fff;border-top:1px solid #e3e9ee;position:sticky;bottom:0}
+.p{min-height:50px;border-radius:12px;border:0;background:#174b70;color:#fff;font-size:16px;font-weight:600;cursor:pointer;width:100%;padding:0 16px}
+.s2{min-height:46px;border-radius:12px;border:1px solid #c9d6e0;background:#fff;color:#174b70;font-size:15px;cursor:pointer;width:100%;padding:0 16px}
+.s2.m{color:#5a6a7b;font-size:14px}
+.p:disabled,.s2:disabled{opacity:.65;cursor:progress}
+.lenke{background:none;border:0;padding:8px 0;color:#174b70;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-align:left}
+.lenke.g{color:#5a6a7b;font-weight:400;font-size:13px}
+.vbar{height:6px;background:#dbe7f0;border-radius:3px;overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:#174b70;border-radius:3px;animation:fyll 7s cubic-bezier(.12,.6,.25,1) forwards}
+@keyframes fyll{to{width:94%}}
+@media (prefers-reduced-motion:reduce){.vbar i{animation-duration:.01s}}
+.tab{display:flex;border-top:1px solid #e3e9ee;background:#fff;padding:8px 8px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0}
+.tab a{flex:1;text-align:center;color:#5a6a7b;font-size:12px;padding:6px 0;text-decoration:none;position:relative}
+.tab a[aria-current=page]{color:#174b70;font-weight:600}
+.tab .n{position:absolute;top:0;left:calc(50% + 14px);min-width:18px;height:18px;border-radius:9px;background:#b83c3c;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.in{display:flex;flex-direction:column;gap:6px}
+.in label{font-size:13px;color:#5a6a7b}
+.in input,.in textarea{width:100%;min-height:50px;border:1px solid #c9d6e0;border-radius:12px;padding:0 14px;font-size:16px;background:#fff;color:#193047;font-family:inherit}
+.in textarea{padding:12px 14px;min-height:84px}
+.in input.kode{min-height:56px;font-size:26px;letter-spacing:.35em;text-align:center}
+.rad{display:flex;align-items:center;gap:10px;border:1px solid #c9d6e0;border-radius:12px;padding:12px 14px;background:#fff;font-size:15px;cursor:pointer}
+.rad input{width:20px;height:20px;margin:0;accent-color:#174b70}
+.info{background:#fff;border:1px solid #e3e9ee;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:#5a6a7b}
+.gul{background:#fff4cc;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.45}
+.feil{color:#b83c3c;font-size:14px;min-height:20px;line-height:1.4}
+.ok{background:#e6f4ea;color:#1e4d2c;border-radius:14px;padding:12px 16px;font-size:14.5px;line-height:1.45}
+.pille{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pille.u{background:#e6f4ea;color:#1e6b3a}.pille.i{background:#e8f1f8;color:#174b70}.pille.a{background:#fff3da;color:#8a5a00}
+.lr{background:#fff;border:1px solid #e3e9ee;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.lr .a{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lr .a b{font-size:16px;font-weight:600}
+.lr .b{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#5a6a7b}
+.sum{background:#174b70;color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.sum .e{font-size:13px;opacity:.85}.sum .v{font-size:30px;font-weight:700;margin-top:2px}
+.bryter{flex:none;position:relative;width:56px;height:34px;border-radius:17px;border:0;cursor:pointer;padding:0}
+.bryter span{position:absolute;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.trinn{display:flex;gap:12px;padding:13px 0;align-items:center;border-bottom:1px solid #e3e9ee}.trinn:last-child{border:0}
+.trinn .nr{flex:none;width:28px;height:28px;border-radius:50%;background:#174b70;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.trinn div{font-size:15px;line-height:1.4}
+.tlf{display:flex;gap:12px}
+.tlf button{flex:1;min-height:120px;border-radius:16px;border:2px solid #174b70;background:#fff;color:#174b70;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:700}
+.banner{background:#fff;border:1px solid #c9d6e0;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.35}
+.banner b{display:block;font-size:15px}.banner button{flex:none;border:0;background:#174b70;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.nett{background:#fff3da;color:#6b4a00;text-align:center;font-size:13px;padding:8px 12px}
+.sentrert{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;text-align:center;padding:40px 24px}
+.spinn{width:34px;height:34px;border:4px solid #dbe7f0;border-top-color:#174b70;border-radius:50%;animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#193047;color:#fff;font-size:14px;border-radius:12px;padding:11px 16px;max-width:88%;z-index:9;text-align:center}
+.tom{background:#fff;border:1px dashed #c9d6e0;border-radius:16px;padding:22px 18px;text-align:center;font-size:14.5px;line-height:1.5;color:#5a6a7b}
+</style>
+</head>
+<body>
+<div id="app"><div class="sentrert"><div class="spinn" role="status" aria-label="Åpner"></div></div></div>
+<noscript><p style="padding:30px;text-align:center">Appen trenger JavaScript for å fungere.</p></noscript>
+<script>
+(function () {
+"use strict";
+/* ===== Innstillinger ===== */
+var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
+var PUSH_PA = false;   // settes til true i fase 2, når push-varsler er klare. Styrer tekstene i veiviseren og varselbryteren i profilen.
+var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
+var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
+try { ST.data = JSON.parse(localStorage.getItem("tk_data") || "null"); } catch (x) {}
+var appEl = document.getElementById("app");
+var installHendelse = null;
+
+/* ===== Hjelpere ===== */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+var UKE = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"], MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function dt(iso) { var p = String(iso).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+function langDato(iso) { var d = dt(iso); return cap(UKE[d.getDay()]) + " " + d.getDate() + ". " + MND[d.getMonth()]; }
+function kortDato(iso) { var d = dt(iso); return cap(UKE[d.getDay()]).slice(0, 3) + " " + d.getDate() + ". " + MND[d.getMonth()].slice(0, 3) + "."; }
+function klTil(kl) { return String(kl).replace(/\s*[–-]\s*/, " til "); }
+function kortMetode(m) { return { Telefontolking: "telefon", Skjermtolking: "video", Videotolking: "video", "Fremmøtetolking": "fremmøte", "Oppmøtetolking": "fremmøte" }[m] || String(m).toLowerCase(); }
+var erFremmote = function (m) { return m === "Fremmøtetolking" || m === "Oppmøtetolking"; };
+var erSkjerm = function (m) { return m === "Skjermtolking" || m === "Videotolking"; };
+function by(sted) { return String(sted || "").replace(/^\s*\d{4}\s*/, "").trim(); }
+function tittel(o) { return o.sprak + ", " + kortMetode(o.metode) + (erFremmote(o.metode) && by(o.sted) ? " i " + by(o.sted) : ""); }
+function varighet(min) { var t = Math.floor(min / 60), m = min % 60; return (t ? t + (t === 1 ? " time" : " timer") : "") + (t && m ? " " : "") + (m ? m + " min" : ""); }
+function minOf(kl) { var m = /^(\d{2}):(\d{2})\s*[–-]\s*(\d{2}):(\d{2})$/.exec(String(kl)); return m ? (+m[3] * 60 + +m[4]) - (+m[1] * 60 + +m[2]) : 0; }
+function kr(x) { return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " kr"; }
+function tlfHref(t) { return "tel:" + String(t).replace(/[^\d+]/g, ""); }
+function trygg(u) { return /^https:\/\//i.test(String(u)) ? u : ""; }
+var standalone = function () { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; };
+var mobil = function () { return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent); };
+function ledigeNye() { return (ST.data && ST.data.nye) || []; }
+function finn(liste, id) { return (liste || []).filter(function (x) { return x.id === id; })[0]; }
+
+/* ===== Kall mot skriptet ===== */
+function api(fn, arg, keepalive) {
+  var ctl = typeof AbortController !== "undefined" ? new AbortController() : null, tid = ctl && setTimeout(function () { ctl.abort(); }, 40000);
+  return fetch(API, { method: "POST", body: JSON.stringify({ a: "app", fn: fn, arg: arg }), keepalive: !!keepalive, signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (x) { clearTimeout(tid); return x; })
+    .catch(function () { clearTimeout(tid); return { ok: false, nett: true, melding: "Ingen kontakt med Tolkeekspert. Sjekk nettet og prøv igjen." }; });
+}
+function medVent(btn, fn) {
+  if (!btn || btn.disabled) return Promise.resolve();
+  btn.disabled = true;
+  var bar = document.createElement("div"); bar.className = "vbar"; bar.innerHTML = "<i></i>";
+  btn.parentNode.insertBefore(bar, btn);
+  return Promise.resolve().then(fn).then(function (x) { done(); return x; }, function (e) { done(); throw e; });
+  function done() { if (bar.parentNode) bar.remove(); btn.disabled = false; }
+}
+function toast(t) {
+  var el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.textContent = t; document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, 3500);
+}
+function loggUt(medMelding) {
+  ST.s = ""; ST.data = null; try { localStorage.removeItem("tk_s"); localStorage.removeItem("tk_data"); } catch (x) {}
+  history.replaceState(null, "", location.pathname);
+  tegn();
+  if (medMelding) toast("Du er logget ut. Logg inn på nytt.");
+}
+function hent(stille) {
+  if (!ST.s) return Promise.resolve();
+  return api("hent", { s: ST.s }).then(function (r) {
+    if (r.utlogget) { loggUt(true); return; }
+    if (r.ok) { ST.data = r; ST.sist = Date.now(); ST.nett = true; try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
+    else if (r.nett) ST.nett = false;
+    if (!stille || listeVisning()) tegn();
+  });
+}
+
+/* ===== Navigasjon ===== */
+function rute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { v: h[0] || "", id: h[1] || "" }; }
+function gaa(h) { location.hash = "#/" + h; }
+function listeVisning() { var v = rute().v; return v === "" || v === "foresp" || v === "logg"; }
+window.addEventListener("hashchange", function () { ST.fra = true; tegn(); window.scrollTo(0, 0); });
+
+/* ===== Felles deler ===== */
+function toppLinje() { var n = ST.data && ST.data.navn ? ST.data.navn.trim().charAt(0).toUpperCase() : "T"; return '<div class="top"><div class="logo">Tolkeekspert</div><a class="avatar" href="#/profil" aria-label="Profil">' + esc(n) + '</a></div>'; }
+function tilbakeLinje(tekst, mal) { return '<div class="back"><button data-a="tilbake" data-m="' + esc(mal || "") + '">‹ ' + esc(tekst) + '</button></div>'; }
+function tabbar(aktiv) {
+  var n = ledigeNye().length;
+  function t(h, tx, id, badge) { return '<a href="#/' + h + '"' + (aktiv === id ? ' aria-current="page"' : "") + ">" + tx + (badge ? '<span class="n" aria-label="' + badge + ' nye">' + badge + "</span>" : "") + "</a>"; }
+  return '<nav class="tab" aria-label="Hovedmeny">' + t("", "Oppdrag", "oppdrag") + t("foresp", "Forespørsler", "foresp", n) + t("logg", "Logg", "logg") + t("profil", "Profil", "profil") + "</nav>";
+}
+function nettLinje() { return ST.nett ? "" : '<div class="nett" role="status">Ingen kontakt akkurat nå. Du ser sist hentede oppdrag.</div>'; }
+function felt(e, v, stor) { return '<div class="felt"><div class="e">' + esc(e) + '</div><div class="v' + (stor ? " s" : "") + '">' + v + "</div></div>"; }
+function nyKort(o) {
+  var h = o.honorar;
+  return '<div class="ny"><div class="t"><span>Ny forespørsel</span>' + (o.haste ? '<span class="chip">Haster</span>' : o.igjen ? '<span class="chip">Kunden ønsker deg igjen</span>' : "") + "</div>" +
+    '<div class="h">' + esc(tittel(o)) + '</div><div class="s">' + esc(langDato(o.dato)) + " kl. " + esc(klTil(o.kl)) + "</div>" +
+    (h ? '<div class="k">Honorar ' + kr(h.sum) + ", eks. mva</div>" : "") +
+    '<button data-a="apne" data-id="' + esc(o.id) + '">Se forespørselen</button></div>';
+}
+function oppKort(o) {
+  var info = erSkjerm(o.metode) ? (o.video ? "videolenken er klar" : "videolenke kommer 2 timer før") : erFremmote(o.metode) ? "møt opp" : "ringes av kunden";
+  return '<button class="kort l opp" data-a="oppdrag" data-id="' + esc(o.id) + '"><div class="a"><b>' + esc(o.sprak + ", " + kortMetode(o.metode)) + "</b><span>" + esc(kortDato(o.dato)) + '</span></div><div class="b">Kl. ' + esc(klTil(o.kl)) + " · " + esc(info) + '</div><div class="c">' + (o.pagar ? "Pågår nå" : "Åpne oppdraget") + " ›</div></button>";
+}
+function installBanner() {
+  if (standalone() || !mobil()) return "";
+  return '<div class="banner"><div style="flex:1"><b>Legg appen på hjemskjermen</b>Da har du oppdragene ett trykk unna.</div><button data-a="installer">Vis hvordan</button></div>';
+}
+
+/* ===== Visninger ===== */
+function vLogin(trinn, e) {
+  var kode = trinn === "kode";
+  appEl.innerHTML = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">' +
+    (kode ? '<h1 class="k">Skriv inn koden</h1><p>Vi har sendt en kode med seks sifre til <b>' + esc(e) + '</b>. Koden virker i ti minutter.</p>' +
+      '<div class="in"><label for="kode">Kode</label><input id="kode" class="kode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>' +
+      '<div><button class="lenke" data-a="nykode">Send ny kode</button></div><div class="liten">Du blir husket på denne telefonen, så du slipper å logge inn hver gang.</div>'
+    : '<h1 class="k">Logg inn</h1><p>Skriv inn e-postadressen du har hos oss, så sender vi deg en engangskode. Du trenger ikke passord.</p>' +
+      '<div class="in"><label for="epost">E-postadresse</label><input id="epost" type="email" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="navn@eksempel.no" value="' + esc(e || "") + '"></div>' +
+      '<div class="info">Åpner du lenken i e-posten fra oss, er du logget inn med en gang.</div>') +
+    '<div class="feil" id="feil" role="alert"></div></div>' +
+    '<div class="bar">' + (kode ? '<button class="p" id="go" data-a="logginn">Logg inn</button><div style="text-align:center"><button class="lenke g" data-a="annen">Bruk en annen e-postadresse</button></div>' : '<button class="p" id="go" data-a="sendkode">Send kode</button>') + "</div>";
+  var inn = document.getElementById(kode ? "kode" : "epost");
+  inn.addEventListener("keydown", function (ev) { if (ev.key === "Enter") document.getElementById("go").click(); });
+  if (kode) inn.addEventListener("input", function () { inn.value = inn.value.replace(/\D/g, "").slice(0, 6); if (inn.value.length === 6) document.getElementById("go").click(); });
+  ST.loginE = e || ST.loginE;
+}
+function vOppdrag() {
+  var d = ST.data || {}, nye = d.nye || [], utf = d.utfore || [], kom = d.kommende || [];
+  var h = toppLinje() + nettLinje() + '<div class="body"><h1>Mine oppdrag</h1>' + installBanner();
+  utf.forEach(function (o) { h += '<button class="vent" data-a="utfort" data-id="' + esc(o.id) + '"><b>Bekreft utført oppdrag</b><span>' + esc(tittel(o)) + ", " + esc(kortDato(o.dato)) + '</span><u>Bekreft nå ›</u></button>'; });
+  nye.slice(0, 2).forEach(function (o) { h += nyKort(o); });
+  if (nye.length > 2) h += '<button class="s2" data-a="alle">Se alle forespørsler (' + nye.length + ")</button>";
+  h += '<div class="sek">Kommende</div>';
+  h += kom.length ? kom.map(oppKort).join("") : '<div class="tom">Ingen kommende oppdrag. Nye forespørsler vises her, og kommer fortsatt på e-post.</div>';
+  h += '<div style="text-align:center"><button class="lenke g" data-a="oppdater">Oppdater</button></div></div>' + tabbar("oppdrag");
+  appEl.innerHTML = h;
+}
+function vForesp() {
+  var nye = ledigeNye();
+  appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Forespørsler</h1>' +
+    (nye.length ? nye.map(nyKort).join("") : '<div class="tom">Ingen nye forespørsler akkurat nå. Kommer det en, ser du den her og får den på e-post.</div>') +
+    '<div style="text-align:center"><button class="lenke g" data-a="oppdater">Oppdater</button></div></div>' + tabbar("foresp");
+}
+function vForesporsel(id) {
+  var o = finn(ledigeNye(), id);
+  if (!o) { appEl.innerHTML = tilbakeLinje("Forespørsler", "foresp") + '<div class="body"><h1>Forespørselen er ikke ledig</h1><p>Oppdraget er tatt av en annen tolk, eller trukket tilbake.</p></div><div class="bar"><button class="p" data-a="alle">Se andre forespørsler</button></div>'; return; }
+  var h = o.honorar, f = "";
+  f += felt("Språk", esc(o.sprak), 1) + felt("Type", esc(o.metode)) + felt("Når", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl)));
+  if (erFremmote(o.metode)) f += felt("Hvor", esc(by(o.sted) || o.sted)) + (o.rv != null ? felt("Reisetid fra deg", "ca. " + esc(o.rv) + " min hver vei") : "");
+  if (o.dial) f += felt("Ønsket dialekt", esc(o.dial));
+  if (o.fag) f += felt("Fagfelt", esc(o.fag));
+  if (o.info) f += felt("Kommentar", esc(o.info));
+  f += felt("Kunde", esc(o.kunde));
+  var hon = "";
+  if (h) {
+    var l0 = String(h.linjer[0] ? h.linjer[0][0] : "").replace(/^Tolketid\s*/, "");
+    hon = '<div class="hon"><div class="t">Honorar for dette oppdraget</div><div class="r"><b>' + kr(h.sum) + "</b><span>" + esc(l0) + ", eks. mva</span></div>" +
+      (h.linjer.length > 1 ? h.linjer.slice(1).map(function (x) { return '<div class="l"><span>' + esc(x[0]) + "</span><span>" + kr(x[1]) + "</span></div>"; }).join("") : "") +
+      '<div class="n">' + esc(h.min) + " Satsen gjelder bare dette oppdraget.</div></div>";
+  }
+  appEl.innerHTML = tilbakeLinje("Tilbake", "foresp") + '<div class="body"><h1>' + (o.haste ? "Haster: ny forespørsel" : "Ny forespørsel") + "</h1>" +
+    (o.igjen ? '<div class="gul">Du har tolket for denne kunden tidligere, og kunden ber om deg på dette oppdraget.</div>' : "") +
+    '<div class="kort">' + f + "</div>" + hon +
+    '<div class="liten">Den første som takker ja, får oppdraget og godtar satsen. Da får du kontaktpersonens navn og telefonnummer.</div><div class="feil" id="feil" role="alert"></div></div>' +
+    '<div class="bar"><button class="p" data-a="ta" data-id="' + esc(o.id) + '">Ta oppdraget</button><button class="s2" data-a="nei" data-id="' + esc(o.id) + '">Kan ikke denne gangen</button></div>';
+}
+function vOppdragDetalj(id) {
+  var o = finn(ST.data && ST.data.kommende, id) || finn(ST.data && ST.data.utfore, id);
+  if (!o) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Fant ikke oppdraget</h1><p>Det kan være avlyst eller ferdig. Se Logg for ferdige oppdrag.</p></div>'; return; }
+  var f = felt("Språk", esc(o.sprak), 1) + felt("Type", esc(o.metode)) + felt("Når", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl)));
+  if (erSkjerm(o.metode)) {
+    var v = trygg(o.video);
+    f += felt("Videolenke", v ? '<a href="' + esc(v) + '" style="display:inline-block;background:#174b70;color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px">Åpne videomøtet</a>' : "Sendes til deg i en egen e-post 2 timer før oppdraget, og vises også her.");
+  }
+  if (o.sted) f += felt("Oppmøtested", esc(o.sted));
+  if (o.opp) f += felt("Oppmøteinformasjon", esc(o.opp));
+  if (o.kontakt || o.tlf) f += felt("Kontaktperson", esc(o.kontakt || "") + (o.tlf ? (o.kontakt ? "<br>" : "") + '<a href="' + esc(tlfHref(o.tlf)) + '">' + esc(o.tlf) + "</a>" : ""));
+  f += felt("Kunde", esc(o.kunde));
+  if (o.metode === "Telefontolking" && o.tolkTlf) f += felt("Kunden ringer deg på", '<a href="' + esc(tlfHref(o.tolkTlf)) + '">' + esc(o.tolkTlf) + "</a>");
+  if (o.info) f += felt("Kommentar", esc(o.info));
+  var flash = ST.flash; ST.flash = "";
+  appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Oppdraget</h1>' + (flash ? '<div class="ok" role="status">' + esc(flash) + "</div>" : "") + '<div class="kort">' + f + "</div>" +
+    '<div class="liten">Oppdragsnummer #' + esc(o.id) + ". Bekreftelsen er sendt til e-posten din.</div></div>" +
+    (o.kan ? '<div class="bar" style="text-align:center;padding-top:16px"><button class="lenke g" data-a="avbud" data-id="' + esc(o.id) + '">Meld avbud</button></div>' : "");
+}
+function vAvbud(id) {
+  var o = finn(ST.data && ST.data.kommende, id);
+  if (!o || !o.kan) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Avbud kan ikke meldes her</h1><p>Oppdraget har startet eller er ikke lenger ditt. Spørsmål? Skriv til post@tolkeekspert.no.</p></div>'; return; }
+  appEl.innerHTML = tilbakeLinje("Oppdraget", "o/" + id) + '<div class="body"><h1>Melde avbud?</h1><div class="kort">' + felt("Oppdrag", "<b>" + esc(tittel(o)) + "</b>") + felt("Når", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl).split(" til ")[0])) + "</div>" +
+    "<p>Takk for at du sier fra i god tid, så kan vi spørre andre tolker. Gjentatte avbud kan gi færre forespørsler fremover, eller at samarbeidet avsluttes.</p>" +
+    '<div class="sek" style="margin-top:0">Hvorfor kan du ikke?</div>' + ARSAKER.map(function (a) { return '<label class="rad"><input type="radio" name="arsak" value="' + esc(a) + '">' + esc(a) + "</label>"; }).join("") +
+    '<div class="in" id="kmw" style="display:none"><label for="km">Kommentar (påkrevd)</label><textarea id="km" maxlength="300"></textarea><div class="gul" style="margin-top:6px"><b>Ikke skriv sensitive helseopplysninger eller andre personopplysninger.</b> Det holder å velge årsak.</div></div>' +
+    '<div class="feil" id="feil" role="alert"></div></div><div class="bar"><button class="p" data-a="behold" data-id="' + esc(id) + '">Behold oppdraget</button><button class="s2 m" data-a="meldavbud" data-id="' + esc(id) + '">Meld avbud likevel</button></div>';
+  Array.prototype.forEach.call(document.querySelectorAll("input[name=arsak]"), function (r) { r.addEventListener("change", function () { document.getElementById("kmw").style.display = r.value === "Annen årsak" ? "flex" : "none"; }); });
+}
+function vUtfort(id) {
+  var o = finn(ST.data && ST.data.utfore, id);
+  if (!o) { appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Ingenting å bekrefte</h1><p>Oppdraget er allerede bekreftet, eller fristen er passert og bestilt tid er brukt.</p></div>'; return; }
+  appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Bekreft utført oppdrag</h1><div class="kort">' + felt("Oppdrag", "<b>" + esc(tittel(o)) + "</b>") + felt("Avtalt tid", esc(langDato(o.dato)) + ", kl. " + esc(klTil(o.kl))) +
+    felt("Brukt tid", '<span id="brukt">' + esc(varighet(o.min)) + "</span>") + "</div>" +
+    '<p>Stemmer tiden? Trykk på bekreft. Tok oppdraget lengre tid, kan du oppgi det.</p>' +
+    '<div><button class="lenke" data-a="lengre" id="lengreKnapp">Oppgi lengre tid</button></div>' +
+    '<div class="in" id="lengreBoks" style="display:none"><label for="til">Når var oppdraget ferdig?</label><input id="til" type="time" value="' + esc(o.til) + '"></div>' +
+    '<div class="feil" id="feil" role="alert"></div>' +
+    '<div><button class="lenke g" data-a="ikkebrukt" id="ikkeKnapp">Tolken ble ikke brukt</button></div>' +
+    '<div class="info" id="ikkeBoks" style="display:none">Brukte kunden ikke tolken, eller ringte aldri? Da regnes oppdraget som ikke brukt, og kunden betaler for bestilt tid.<div style="margin-top:10px"><button class="s2" data-a="ikkeok" data-id="' + esc(id) + '">Bekreft: tolken ble ikke brukt</button></div></div></div>' +
+    '<div class="bar"><button class="p" data-a="bekreft" data-id="' + esc(id) + '">Bekreft utført</button></div>';
+  var til = document.getElementById("til");
+  til.addEventListener("input", function () { var b = tidMin(til.value) - tidMin(o.fra); document.getElementById("brukt").textContent = b > 0 ? varighet(Math.max(b, o.min)) : varighet(o.min); });
+}
+function tidMin(t) { var m = /^(\d{2}):(\d{2})/.exec(String(t)); return m ? +m[1] * 60 + +m[2] : 0; }
+function vLogg() {
+  var l = (ST.data && ST.data.logg) || [], na = new Date(), mnd = na.getFullYear() + "-" + String(na.getMonth() + 1).padStart(2, "0");
+  var sumMnd = 0, ant = 0, grupper = [], idx = {};
+  l.forEach(function (o) {
+    var m = o.dato.slice(0, 7); if (!(m in idx)) { idx[m] = grupper.length; grupper.push({ m: m, rader: [] }); } grupper[idx[m]].rader.push(o);
+    if (m === mnd && o.kr != null) { sumMnd += o.kr; ant++; }
+  });
+  var mNavn = MND[na.getMonth()];
+  var h = toppLinje() + nettLinje() + '<div class="body"><h1>Logg</h1><div class="sum"><div><div class="e">Beregnet honorar i ' + esc(mNavn) + '</div><div class="v">' + kr(sumMnd) + '</div></div><div class="e" style="text-align:right">' + ant + (ant === 1 ? " oppdrag" : " oppdrag") + "<br>eks. mva</div></div>";
+  if (!l.length) h += '<div class="tom">Ferdige oppdrag vises her.</div>';
+  grupper.forEach(function (g) {
+    var p = g.m.split("-"); h += '<div class="sek">' + cap(MND[+p[1] - 1]) + (p[0] !== String(na.getFullYear()) ? " " + p[0] : "") + "</div>";
+    g.rader.forEach(function (o) {
+      var pil = o.utfall === "ikke" ? '<span class="pille i">Tolk ikke brukt</span>' : o.utfall === "avbestilt" ? '<span class="pille a">Avbestilt, betalt</span>' : '<span class="pille u">Utført</span>';
+      h += '<div class="lr"><div class="a"><b>' + esc(o.sprak + ", " + kortMetode(o.metode)) + "</b><b>" + (o.kr != null ? kr(o.kr) : "") + '</b></div><div class="b"><span>' + esc(kortDato(o.dato)) + (o.min ? " · " + esc(varighet(o.min)) : "") + "</span>" + pil + "</div></div>";
+    });
+  });
+  h += '<div class="liten">Beløpene er beregnet honorar for oppdraget, eks. mva. Utbetalingen følger månedens utbetalingsoversikt.</div></div>' + tabbar("logg");
+  appEl.innerHTML = h;
+}
+function vProfil() {
+  var d = ST.data || {}, n = d.navn || "", ini = n.trim().charAt(0).toUpperCase() || "T";
+  var varsler = PUSH_PA ? '<div class="kort" style="gap:10px"><div style="display:flex;align-items:center;gap:14px"><div style="flex:1"><div id="vl" style="font-size:16px;font-weight:600">Varsler på mobilen</div><div class="liten">Nye forespørsler som varsel</div></div><button class="bryter" role="switch" aria-labelledby="vl" aria-checked="true" data-a="bryter" style="background:#174b70"><span style="left:25px"></span></button></div></div>' : "";
+  appEl.innerHTML = tilbakeLinje("Mine oppdrag", "") + '<div class="body"><h1>Profil</h1><div class="kort" style="flex-direction:row;align-items:center;gap:14px;padding:16px 18px"><div class="avatar" style="width:46px;height:46px;font-size:18px;flex:none">' + esc(ini) + '</div><div><div style="font-size:17px;font-weight:600">' + esc(n) + '</div><div class="liten" style="font-size:14px">' + esc(String(d.sprak || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ")) + "</div></div></div>" + varsler +
+    '<div class="liten">Logget inn som ' + esc(d.epost || "") + "</div>" +
+    ((!standalone() && mobil()) ? '<div><button class="lenke" data-a="installer">Legg appen på hjemskjermen</button></div>' : "") +
+    '<div style="font-size:14px;padding:4px 0"><button class="lenke g" style="font-size:14px" data-a="loggut">Logg ut av denne telefonen</button></div>' +
+    '<div class="liten"><a href="https://tolkeekspert.no/#personvern" target="_blank" rel="noopener">Personvern</a> · Spørsmål? <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a></div></div>';
+}
+var IKON_TLF = '<svg aria-hidden="true" width="40" height="52" viewBox="0 0 40 52" fill="none" stroke="#174b70" stroke-width="2.4" stroke-linejoin="round"><rect x="4" y="2" width="32" height="48" rx="RX"/><PRIKK/></svg>';
+function vInstaller() {
+  var velkommen = !!ST.velkommen, os = ST.os, h;
+  h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body"><h1 class="k">' + (velkommen ? "Avtalen er signert. Velkommen!" : "Legg appen på hjemskjermen") + "</h1>" +
+    "<p>" + (PUSH_PA ? "Legg appen på hjemskjermen. Da får du hver forespørsel som varsel, og den første som svarer, får oppdraget." : "Legg appen på hjemskjermen, så har du oppdragene ett trykk unna. Nye forespørsler ser du med en gang du åpner appen, og de kommer fortsatt på e-post.") + "</p>";
+  if (!os) {
+    h += '<div style="font-size:16px;font-weight:600;margin-top:4px">Hvilken telefon har du?</div><div class="tlf">' +
+      '<button data-a="os" data-os="iphone">' + IKON_TLF.replace("RX", "7").replace("<PRIKK/>", '<rect x="14" y="6" width="12" height="4" rx="2" fill="#174b70" stroke="none"/>') + "iPhone</button>" +
+      '<button data-a="os" data-os="android">' + IKON_TLF.replace("RX", "5").replace("<PRIKK/>", '<circle cx="20" cy="8" r="2.4" fill="#174b70" stroke="none"/>') + "Android</button></div>";
+  } else if (os === "iphone") {
+    var del = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#174b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-left:auto"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>';
+    h += '<div class="kort" style="padding:4px 18px;gap:0"><div class="trinn"><div class="nr">1</div><div>Åpne siden i <b>Safari</b> og trykk på <b>Del</b>-ikonet nederst.</div>' + del + '</div><div class="trinn"><div class="nr">2</div><div>Velg <b>Legg til på Hjem-skjerm</b>, og trykk <b>Legg til</b>.</div></div><div class="trinn"><div class="nr">3</div><div>Åpne appen fra hjemskjermen og ' + (PUSH_PA ? "trykk <b>Slå på varsler</b>." : "logg inn med en kode på e-post. Det gjør du bare én gang.") + "</div></div></div>" +
+      (PUSH_PA ? '<div class="liten">På iPhone virker varsler bare når appen ligger på hjemskjermen.</div>' : "") +
+      '<div><button class="lenke" data-a="os" data-os="">Jeg har en annen telefon</button></div>';
+  } else {
+    h += '<div class="kort" style="gap:12px">' + (ST.installert ? '<div style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div style="font-size:15px;font-weight:600">Appen er installert</div></div><div style="font-size:14px;line-height:1.45">Åpne appen fra startskjermen og logg inn med en kode på e-post. Det gjør du bare én gang.</div>' :
+      '<button class="p" data-a="installer-android" style="min-height:48px">Installer appen</button><div class="liten">Vises ikke knappen? Åpne siden i Chrome, trykk på menyen med de tre prikkene og velg <b>Installer app</b>.</div>') + '</div><div><button class="lenke" data-a="os" data-os="">Jeg har en annen telefon</button></div>';
+  }
+  h += "</div>" + (os ? '<div class="bar"><button class="p" data-a="fortsett">Fortsett</button></div>' : "");
+  appEl.innerHTML = h;
+}
+function vLaster(t) { appEl.innerHTML = '<div class="sentrert"><div class="spinn" role="status" aria-label="' + esc(t) + '"></div><p>' + esc(t) + "</p></div>"; }
+
+function tegn() {
+  if (!ST.s) { if (!document.getElementById("go")) vLogin("epost", ST.loginE); return; }
+  var r = rute();
+  if (r.v === "foresp") return vForesp();
+  if (r.v === "f") return vForesporsel(r.id);
+  if (r.v === "o") return vOppdragDetalj(r.id);
+  if (r.v === "avbud") return vAvbud(r.id);
+  if (r.v === "utfort") return vUtfort(r.id);
+  if (r.v === "logg") return vLogg();
+  if (r.v === "profil") return vProfil();
+  if (r.v === "installer") return vInstaller();
+  vOppdrag();
+}
+
+/* ===== Handlinger ===== */
+function feilTekst(t) { var f = document.getElementById("feil"); if (f) f.textContent = t || ""; }
+var handl = {
+  sendkode: function (b) {
+    var e = document.getElementById("epost").value.trim(); feilTekst("");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return feilTekst("Skriv inn en gyldig e-postadresse.");
+    return medVent(b, function () { return api("kode", { e: e }).then(function (r) { if (!r.ok) return feilTekst(r.melding); ST.loginE = e; vLogin("kode", e); document.getElementById("kode").focus(); }); });
+  },
+  nykode: function (b) { if (!ST.loginE) return; return api("kode", { e: ST.loginE }).then(function (r) { toast(r.ok ? "Ny kode er sendt." : r.melding); }); },
+  annen: function () { vLogin("epost", ""); },
+  logginn: function (b) {
+    var k = document.getElementById("kode").value.replace(/\D/g, ""); feilTekst("");
+    if (k.length !== 6) return feilTekst("Koden har seks sifre.");
+    return medVent(b, function () { return api("logginn", { e: ST.loginE, kode: k }).then(function (r) { if (!r.ok) { feilTekst(r.melding); var i = document.getElementById("kode"); if (i) { i.value = ""; i.focus(); } return; } innlogget(r, false); }); });
+  },
+  apne: function (b) { gaa("f/" + b.dataset.id); },
+  alle: function () { gaa("foresp"); },
+  oppdrag: function (b) { gaa("o/" + b.dataset.id); },
+  utfort: function (b) { gaa("utfort/" + b.dataset.id); },
+  avbud: function (b) { gaa("avbud/" + b.dataset.id); },
+  tilbake: function (b) { var m = b.dataset.m; if (m !== undefined && m !== "") gaa(m); else gaa(""); },
+  oppdater: function (b) { b.textContent = "Oppdaterer …"; return hent(false).then(function () { toast("Oppdatert"); }); },
+  ta: function (b) {
+    var id = b.dataset.id;
+    return medVent(b, function () {
+      return api("ta", { s: ST.s, id: id }).then(function (r) {
+        if (r.utlogget) return loggUt(true);
+        if (!r.ok) { feilTekst(r.melding); return hent(true).then(function () { if (!finn(ledigeNye(), id)) setTimeout(function () { tegn(); }, 1800); }); }
+        api("etter", { s: ST.s, id: id }, true);
+        ST.flash = "Du har oppdraget. Bekreftelsen kommer på e-post.";
+        return hent(true).then(function () { gaa("o/" + id); });
+      });
+    });
+  },
+  nei: function (b) {
+    var id = b.dataset.id;
+    return medVent(b, function () { return api("nei", { s: ST.s, id: id }).then(function (r) { if (r.utlogget) return loggUt(true); if (r.nett) return feilTekst(r.melding); return hent(true).then(function () { toast("Takk for svaret."); gaa("foresp"); }); }); });
+  },
+  behold: function (b) { gaa("o/" + b.dataset.id); },
+  meldavbud: function (b) {
+    var id = b.dataset.id, a = document.querySelector("input[name=arsak]:checked"), k = (document.getElementById("km") || {}).value || ""; feilTekst("");
+    if (!a) return feilTekst("Velg en årsak.");
+    if (a.value === "Annen årsak" && !k.trim()) return feilTekst("Skriv en kort kommentar når du velger «Annen årsak».");
+    return medVent(b, function () { return api("avbud", { s: ST.s, id: id, arsak: a.value, kommentar: k.trim() }).then(function (r) { if (r.utlogget) return loggUt(true); if (!r.ok) return feilTekst(r.melding); return hent(true).then(function () { ST.flash = ""; toast("Avbudet er registrert. Takk for at du sa fra."); gaa(""); }); }); });
+  },
+  lengre: function (b) { b.parentNode.style.display = "none"; document.getElementById("lengreBoks").style.display = "flex"; document.getElementById("til").focus(); },
+  ikkebrukt: function (b) { b.parentNode.style.display = "none"; document.getElementById("ikkeBoks").style.display = "block"; },
+  bekreft: function (b) {
+    var id = b.dataset.id, o = finn(ST.data && ST.data.utfore, id), til = document.getElementById("til"), arg = { s: ST.s, id: id }; feilTekst("");
+    if (document.getElementById("lengreBoks").style.display !== "none" && til.value) {
+      if (tidMin(til.value) < tidMin(o.til)) return feilTekst("Du kan bare oppgi lengre tid enn avtalt. Er tiden som avtalt, lar du feltet stå.");
+      arg.til = til.value;
+    }
+    return medVent(b, function () { return api("utfort", arg).then(function (r) { if (r.utlogget) return loggUt(true); if (!r.ok) return feilTekst(r.melding); return hent(true).then(function () { toast("Takk! Oppdraget er bekreftet."); gaa(""); }); }); });
+  },
+  ikkeok: function (b) {
+    var id = b.dataset.id;
+    return medVent(b, function () { return api("utfort", { s: ST.s, id: id, ikke: true }).then(function (r) { if (r.utlogget) return loggUt(true); if (!r.ok) return feilTekst(r.melding); return hent(true).then(function () { toast("Registrert."); gaa(""); }); }); });
+  },
+  loggut: function () { loggUt(false); },
+  installer: function () { gaa("installer"); },
+  os: function (b) { ST.os = b.dataset.os; vInstaller(); },
+  "installer-android": function (b) {
+    if (installHendelse) { installHendelse.prompt(); installHendelse.userChoice.then(function (v) { if (v.outcome === "accepted") { ST.installert = true; vInstaller(); } installHendelse = null; }); }
+    else toast("Åpne menyen i Chrome (de tre prikkene) og velg Installer app.");
+  },
+  fortsett: function () { sessionStorage.setItem("tk_wiz", "1"); ST.velkommen = false; gaa(""); },
+  bryter: function () { toast("Varsler kommer snart."); }
+};
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest && ev.target.closest("[data-a]");
+  if (!b || !handl[b.dataset.a]) return;
+  ev.preventDefault();
+  Promise.resolve(handl[b.dataset.a](b)).catch(function (x) { if (window.console) console.error(x); toast("Noe gikk galt. Prøv igjen."); });
+});
+
+function innlogget(r, fraLenke) {
+  ST.s = r.s; try { localStorage.setItem("tk_s", r.s); } catch (x) {}
+  ST.data = ST.data || { navn: r.navn };
+  vLaster("Henter oppdragene dine …");
+  hent(true).then(function () {
+    if (mobil() && !standalone() && (ST.velkommen || !sessionStorage.getItem("tk_wiz"))) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
+    else if (!location.hash || location.hash === "#/installer") location.hash = "#/";
+    tegn();
+  });
+}
+
+/* ===== Oppstart ===== */
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installHendelse = e; });
+window.addEventListener("appinstalled", function () { ST.installert = true; if (rute().v === "installer") vInstaller(); });
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && ST.s) hent(true); });
+setInterval(function () { if (document.visibilityState === "visible" && ST.s && listeVisning()) hent(true); }, 45000);
+if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+
+(function start() {
+  var q = new URLSearchParams(location.search);
+  if (q.get("velkommen")) ST.velkommen = true;
+  if (q.get("e") && q.get("x") && q.get("t")) {   // lenke fra e-post: logger inn uten kode
+    vLaster("Logger deg inn …");
+    api("lenke", { e: q.get("e"), x: q.get("x"), t: q.get("t") }).then(function (r) {
+      history.replaceState(null, "", location.pathname + (ST.velkommen ? "" : ""));
+      if (r.ok) return innlogget(r, true);
+      if (ST.s) { tegn(); hent(true); toast("Lenken var utløpt, men du er fortsatt logget inn."); return; }
+      vLogin("epost", q.get("e")); feilTekst(r.melding || "Lenken er utløpt. Be om en ny kode.");
+    });
+    return;
+  }
+  if (ST.s) {
+    if (mobil() && !standalone() && !sessionStorage.getItem("tk_wiz")) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
+    tegn(); hent(true);
+  } else vLogin("epost", "");
+})();
+})();
+</script>
+</body>
+</html>
