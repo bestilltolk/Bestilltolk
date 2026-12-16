@@ -167,7 +167,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-p";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "16.12-r";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -241,11 +241,12 @@ function loggUt(medMelding) {
   tegn();
   if (medMelding) toast("Du er logget ut. Logg inn på nytt.");
 }
+function bruk(r) { var uu = utilgUnder_ > 0 && ST.data ? ST.data.utilg : null; ST.data = r; if (uu) ST.data.utilg = uu; ST.sist = Date.now(); ST.nett = true; ryddSett(); oppdaterBadge(usette().length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
 function hent(stille, forsok) {
   if (!ST.s) return Promise.resolve();
   return api("hent", { s: ST.s, app: standalone() ? 1 : 0, ua: String(navigator.userAgent).slice(0, 200), push: PUSH_PA ? pushStatus() : "" }).then(function (r) {
     if (r.utlogget) { loggUt(true); return; }
-    if (r.ok) { var uu = utilgUnder_ > 0 && ST.data ? ST.data.utilg : null; ST.data = r; if (uu) ST.data.utilg = uu; ST.sist = Date.now(); ST.nett = true; ryddSett(); oppdaterBadge(usette().length); try { localStorage.setItem("tk_data", JSON.stringify(r)); } catch (x) {} }
+    if (r.ok) bruk(r);
     else if (r.nett) {   // nettet kan være borte et øyeblikk når telefonen våkner: prøv igjen to ganger før vi sier ifra
       if ((forsok || 0) < 2) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return hent(stille, (forsok || 0) + 1); });
       ST.nett = false;
@@ -864,8 +865,9 @@ document.addEventListener("click", function (ev) {
 function innlogget(r, fraLenke) {
   ST.s = r.s; try { localStorage.setItem("tk_s", r.s); } catch (x) {}
   ST.data = ST.data || { navn: r.navn };
-  vLaster("Henter oppdragene dine …");
-  hent(true).then(function () {
+  vLaster("Åpner appen …");
+  var klar = r.h && r.h.ok ? (bruk(r.h), Promise.resolve()) : hent(true);   // lenke fra e-post gir dataene i samme kall, så appen åpnes uten ekstra ventetid
+  klar.then(function () {
     if (PUSH_PA && pushStotte() && Notification.permission === "granted" && !lagret("tk_valgtav")) registrerPush().then(function () { tegn(); }).catch(function () {});   // ny innlogging på en telefon som allerede har gitt tillatelse
     if (skalSpoerrePush()) location.hash = "#/varsler";
     else if (mobil() && !standalone() && (ST.velkommen || !sessionStorage.getItem("tk_wiz"))) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
@@ -889,7 +891,7 @@ if ("serviceWorker" in navigator) {
   if (q.get("velkommen")) ST.velkommen = true;
   if (q.get("e") && q.get("x") && q.get("t")) {   // lenke fra e-post: logger inn uten kode
     vLaster("Logger deg inn …");
-    api("lenke", { e: q.get("e"), x: q.get("x"), t: q.get("t") }).then(function (r) {
+    api("lenke", { e: q.get("e"), x: q.get("x"), t: q.get("t"), app: standalone() ? 1 : 0, ua: String(navigator.userAgent).slice(0, 200), push: PUSH_PA ? pushStatus() : "" }).then(function (r) {
       history.replaceState(null, "", location.pathname + (ST.velkommen ? "" : ""));
       if (r.ok) return innlogget(r, true);
       if (ST.s) { tegn(); hent(true); toast("Lenken var utløpt, men du er fortsatt logget inn."); return; }
