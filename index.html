@@ -719,6 +719,8 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
   <button type="button" class="jadd" id="j_add">+ Legg til språk</button>
   <label>Når kan du ta oppdrag? *</label>
   <div id="j_led"></div>
+  <label for="j_hv">Hvordan hørte du om oss? *</label><select class="field" id="j_hv"><option value="">Velg …</option><option>Google-søk</option><option>Anbefalt av en tolk eller kollega</option><option>Anbefalt av en venn eller bekjent</option><option>E-post fra oss</option><option>Annet</option></select>
+  <div id="j_hv2w" style="display:none"><span class="hintj" style="margin:6px 0 4px">Skriv kort hvor du hørte om oss. Ikke skriv sensitive personopplysninger.</span><input class="field" id="j_hv2" maxlength="100" aria-label="Hvor hørte du om oss"></div>
   <label for="j_k">Noe annet vi bør vite?<span class="hintj">Valgfritt. Ikke skriv sensitive personopplysninger.</span></label><textarea class="field" id="j_k" maxlength="500"></textarea>
   <label class="consent"><input type="checkbox" id="j_ok"><span>Jeg godtar at Tolkeekspert lagrer opplysningene mine for å vurdere meg som tolk. Jeg kan når som helst be om at de slettes. Les <a href="./#personvern" target="_blank" rel="noopener">personvernerklæringen</a>.</span></label>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="j_h" tabindex="-1" autocomplete="off" aria-label="La stå tomt"></div>
@@ -1496,13 +1498,14 @@ function jRad(){if($("j_sn").children.length>=J_MAKS)return;const d=document.cre
  d.querySelector("button").onclick=()=>{if($("j_sn").children.length>1){d.remove();jOpp()}};
  d.querySelectorAll("select").forEach(x=>x.onchange=jOpp);$("j_sn").appendChild(d);jOpp()}
 $("j_add").onclick=jRad;
+$("j_hv").onchange=()=>{$("j_hv2w").style.display=$("j_hv").value==="Annet"?"block":"none"};
 function jVerdi(){let delvis=false;const l=[...$("j_sn").children].map(r=>{const s=r.querySelectorAll("select"),a=s[0].value,k=s[1].value;if(a&&k)return a+"="+k;if(a||k)delvis=true;return ""}).filter(Boolean);return{sn:l.join(", "),delvis}}
 function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
 async function sendJobb(){
- const g=id=>$(id).value.trim(),jv=jVerdi(),v={id:g("j_id"),sn:jv.sn,n:g("j_n"),e:g("j_e"),t:g("j_t"),kom:g("j_k"),ok:$("j_ok").checked,
+ const g=id=>$(id).value.trim(),jv=jVerdi(),v={id:g("j_id"),sn:jv.sn,n:g("j_n"),e:g("j_e"),t:g("j_t"),hv:$("j_hv").value,hv2:g("j_hv2"),kom:g("j_k"),ok:$("j_ok").checked,
   led:[...$("j_led").querySelectorAll("input:checked")].map(x=>x.value).join(", ")},err=t=>{$("j_err").textContent=t};
  if(jv.delvis)return err("Velg både språk og NTR-kategori på hver rad.");
- if(!v.id||!v.sn||!v.n||!v.e||!v.t||!v.led)return err("Fyll ut alle felt med stjerne.");
+ if(!v.id||!v.sn||!v.n||!v.e||!v.t||!v.led||!v.hv||(v.hv==="Annet"&&!v.hv2))return err("Fyll ut alle felt med stjerne.");
  if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
  if(!gyldigTlf(v.t))return err(TLF_FEIL);
