@@ -713,6 +713,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
   <label for="j_id">Tolke-ID i NTR *<span class="hintj">Du finner den i Nasjonalt tolkeregister.</span></label><input class="field" id="j_id" autocomplete="off" maxlength="15">
   <label for="j_n">Navn *</label><input class="field" id="j_n" autocomplete="name" maxlength="80">
   <label for="j_e">E-post *</label><input class="field" id="j_e" type="email" autocomplete="email" maxlength="120">
+  <label for="j_t">Telefon *</label><input class="field" id="j_t" type="tel" autocomplete="tel" maxlength="20">
   <label>Hvilke språk tolker du, og hvilken NTR-kategori har du i hvert språk? *<span class="hintj">Språkene du tolker til og fra norsk. Du kan legge til opptil 4 språk. Kategorien står i Nasjonalt tolkeregister.</span></label>
   <div id="j_sn"></div>
   <button type="button" class="jadd" id="j_add">+ Legg til språk</button>
@@ -728,7 +729,7 @@ button.venter{cursor:progress}.vbar{height:4px;border-radius:2px;background:#e3e
  <div class="auth" id="j_takk" style="display:none">
   <div class="okc" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
   <h1>Takk for interessen!</h1>
-  <p>Vi tar kontakt med deg på e-post dersom behovet oppstår innenfor språket du valgte.</p>
+  <p>Vi tar kontakt med deg på e-post dersom behovet oppstår innenfor språket du valgte. Hører vi fra oss, kan e-posten av og til havne i søppelpost, så sjekk gjerne der også.</p>
   <button class="guest" onclick="jobbHjem()">Til forsiden</button>
  </div>
 </div>
@@ -1498,12 +1499,13 @@ $("j_add").onclick=jRad;
 function jVerdi(){let delvis=false;const l=[...$("j_sn").children].map(r=>{const s=r.querySelectorAll("select"),a=s[0].value,k=s[1].value;if(a&&k)return a+"="+k;if(a||k)delvis=true;return ""}).filter(Boolean);return{sn:l.join(", "),delvis}}
 function jobbHjem(){$("jobb").style.display="none";$("home").style.display="block";window.scrollTo(0,0)}
 async function sendJobb(){
- const g=id=>$(id).value.trim(),jv=jVerdi(),v={id:g("j_id"),sn:jv.sn,n:g("j_n"),e:g("j_e"),kom:g("j_k"),ok:$("j_ok").checked,
+ const g=id=>$(id).value.trim(),jv=jVerdi(),v={id:g("j_id"),sn:jv.sn,n:g("j_n"),e:g("j_e"),t:g("j_t"),kom:g("j_k"),ok:$("j_ok").checked,
   led:[...$("j_led").querySelectorAll("input:checked")].map(x=>x.value).join(", ")},err=t=>{$("j_err").textContent=t};
  if(jv.delvis)return err("Velg både språk og NTR-kategori på hver rad.");
- if(!v.id||!v.sn||!v.n||!v.e||!v.led)return err("Fyll ut alle felt med stjerne.");
+ if(!v.id||!v.sn||!v.n||!v.e||!v.t||!v.led)return err("Fyll ut alle felt med stjerne.");
  if(!/^[A-Za-z0-9-]{1,15}$/.test(v.id))return err("Sjekk Tolke-ID fra NTR.");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.e))return err("Skriv en gyldig e-postadresse.");
+ if(!gyldigTlf(v.t))return err(TLF_FEIL);
  if(!v.ok)return err("Du må godta at vi lagrer opplysningene.");
  if(!tsOk("ts_j"))return err("Vent til sikkerhetssjekken er ferdig, og prøv igjen.");
  err("");const b=$("j_b");b.disabled=true;b.textContent="Sender …";
@@ -1947,7 +1949,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t&&(t.id==="ok1"||t.i
 (function(){const ep=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Skriv en gyldig e-postadresse.",
  pw=v=>v.length<8?"Passordet må ha minst 8 tegn.":"",lik=a=>v=>v!==$(a).value?"Passordene er ikke like.":"";
  const R=[["l_e","e1",ep],["r_e","e2",ep],["r_p","e2",pw],["r_p2","e2",lik("r_p"),1],["g_e","e3",ep],["g_p","e3",pw],["g_p2","e3",lik("g_p"),1],
-  ["k_fe","k_m1",ep],["k_pn","k_m2",pw],["k_pn2","k_m2",lik("k_pn"),1],["k_e","k_err",ep],["k_t","k_err",v=>gyldigTlf(v)?"":TLF_FEIL],["j_e","j_err",ep],
+  ["k_fe","k_m1",ep],["k_pn","k_m2",pw],["k_pn2","k_m2",lik("k_pn"),1],["k_e","k_err",ep],["k_t","k_err",v=>gyldigTlf(v)?"":TLF_FEIL],["j_e","j_err",ep],["j_t","j_err",v=>gyldigTlf(v)?"":TLF_FEIL],
   ["j_id","j_err",v=>/^[A-Za-z0-9-]{1,15}$/.test(v)?"":"Sjekk Tolke-ID fra NTR."]];
  const gyldig=(r,el)=>{const v=r[0].indexOf("_p")>0||r[3]?el.value:el.value.trim();return !v||!r[2](v)};
  function sjekk(r){const el=$(r[0]),fe=$(r[1]);if(!el||!fe||!gyldig(r,el))return;el.classList.remove("bad");const m0=r[2]("\u0001x").slice(0,18);if(fe.textContent&&fe.textContent.indexOf(m0)===0)fe.textContent=""}
