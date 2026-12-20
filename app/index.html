@@ -181,7 +181,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "20.12-c";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "20.12-d";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -628,15 +628,22 @@ function iosNett() {   // iPhone: i hvilken nettleser er siden åpnet?
 }
 var SHIKON = '<svg width="14" height="17" viewBox="0 0 20 26" fill="none" stroke="#222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V2M5 7l5-5 5 5M3 11H2v13h16V11h-1"/></svg>';
 function isteg(items) { return items.map(function (t, i) { return '<div class="isteg"><div class="nr">' + (i + 1) + "</div><div>" + t + "</div></div>"; }).join(""); }
+function vNaApne() {   // etter «Jeg har lagt den til»: tolken må selv åpne appen fra hjemskjermen
+  appEl.innerHTML = '<div class="back"><button data-a="lagttilbake">‹ Tilbake</button></div><div class="body"><h1 class="k">Nå åpner du appen fra hjemskjermen</h1>' +
+    '<div class="viktig">Appen i Safari er ikke den samme som appen på hjemskjermen. <b>Varsler slår du på i appen på hjemskjermen.</b></div>' +
+    isteg(["Gå ut av Safari. Sveip opp fra bunnen av skjermen, eller trykk hjem-knappen.", "Trykk på ikonet <b>Tolkeekspert</b> på hjemskjermen.", "Skriv inn e-posten din, og logg inn med koden du får på e-post.", "Trykk <b>Slå på varsler</b>, og velg <b>Tillat</b>."]) +
+    '<div class="liten">Finner du ikke ikonet? Sveip til siste hjemskjermside, eller dra ned midt på skjermen og søk etter «Tolkeekspert».</div></div>' +
+    '<div class="bar"><button class="lenke" data-a="fortsett" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
+}
 function vInstallerIos() {
   var n = iosNett(), h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">';
   if (n === "safari") {
     h += appIkon() + '<h1 class="k">Legg appen på hjemskjermen</h1>' +
       '<div class="viktig"><b>Dette er det viktigste du gjør som tolk hos oss.</b> Uten appen på hjemskjermen og varsler på, får du ikke beskjed om nye oppdrag.</div>' +
-      isteg(['Trykk på <span class="ikn">≡</span> ved adressefeltet nederst', 'Velg <span class="ikn">' + SHIKON + "</span> <b>Del</b>", "Velg <b>Legg til på Hjemskjerm</b>", "Trykk <b>Legg til</b>"]) +
+      isteg(['Trykk på <span class="ikn">≡</span> ved adressefeltet nederst', 'Velg <span class="ikn">' + SHIKON + "</span> <b>Del</b>", "Velg <b>Legg til på Hjemskjerm</b>", "Trykk <b>Legg til</b>", "Gå til hjemskjermen og åpne <b>Tolkeekspert</b>"]) +
       '<div class="liten">Ser du <span class="ikn" style="min-width:0;height:auto;background:none;padding:0">' + SHIKON + "</span> nederst? Trykk den, og gå til steg 3.</div>" +
       '<div class="liten">Ser du ikke Del-valget? Åpne <b>tolkeekspert.no/app</b> i Safari.</div></div>' +
-      '<div class="bar"><button class="s2" data-a="stegvis">Vis med bilder</button><button class="lenke" data-a="fortsett" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
+      '<div class="bar"><button class="p" data-a="lagttil" style="min-height:54px;font-size:17px">Jeg har lagt den til</button><button class="lenke" data-a="stegvis" style="align-self:center">Vis med bilder</button><button class="lenke" data-a="fortsett" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
   } else {
     h += appIkon() + '<h1 class="k">Åpne denne siden i Safari først</h1><p>Appen kan bare legges på hjemskjermen fra Safari.</p>' +
       '<button class="p" data-a="kopier" style="min-height:54px;font-size:17px">Kopier lenke</button>' +
@@ -647,6 +654,7 @@ function vInstallerIos() {
 }
 function vInstaller() {
   var os = finnOs();
+  if (os === "iphone" && ST.iosSide && ST.lagtTil && rute().id !== "steg") return vNaApne();
   if (os === "iphone" && ST.iosSide && rute().id !== "steg" && !ST.installert) return vInstallerIos();
   if (os && rute().id === "steg") return vInstallerSteg(os);
   var h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">';
@@ -657,7 +665,7 @@ function vInstaller() {
     appEl.innerHTML = h; return;
   }
   if (ST.installert) {
-    h += appIkon() + '<h1 class="k">Appen er installert ✓</h1><p>Åpne appen fra hjemskjermen. Der trykker du på «Slå på varsler», og er ferdig.</p>' +
+    h += appIkon() + '<h1 class="k">Appen er installert ✓</h1><p>Åpne appen fra hjemskjermen. Der trykker du på «Slå på varsler», og er ferdig.</p><div class="liten">Finner du ikke ikonet? Sveip opp for å se alle appene, og søk etter «Tolkeekspert».</div>' +
       '<div class="liten">Trenger du hjelp? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div></div><div class="bar"><button class="p" data-a="fortsett" style="min-height:54px">Fortsett</button></div>';
     appEl.innerHTML = h; return;
   }
@@ -895,6 +903,8 @@ var handl = {
     ST.iosSide = true; vInstaller();   // iPhone: Apple tillater ikke installasjon fra siden. Viser veiledning etter hvilken nettleser tolken bruker
   },
   stegvis: function () { gaa("installer/steg"); },
+  lagttil: function () { ST.lagtTil = true; vInstaller(); window.scrollTo(0, 0); },
+  lagttilbake: function () { ST.lagtTil = false; vInstaller(); },
   stegtilbake: function () { gaa("installer"); },
   stegtogg: function (b) {
     var os = finnOs(), g = lesSteg(os), i = +b.dataset.i, y = window.pageYOffset;
