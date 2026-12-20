@@ -181,7 +181,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "20.12-d";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "20.12-e";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -631,7 +631,7 @@ function isteg(items) { return items.map(function (t, i) { return '<div class="i
 function vNaApne() {   // etter «Jeg har lagt den til»: tolken må selv åpne appen fra hjemskjermen
   appEl.innerHTML = '<div class="back"><button data-a="lagttilbake">‹ Tilbake</button></div><div class="body"><h1 class="k">Nå åpner du appen fra hjemskjermen</h1>' +
     '<div class="viktig">Appen i Safari er ikke den samme som appen på hjemskjermen. <b>Varsler slår du på i appen på hjemskjermen.</b></div>' +
-    isteg(["Gå ut av Safari. Sveip opp fra bunnen av skjermen, eller trykk hjem-knappen.", "Trykk på ikonet <b>Tolkeekspert</b> på hjemskjermen.", "Skriv inn e-posten din, og logg inn med koden du får på e-post.", "Trykk <b>Slå på varsler</b>, og velg <b>Tillat</b>."]) +
+    isteg(["Finn appen <b>Tolkeekspert</b> på hjemskjermen, og åpne den.", "Skriv inn e-posten din, og logg inn med koden du får på e-post.", "Trykk <b>Slå på varsler</b>, og velg <b>Tillat</b>."]) +
     '<div class="liten">Finner du ikke ikonet? Sveip til siste hjemskjermside, eller dra ned midt på skjermen og søk etter «Tolkeekspert».</div></div>' +
     '<div class="bar"><button class="lenke" data-a="fortsett" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
 }
