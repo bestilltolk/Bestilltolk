@@ -157,6 +157,19 @@ p{margin:0;font-size:15px;line-height:1.5}
 .sheet input[type=date]{box-sizing:border-box;background:#fff}.sheet .rad{display:flex;gap:10px;align-items:center;font-size:16px}.sheet .rad input{width:22px;height:22px}
 .tomstor .em svg{width:104px;height:auto;display:block}
 .tak{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0}.tak .em{font-size:56px;line-height:1}border:1px dashed #c9d6e0;border-radius:16px;padding:22px 18px;text-align:center;font-size:14.5px;line-height:1.5;color:#5a6a7b}
+.tk-skille{}
+.viktig{background:#fff3e6;border:1px solid #f4d2ad;border-radius:14px;padding:13px 14px;font-size:15px;line-height:1.45;color:#193047}
+.hint{background:#e8590c;color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sjekk{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #e3e9ee}.sjekk:last-child{border:0}
+.sjekk b{display:block;font-size:15.5px;color:#193047}.sjekk .liten{display:block;margin-top:2px}
+.sk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #174b70;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.sk.ok{background:#2f9e5b;border-color:#2f9e5b}
+.stor.ok{width:64px;height:64px;border-radius:50%;background:#2f9e5b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;margin-bottom:12px}
+.stegtopp{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e9ee;padding:10px 20px 10px}
+.stripe{display:flex;gap:5px}.stripe i{flex:1;height:6px;border-radius:3px;background:#dfe7ee}.stripe i.g{background:#2f9e5b}
+.stegk{gap:12px}.stegk .nr{flex:none;width:28px;height:28px;border-radius:50%;background:#174b70;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}.stegk .nr.g{background:#2f9e5b}
+.stegbilde{width:100%;max-width:260px;height:auto;align-self:center;border-radius:6px}
+.stegk button.s2,.stegk button.gjort{min-height:46px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.stegk button.gjort{background:#e3f4ea;color:#1f6b3e;border:0}
 </style>
 </head>
 <body>
@@ -167,7 +180,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "16.12-y";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "20.12-a";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -398,7 +411,7 @@ function oppKort(o) {
 }
 function installBanner() {
   if (standalone() || !mobil()) return "";
-  return '<div class="banner"><div style="flex:1"><b>Legg appen på hjemskjermen</b>Da har du oppdragene ett trykk unna.</div><button data-a="installer">Vis hvordan</button></div>';
+  return '<div class="banner"><div style="flex:1"><b>Legg til appen</b>Det tar under to minutter.</div><button data-a="installer">Vis veiledning</button></div>';
 }
 
 /* ===== Visninger ===== */
@@ -569,7 +582,7 @@ function vProfil() {
   var ul = d.utilg || [];
   var tilgj = '<div class="kort ug" style="gap:12px"><div class="ugkh"><div class="ugic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg></div><div><b>Utilgjengelig</b><div class="liten">' + (ul.length ? "Du får ikke forespørsler i disse tidene. Trykk på en dato for å endre den." : "Er du opptatt, kan du markere det her. Oppdrag du allerede har, blir ikke berørt.") + "</div></div></div>" + ul.map(utilgKort).join("") + '<button class="ugn" data-a="utilgny">+ Marker utilgjengelig</button></div>';
   appEl.innerHTML = toppLinje() + '<div class="body"><h1>Profil</h1><div class="kort pk"><div class="avatar" style="width:54px;height:54px;font-size:21px;flex:none">' + esc(ini) + '</div><div class="pt"><b>' + esc(n) + '</b><span>' + esc(String(d.sprak || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).join(", ")) + '</span><span class="e">' + esc(d.epost || "") + "</span></div></div>" + tilgj + varsler +
-    ((!standalone() && mobil()) ? '<div><button class="lenke" data-a="installer">Legg appen på hjemskjermen</button></div>' : "") +
+    ((!standalone() && mobil()) ? '<div><button class="lenke" data-a="installer">Veiledning: legg appen på hjemskjermen</button></div>' : '<div><button class="lenke" data-a="varselhjelp">Veiledning: varsler</button></div>') +
     '<button class="s2 m" data-a="loggut">Logg ut av denne telefonen</button>' +
     '<div class="liten" style="text-align:center"><a href="https://tolkeekspert.no/#personvern" target="_blank" rel="noopener">Personvern</a></div><div class="liten" style="font-size:12px;opacity:.7;text-align:center">Appversjon ' + VERSJON + "</div></div>" + tabbar("profil");
 }
@@ -593,37 +606,81 @@ function vHjelp(ferdig) {
     '<button class="p" data-a="sendmelding" style="min-height:48px">Send melding</button></div>';
   appEl.innerHTML = toppLinje() + nettLinje() + '<div class="body"><h1>Hjelp og kontakt</h1>' + kontakt + '<div class="sek">Vanlige spørsmål</div>' + faq + "</div>" + tabbar("hjelp");
 }
+/* ===== Installasjon og varsler (v20.12): kort forklaring, én stor knapp, steg for steg som valg ===== */
+var IOSSTEG = [["Trykk på de tre strekene nederst i Safari.", "ios1.png"], ["Bla ned og velg «Legg til på Hjemskjerm».", "ios2.png"], ["Trykk «Legg til» øverst til høyre.", "ios3.png"], ["Åpne appen fra hjemskjermen.", "ios4.png"], ["Trykk «Slå på varsler», og velg «Tillat».", "ios5.png"]];
+var ANDSTEG = [["Trykk på «Installer appen».", "and1.png"], ["Trykk på «Installer».", "and2.png"], ["Åpne appen fra hjemskjermen.", "and3.png"], ["Trykk «Slå på varsler», og velg «Tillat».", "and4.png"]];
+var APPURL = "https://tolkeekspert.no/app/";
+function finnOs() {
+  if (!ST.os && !ST.osM) { var ua = navigator.userAgent; ST.os = /iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Android/.test(ua) ? "android" : ""; }   // telefonen sier selv hva den er. Kjennes den ikke igjen, spørres det
+  return ST.os;
+}
+function appIkon() { return '<div style="width:64px;height:64px;border-radius:15px;overflow:hidden;margin-bottom:12px"><img src="icon-192.png" width="64" height="64" alt=""></div>'; }
+function sjekkRad(ok, tittel, under) {
+  return '<div class="sjekk"><div class="sk' + (ok ? " ok" : "") + '" aria-hidden="true">' + (ok ? "✓" : "") + '</div><div><b>' + esc(tittel) + "</b>" + (under ? '<span class="liten">' + esc(under) + "</span>" : "") + "</div></div>";
+}
+function lesSteg(os) { try { return JSON.parse(localStorage.getItem("tk_steg_" + os) || "[]"); } catch (x) { return []; } }
 function vInstaller() {
-  if (!ST.os && !ST.osM) { var ua = navigator.userAgent; ST.os = /iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : /Android/.test(ua) ? "android" : ""; }   // telefonen sier selv hva den er. Kjennes den ikke igjen, vises valget som før
-  var velkommen = !!ST.velkommen, os = ST.os, h;
-  h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body"><h1 class="k">' + (velkommen ? "Avtalen er signert. Velkommen!" : "Legg appen på hjemskjermen") + "</h1>" +
-    "<p>" + (PUSH_PA ? "Legg appen på hjemskjermen. Da får du hver forespørsel som varsel, og den første som svarer, får oppdraget." : "Legg appen på hjemskjermen, så har du oppdragene ett trykk unna. Nye forespørsler ser du med en gang du åpner appen, og de kommer fortsatt på e-post.") + "</p>";
+  var os = finnOs();
+  if (os && rute().id === "steg") return vInstallerSteg(os);
+  var h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">';
   if (!os) {
-    h += '<div style="font-size:16px;font-weight:600;margin-top:4px">Hvilken telefon har du?</div><div class="tlf">' +
+    h += '<h1 class="k">Legg appen på hjemskjermen</h1><div style="font-size:16px;font-weight:600;margin-top:4px">Hvilken telefon har du?</div><div class="tlf">' +
       '<button data-a="os" data-os="iphone">' + IKON_TLF.replace("RX", "7").replace("<PRIKK/>", '<rect x="14" y="6" width="12" height="4" rx="2" fill="#174b70" stroke="none"/>') + "iPhone</button>" +
-      '<button data-a="os" data-os="android">' + IKON_TLF.replace("RX", "5").replace("<PRIKK/>", '<circle cx="20" cy="8" r="2.4" fill="#174b70" stroke="none"/>') + "Android</button></div>";
-  } else if (os === "iphone") {
-    var del = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#174b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-left:auto"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>';
-    if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)) h += '<div class="gul">Du bruker ikke Safari. På iPhone må appen legges til fra Safari. Åpne <b>tolkeekspert.no/app</b> i Safari først.</div>';
-    var sv = function (inn) { return '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#174b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 6px">' + inn + "</svg>"; };
-    var chip = function (ikon, t) { return '<div style="flex:1;border:1px solid #e3e9ee;border-radius:12px;padding:10px 6px 9px;text-align:center;font-size:12.5px;line-height:1.3;background:#f3f7fa">' + ikon + t + "</div>"; };
-    h += '<div class="kort" style="padding:4px 18px;gap:0"><div class="trinn"><div class="nr">1</div><div>Trykk på de <b>tre strekene</b> nederst i Safari.<div style="display:flex;align-items:center;gap:12px;margin-top:8px;border:1px solid #e3e9ee;border-radius:12px;padding:10px 12px;background:#f3f7fa"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#174b70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 7h16M4 12h16M4 17h16"/></svg><div style="font-size:15px;line-height:1.35">Tre streker, nederst til høyre.</div></div></div></div><div class="trinn"><div class="nr">2</div><div>I menyen som kommer opp, trykk på <b>Del</b>. Bla ned og velg <b>Legg til på Hjem-skjerm</b>, og trykk <b>Legg til</b>.</div></div><div class="trinn"><div class="nr">3</div><div>Åpne appen fra hjemskjermen og ' + (PUSH_PA ? "trykk <b>Slå på varsler</b>." : "logg inn med en kode på e-post. Det gjør du bare én gang.") + '</div></div></div>' +
-      '<div class="gul">Kom du hit fra en e-post? Åpne lenken i Safari, ellers finner du ikke Del-knappen. <button class="lenke" data-a="kopier" style="font-size:13.5px">Kopier lenken</button></div>' +
-      (PUSH_PA ? '<div class="liten">På iPhone virker varsler bare når appen ligger på hjemskjermen.</div>' : "") +
-      '<div class="liten">Trenger du hjelp med dette? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div>' +
-      '<div><button class="lenke" data-a="os" data-os="">Jeg har en annen telefon</button></div>';
-  } else {
-    h += '<div class="kort" style="gap:12px">' + (ST.installert ? '<div style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div style="font-size:15px;font-weight:600">Appen er installert</div></div><div style="font-size:14px;line-height:1.45">Åpne appen fra startskjermen og logg inn med en kode på e-post. Det gjør du bare én gang.</div>' :
-      '<button class="p" data-a="installer-android" style="min-height:48px">Installer appen</button><div class="liten">Vises ikke knappen? Åpne siden i Chrome, trykk på menyen med de tre prikkene og velg <b>Installer app</b>.</div>') + '</div><div><button class="lenke" data-a="os" data-os="">Jeg har en annen telefon</button></div>';
+      '<button data-a="os" data-os="android">' + IKON_TLF.replace("RX", "5").replace("<PRIKK/>", '<circle cx="20" cy="8" r="2.4" fill="#174b70" stroke="none"/>') + "Android</button></div></div>";
+    appEl.innerHTML = h; return;
   }
-  h += "</div>" + (os ? '<div class="bar"><button class="p" data-a="fortsett">Fortsett</button></div>' : "");
+  if (ST.installert) {
+    h += appIkon() + '<h1 class="k">Appen er installert ✓</h1><p>Åpne appen fra hjemskjermen. Der trykker du på «Slå på varsler», og er ferdig.</p>' +
+      '<div class="liten">Trenger du hjelp? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div></div><div class="bar"><button class="p" data-a="fortsett" style="min-height:54px">Fortsett</button></div>';
+    appEl.innerHTML = h; return;
+  }
+  if (ST.velkommen) h += '<div class="chip" style="background:#e3f4ea;color:#1f6b3e;align-self:flex-start;font-size:14px;padding:6px 12px">✓ Avtalen er signert. Velkommen!</div>';
+  if (os === "iphone" && /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent)) h += '<div class="gul">Du bruker ikke Safari. På iPhone må appen legges til fra Safari. Åpne <b>tolkeekspert.no/app</b> i Safari først. <button class="lenke" data-a="kopier" style="font-size:13.5px">Kopier lenken</button></div>';
+  if (ST.hint && os === "iphone") h += '<div class="hint">Velg «Legg til på Hjemskjerm» i menyen under, og trykk «Legg til».</div>';
+  h += appIkon() + '<h1 class="k">Legg appen på hjemskjermen</h1>' +
+    '<div class="viktig"><b>Dette er det viktigste du gjør som tolk hos oss.</b> Uten appen på hjemskjermen og varsler på, får du ikke beskjed om nye oppdrag.</div>' +
+    '<p>Det er veldig enkelt. Trykk på knappen, så tar vi deg gjennom resten.</p>' +
+    (os === "iphone" ? '<div class="liten">På iPhone virker varsler bare når appen ligger på hjemskjermen.</div>' : "") +
+    '<div class="liten">Trenger du hjelp? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div>' +
+    '<div><button class="lenke" data-a="os" data-os="">Jeg har en annen telefon</button></div></div>' +
+    '<div class="bar"><button class="p" data-a="installer-start" style="min-height:54px;font-size:17px">Installer appen</button>' +
+    '<button class="lenke" data-a="stegvis" style="align-self:center">Trenger du hjelp? Vis steg for steg</button>' +
+    '<button class="lenke" data-a="fortsett" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
+  appEl.innerHTML = h;
+}
+function vInstallerSteg(os) {
+  var liste = os === "iphone" ? IOSSTEG : ANDSTEG, gjort = lesSteg(os), n = 0;
+  for (var i = 0; i < liste.length; i++) if (gjort[i]) n++;
+  var h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="stegtopp"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px"><button class="lenke" data-a="stegtilbake" style="font-size:14px">‹ Tilbake</button><span>' + n + " av " + liste.length + ' gjort</span></div><div class="stripe">' +
+    liste.map(function (x, i) { return '<i class="' + (gjort[i] ? "g" : "") + '"></i>'; }).join("") + '</div></div><div class="body"><h1 class="k" style="font-size:24px">Steg for steg</h1>';
+  liste.forEach(function (x, i) {
+    var g = !!gjort[i];
+    h += '<div class="kort stegk' + (g ? " ferdig" : "") + '"><div style="display:flex;gap:10px;align-items:center"><div class="nr' + (g ? " g" : "") + '">' + (g ? "✓" : i + 1) + '</div><div style="font-size:15.5px;font-weight:600;line-height:1.35">' + esc(x[0]) + "</div></div>" +
+      (g ? "" : '<img src="img/' + x[1] + '" alt="Slik ser det ut på telefonen" loading="lazy" class="stegbilde">') +
+      '<button class="' + (g ? "gjort" : "s2") + '" data-a="stegtogg" data-i="' + i + '">' + (g ? "✓ Gjort" : "Jeg har gjort dette") + "</button></div>";
+  });
+  h += '<div class="liten" style="text-align:center">Står du fast? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div></div>';
   appEl.innerHTML = h;
 }
 function vVarsler() {
-  appEl.innerHTML = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body"><h1 class="k">Få forespørslene som varsel</h1>' +
-    "<p>Da får du beskjed med en gang en kunde trenger tolk, og den første som svarer, får oppdraget.</p>" +
-    '<div class="kort" style="gap:6px"><div style="font-size:15px;font-weight:600">Telefonen spør deg</div><div class="liten" style="font-size:14px">Trykk <b>Slå på varsler</b>, og velg <b>Tillat</b> når telefonen spør. Du kan slå varslene av og på igjen i Profil.</div></div>' +
-    '<div><button class="lenke" data-a="ikkenaa">Ikke nå</button></div></div><div class="bar"><button class="p" data-a="varslerstart">Slå på varsler</button></div>';
+  var ps = pushStatus(), os = finnOs() || (/iPhone|iPad/.test(navigator.userAgent) ? "iphone" : "android");
+  var h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">' + appIkon();
+  var rad1 = sjekkRad(standalone(), "Appen er på hjemskjermen", standalone() ? "" : "Åpne appen fra hjemskjermen for å slå på varsler.");
+  if (ps === "pa") {
+    h += '<div class="stor ok" aria-hidden="true">✓</div><h1 class="k">Alt er klart!</h1><p>Du får nå beskjed med en gang et oppdrag kommer.</p><div class="kort" style="padding:2px 16px;gap:0">' + rad1 + sjekkRad(true, "Varsler er på") + '</div></div><div class="bar"><button class="p" data-a="gaatilapp" style="min-height:54px">Gå til appen</button></div>';
+  } else if (ps === "ustotta") {
+    h += '<h1 class="k">Varsler støttes ikke her</h1><p>Denne nettleseren kan ikke vise varsler. Du får forespørslene på e-post, og de ligger i appen.</p></div><div class="bar"><button class="p" data-a="gaatilapp" style="min-height:54px">Gå til appen</button></div>';
+  } else if (ps === "blokkert") {
+    var tr = os === "iphone" ? ["Åpne <b>Innstillinger</b> på telefonen.", "Velg <b>Varsler</b>, og deretter <b>Tolkeekspert</b>.", "Slå på <b>Tillat varsler</b>."] : ["Hold inne <b>appikonet</b> på hjemskjermen, og velg <b>Appinfo</b>.", "Trykk på <b>Varsler</b>.", "Slå på <b>Tillat varsler</b>."];
+    h += '<h1 class="k">Varsler er blokkert</h1><p>Telefonen har blokkert varsler fra Tolkeekspert. Du må slå dem på selv. Det tar under ett minutt.</p><div class="kort" style="padding:2px 16px;gap:0">' + rad1 + sjekkRad(false, "Varsler", "Telefonen har blokkert dem.") + '</div>' +
+      '<div class="kort" style="padding:4px 18px;gap:0">' + tr.map(function (t, i) { return '<div class="trinn"><div class="nr">' + (i + 1) + "</div><div>" + t + "</div></div>"; }).join("") + "</div>" +
+      (os === "iphone" ? '<div class="liten">Hjelper ikke det? Slett appen fra hjemskjermen og legg den til på nytt, så spør telefonen deg igjen.</div>' : "") +
+      '<div class="liten">Sliter du med dette? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div></div><div class="bar"><button class="p" data-a="varslersjekk" style="min-height:54px">Jeg har slått på varsler</button><button class="lenke" data-a="ikkenaa" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
+  } else {
+    h += '<h1 class="k">Nesten ferdig</h1><p>Slå på varsler, så får du beskjed med en gang et oppdrag kommer.</p><div class="kort" style="padding:2px 16px;gap:0">' + rad1 + sjekkRad(false, "Varsler") + '</div></div>' +
+      '<div class="bar"><button class="p" data-a="varslerstart" style="min-height:54px;font-size:17px">Slå på varsler</button><div class="liten" style="text-align:center">Telefonen spør deg. Velg «Tillat».</div><button class="lenke" data-a="ikkenaa" style="align-self:center;font-size:14px">Gjør det senere</button></div>';
+  }
+  appEl.innerHTML = h;
 }
 function vLaster(t) { appEl.innerHTML = '<div class="sentrert"><div class="spinn" role="status" aria-label="' + esc(t) + '"></div><p>' + esc(t) + "</p></div>"; }
 
@@ -794,9 +851,32 @@ var handl = {
   loggut: function () { loggUt(false); },
   installer: function () { gaa("installer"); },
   os: function (b) { ST.os = b.dataset.os; ST.osM = 1; vInstaller(); },
-  "installer-android": function (b) {
-    if (installHendelse) { installHendelse.prompt(); installHendelse.userChoice.then(function (v) { if (v.outcome === "accepted") { ST.installert = true; vInstaller(); } installHendelse = null; }); }
-    else toast("Åpne menyen i Chrome (de tre prikkene) og velg Installer app.");
+  "installer-start": function () {
+    var os = finnOs();
+    if (os === "android") {
+      if (installHendelse) { var ev = installHendelse; installHendelse = null; ev.prompt(); ev.userChoice.then(function (v) { if (v.outcome === "accepted") { ST.installert = true; vInstaller(); } else installHendelse = null; }); }
+      else gaa("installer/steg");   // ingen automatisk installasjon tilgjengelig: vis stegene
+      return;
+    }
+    if (navigator.share) {   // iPhone: åpner delingsmenyen direkte. Selve «Legg til på Hjemskjerm» må tolken velge selv (Apple tillater ikke mer)
+      ST.hint = true; vInstaller();
+      navigator.share({ title: "Tolkeekspert", url: APPURL }).then(function () { ST.hint = false; vInstaller(); }, function (e) { ST.hint = false; if (e && e.name !== "AbortError") gaa("installer/steg"); else vInstaller(); });
+    } else gaa("installer/steg");
+  },
+  stegvis: function () { gaa("installer/steg"); },
+  stegtilbake: function () { gaa("installer"); },
+  stegtogg: function (b) {
+    var os = finnOs(), g = lesSteg(os), i = +b.dataset.i, y = window.pageYOffset;
+    g[i] = !g[i]; sett("tk_steg_" + os, JSON.stringify(g)); vInstallerSteg(os); window.scrollTo(0, y);
+  },
+  gaatilapp: function () { sessionStorage.setItem("tk_wiz", "1"); ST.velkommen = false; gaa(""); },
+  varslersjekk: function (b) {
+    return medVent(b, function () {
+      if (pushStotte() && Notification.permission === "granted") return registrerPush().then(function (r) { if (!r.ok) toast("Kunne ikke slå på varsler. Prøv igjen."); vVarsler(); }, function () { toast("Kunne ikke slå på varsler. Prøv igjen."); vVarsler(); });
+      if (pushStotte() && Notification.permission === "default") return slaaPaPush().then(function () { vVarsler(); });
+      toast("Varsler er fortsatt blokkert. Sjekk trinnene og prøv igjen.");
+      return Promise.resolve();
+    });
   },
   fortsett: function () { sessionStorage.setItem("tk_wiz", "1"); ST.velkommen = false; gaa(""); },
   bryter: function (b) {
@@ -808,14 +888,14 @@ var handl = {
   varslerpa: function (b) {
     return medVent(b, function () { return slaaPaPush().then(function (r) { if (r.ok) toast("Varsler er på."); else if (!r.nektet) toast("Kunne ikke slå på varsler. Prøv igjen."); tegn(); }); }, b.closest(".banner"));
   },
-  varselhjelp: function () { gaa("profil"); },
+  varselhjelp: function () { gaa("varsler"); },
   kopier: function () {
     var u = "https://tolkeekspert.no/app/";
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(u).then(function () { toast("Lenken er kopiert. Lim den inn i Safari."); }, function () { toast("Skriv tolkeekspert.no/app i Safari."); });
     toast("Skriv tolkeekspert.no/app i Safari.");
   },
   varslerstart: function (b) {
-    return medVent(b, function () { return slaaPaPush().then(function (r) { if (r.ok) toast("Varsler er på."); else if (!r.nektet) toast("Kunne ikke slå på varsler. Du kan prøve igjen i Profil."); gaa(""); }); });
+    return medVent(b, function () { return slaaPaPush().then(function (r) { if (!r.ok && !r.nektet) toast("Kunne ikke slå på varsler. Prøv igjen."); vVarsler(); }); });
   },
   ikkenaa: function () { sett("tk_spurt", "1"); gaa(""); },
   nymelding: function () { vHjelp(false); },
