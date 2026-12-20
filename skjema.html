@@ -21,7 +21,7 @@
   var W = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
   var q = new URLSearchParams(location.search), b = q.get("a"), e = q.get("e") || "", t = q.get("t") || "";
   var gammel = W + (location.search || "");
-  if (b !== "tolk1" && b !== "tolk2") { location.replace(gammel); return; }   // alt annet åpnes som før
+  if (b !== "tolk1" && b !== "tolk2" && b !== "tolk3") { location.replace(gammel); return; }   // alt annet åpnes som før
   document.getElementById("ls_l").href = gammel;
   var treg = setTimeout(function () { document.getElementById("ls_fb").style.display = "block"; }, 7000);
 
