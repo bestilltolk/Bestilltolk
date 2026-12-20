@@ -180,7 +180,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "20.12-a";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "20.12-b";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -662,6 +662,14 @@ function vInstallerSteg(os) {
   h += '<div class="liten" style="text-align:center">Står du fast? Kontakt oss på <a href="mailto:post@tolkeekspert.no">post@tolkeekspert.no</a>.</div></div>';
   appEl.innerHTML = h;
 }
+function vPc() {
+  appEl.innerHTML = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">' + appIkon() + '<h1 class="k">Appen er laget for telefonen</h1>' +
+    '<div class="viktig"><b>Åpne e-posten på telefonen</b> for å legge appen på hjemskjermen og slå på varsler. Da får du beskjed med en gang et oppdrag kommer.</div>' +
+    '<p style="margin:0">Eller skann koden med kameraet på telefonen:</p><div style="align-self:center;background:#fff;border:1px solid #e3e9ee;border-radius:14px;padding:12px"><img src="img/qr-app.png" width="170" height="170" alt="QR-kode til tolkeekspert.no/app"></div>' +
+    '<div class="liten" style="text-align:center">Du logger inn på telefonen med en kode på e-post.</div></div>' +
+    '<div class="bar"><button class="lenke" data-a="fortsettpc" style="align-self:center;font-size:15px">Fortsett på PC</button></div>';
+}
+function skalViseTilPc() { return !mobil() && !standalone() && !lagret("tk_pcsett"); }
 function vVarsler() {
   var ps = pushStatus(), os = finnOs() || (/iPhone|iPad/.test(navigator.userAgent) ? "iphone" : "android");
   var h = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">' + appIkon();
@@ -698,6 +706,7 @@ function tegn() {
   if (r.v === "hjelp") return vHjelp(false);
   if (r.v === "varsler") return vVarsler();
   if (r.v === "installer") return vInstaller();
+  if (r.v === "pc") return vPc();
   vOppdrag();
 }
 
@@ -869,6 +878,7 @@ var handl = {
     var os = finnOs(), g = lesSteg(os), i = +b.dataset.i, y = window.pageYOffset;
     g[i] = !g[i]; sett("tk_steg_" + os, JSON.stringify(g)); vInstallerSteg(os); window.scrollTo(0, y);
   },
+  fortsettpc: function () { sett("tk_pcsett", "1"); ST.velkommen = false; gaa(""); },
   gaatilapp: function () { sessionStorage.setItem("tk_wiz", "1"); ST.velkommen = false; gaa(""); },
   varslersjekk: function (b) {
     return medVent(b, function () {
@@ -955,7 +965,8 @@ function innlogget(r, fraLenke) {
   var klar = r.h && r.h.ok ? (bruk(r.h), Promise.resolve()) : hent(true);   // lenke fra e-post gir dataene i samme kall, så appen åpnes uten ekstra ventetid
   klar.then(function () {
     if (PUSH_PA && pushStotte() && Notification.permission === "granted" && !lagret("tk_valgtav")) registrerPush().then(function () { tegn(); }).catch(function () {});   // ny innlogging på en telefon som allerede har gitt tillatelse
-    if (skalSpoerrePush()) location.hash = "#/varsler";
+    if (skalViseTilPc()) location.hash = "#/pc";
+    else if (skalSpoerrePush()) location.hash = "#/varsler";
     else if (mobil() && !standalone() && (ST.velkommen || !sessionStorage.getItem("tk_wiz"))) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
     else if (!location.hash || location.hash === "#/installer") location.hash = "#/";
     tegn();
@@ -988,7 +999,8 @@ if ("serviceWorker" in navigator) {
   if (ST.s) {
     if (!ST.data) ST.venter = true;
     if (mobil() && !standalone() && !sessionStorage.getItem("tk_wiz")) { sessionStorage.setItem("tk_wiz", "1"); location.hash = "#/installer"; }
-    if (skalSpoerrePush() && (!location.hash || location.hash === "#/")) location.hash = "#/varsler";
+    if (skalViseTilPc() && (!location.hash || location.hash === "#/")) location.hash = "#/pc";
+    else if (skalSpoerrePush() && (!location.hash || location.hash === "#/")) location.hash = "#/varsler";
     tegn(); hent(true); pushVedStart();
   } else vLogin("epost", "");
 })();
