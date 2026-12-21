@@ -182,7 +182,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "21.12-a";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "21.12-c";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -233,7 +233,7 @@ function api(fn, arg, keepalive) {
   return fetch(API, { method: "POST", body: JSON.stringify({ a: "app", fn: fn, arg: arg }), keepalive: !!keepalive, signal: ctl ? ctl.signal : undefined })
     .then(function (r) { return r.json(); })
     .then(function (x) { clearTimeout(tid); return x; })
-    .catch(function () { clearTimeout(tid); return { ok: false, nett: true, melding: "Ingen kontakt med Tolkeekspert. Sjekk nettet og prøv igjen." }; });
+    .catch(function (er) { clearTimeout(tid); return { ok: false, nett: true, art: String((er && er.name) || "?").slice(0, 20) + (er && er.message ? ": " + String(er.message).slice(0, 40) : ""), melding: "Ingen kontakt med Tolkeekspert. Sjekk nettet og prøv igjen." }; });
 }
 function medVent(btn, fn, ankerEl) {
   if (!btn || btn.disabled) return Promise.resolve();
@@ -417,10 +417,10 @@ function installBanner() {
 }
 
 /* ===== Visninger ===== */
-function vLogin(trinn, e) {
+function vLogin(trinn, e, notis) {
   var kode = trinn === "kode";
   appEl.innerHTML = '<div class="top"><div class="logo">Tolkeekspert</div></div><div class="body">' +
-    (kode ? '<h1 class="k">Skriv inn koden</h1><p>Vi har sendt en kode med seks sifre til <b>' + esc(e) + '</b>. Koden virker i ti minutter.</p>' +
+    (kode ? '<h1 class="k">Skriv inn koden</h1><p>Vi har sendt en kode med seks sifre til <b>' + esc(e) + '</b>. Koden virker i ti minutter.</p>' + (notis ? '<div class="info">' + esc(notis) + "</div>" : "") +
       '<div class="in"><label for="kode">Kode</label><input id="kode" class="kode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>' +
       '<div class="sender" id="sender" role="status"><i></i><span>Sender ny kode …</span></div><div class="okmld" id="okmld" role="status">✓ Ny kode er sendt til e-posten din. Bruk den nyeste koden.</div><div><button class="lenke" data-a="nykode" id="nykode">Send ny kode</button></div><div class="liten">Du blir husket på denne telefonen, så du slipper å logge inn hver gang.</div>'
     : '<h1 class="k">Logg inn</h1><p>Skriv inn e-postadressen du har hos oss, så sender vi deg en engangskode. Du trenger ikke passord.</p>' +
@@ -818,7 +818,7 @@ var handl = {
   sendkode: function (b) {
     var e = document.getElementById("epost").value.trim(); feilTekst("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return feilTekst("Skriv inn en gyldig e-postadresse.");
-    return medVent(b, function () { return api("kode", { e: e }).then(function (r) { if (!r.ok) return feilTekst(r.melding); ST.loginE = e; vLogin("kode", e); document.getElementById("kode").focus(); }); });
+    return medVent(b, function () { return api("kode", { e: e }).then(function (r) { if (!r.ok && !r.nett) return feilTekst(r.melding); ST.loginE = e; vLogin("kode", e); document.getElementById("kode").focus(); }); });
   },
   nykode: function (b) {
     if (!ST.loginE || b.disabled) return;
@@ -826,7 +826,7 @@ var handl = {
     feilTekst(""); if (ok) ok.classList.remove("vis"); if (snd) snd.classList.add("vis"); b.disabled = true;
     return api("kode", { e: ST.loginE }).then(function (r) {
       if (snd) snd.classList.remove("vis");
-      if (r.ok) { if (ok) ok.classList.add("vis"); if (inp) { inp.value = ""; inp.focus(); } var n = 20, t0 = b.textContent; b.textContent = "Send ny kode (" + n + ")"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.disabled = false; b.textContent = t0; } else b.textContent = "Send ny kode (" + n + ")"; }, 1000); }
+      if (r.ok || r.nett) { if (ok) ok.classList.add("vis"); if (inp) { inp.value = ""; inp.focus(); } var n = 20, t0 = b.textContent; b.textContent = "Send ny kode (" + n + ")"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.disabled = false; b.textContent = t0; } else b.textContent = "Send ny kode (" + n + ")"; }, 1000); }
       else { b.disabled = false; feilTekst(r.melding); }
     });
   },
