@@ -124,6 +124,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 .sentrert{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;text-align:center;padding:40px 24px}
 .spinn{width:34px;height:34px;border:4px solid #dbe7f0;border-top-color:#174b70;border-radius:50%;animation:rot .9s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
+.lenke:disabled{text-decoration:none;color:#5a6a7b;cursor:default;font-variant-numeric:tabular-nums}
 .okmld{display:none;align-items:center;gap:8px;background:#e3f4ea;color:#1f6b3e;border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600}.okmld.vis{display:flex;animation:okinn .25s ease-out}@keyframes okinn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.sender{display:none;align-items:center;gap:8px;color:#14496e;font-size:14.5px;font-weight:600}.sender.vis{display:flex}.sender i{width:16px;height:16px;border:2.5px solid #bcd3e4;border-top-color:#14496e;border-radius:50%;animation:snu .8s linear infinite}@keyframes snu{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#193047;color:#fff;font-size:14px;border-radius:12px;padding:11px 16px;max-width:88%;z-index:9;text-align:center}
 .tomstor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 20px 60px}
@@ -182,7 +183,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "21.12-c";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "21.12-d";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -813,12 +814,24 @@ function utilgIKo(fn, arg) {   // lagrer i bakgrunnen, i rekkefølge. Tolken ven
 function utilgFeil(t) { var f = document.getElementById("ufeil"); if (f) f.textContent = t || ""; }
 
 /* ===== Handlinger ===== */
+function kodeNed(sek) {   // synlig nedtelling (m:ss) til tolken kan be om ny kode
+  var b = document.getElementById("nykode"), n = sek;
+  if (!b) return;
+  if (ST.nedIv) clearInterval(ST.nedIv);
+  var vis = function () { return "Ny kode kan bestilles om " + Math.floor(n / 60) + ":" + ("0" + (n % 60)).slice(-2); };
+  b.disabled = true; b.textContent = vis();
+  ST.nedIv = setInterval(function () {
+    n--;
+    if (!document.body.contains(b) || n <= 0) { clearInterval(ST.nedIv); ST.nedIv = null; if (document.body.contains(b)) { b.disabled = false; b.textContent = "Send ny kode"; } }
+    else b.textContent = vis();
+  }, 1000);
+}
 function feilTekst(t) { var f = document.getElementById("feil"); if (f) f.textContent = t || ""; }
 var handl = {
   sendkode: function (b) {
     var e = document.getElementById("epost").value.trim(); feilTekst("");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return feilTekst("Skriv inn en gyldig e-postadresse.");
-    return medVent(b, function () { return api("kode", { e: e }).then(function (r) { if (!r.ok && !r.nett) return feilTekst(r.melding); ST.loginE = e; vLogin("kode", e); document.getElementById("kode").focus(); }); });
+    return medVent(b, function () { return api("kode", { e: e }).then(function (r) { if (!r.ok && !r.nett) return feilTekst(r.melding); ST.loginE = e; vLogin("kode", e); kodeNed(120); document.getElementById("kode").focus(); }); });
   },
   nykode: function (b) {
     if (!ST.loginE || b.disabled) return;
@@ -826,7 +839,7 @@ var handl = {
     feilTekst(""); if (ok) ok.classList.remove("vis"); if (snd) snd.classList.add("vis"); b.disabled = true;
     return api("kode", { e: ST.loginE }).then(function (r) {
       if (snd) snd.classList.remove("vis");
-      if (r.ok || r.nett) { if (ok) ok.classList.add("vis"); if (inp) { inp.value = ""; inp.focus(); } var n = 20, t0 = b.textContent; b.textContent = "Send ny kode (" + n + ")"; var iv = setInterval(function () { n--; if (n <= 0 || !document.body.contains(b)) { clearInterval(iv); b.disabled = false; b.textContent = t0; } else b.textContent = "Send ny kode (" + n + ")"; }, 1000); }
+      if (r.ok || r.nett) { if (ok) ok.classList.add("vis"); if (inp) { inp.value = ""; inp.focus(); } kodeNed(120); }
       else { b.disabled = false; feilTekst(r.melding); }
     });
   },
