@@ -183,7 +183,7 @@ p{margin:0;font-size:15px;line-height:1.5}
 "use strict";
 /* ===== Innstillinger ===== */
 var API = "https://script.google.com/macros/s/AKfycbxHhM-JQf8VOqmDgbLKISYVBiuHjlSTKb5e7iNaVtjlrFPrKf5SVaHqQ_GVHwMqYAu9zQ/exec";
-var VERSJON = "21.12-d";   // vises nederst i Profil, så man ser hvilken versjon som kjører
+var VERSJON = "22.12-a";   // vises nederst i Profil, så man ser hvilken versjon som kjører
 var PUSH_PA = true;   // push-varsler (fase 2). Styrer tekstene i veiviseren, varselbryteren i profilen og varselbanneret.
 var ARSAKER = ["Sykdom", "Nødsfall i familien", "Teknisk problem", "Annen årsak"];
 var ST = { s: localStorage.getItem("tk_s") || "", data: null, sist: 0, nett: true, flash: "", os: "", installert: false };
@@ -462,6 +462,7 @@ function vForesporsel(id) {
   if (erFremmote(o.metode)) f += felt("Hvor", esc(by(o.sted) || o.sted)) + (o.rv != null ? felt("Reisetid fra deg", "ca. " + esc(o.rv) + " min hver vei") : "");
   if (o.dial) f += felt("Ønsket dialekt", esc(o.dial));
   if (o.fag) f += felt("Fagfelt", esc(o.fag));
+  if (o.fag === "Juridisk og rettsvesen") f += felt("Dokumenter", "Kunden får e-posten din når du tar oppdraget, og kan sende deg dokumenter til forberedelse.");
   if (o.info) f += felt("Kommentar", esc(o.info));
   f += felt("Kunde", esc(o.kunde));
   var hon = "";
