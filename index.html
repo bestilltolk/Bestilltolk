@@ -196,6 +196,9 @@ footer{background:var(--ink);color:#e8eef4;padding:32px 8%;text-align:center;fon
 .fc:hover{border-color:var(--blue)}
 .fc.sel{border:2px solid var(--blue);background:var(--soft);padding:11px 13px}
 .fc small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.fc.snart,.fc.snart:hover{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#eef1f4;border:1px dashed #cfd8e0;color:#5f6d7a;cursor:not-allowed;box-shadow:none}.fc.snart em{font-style:normal;font-size:12.5px;white-space:nowrap}
+.fannet{border:1px solid #cfd8e0;border-radius:11px;background:var(--soft);padding:16px 14px;font-size:14.5px;line-height:1.45}.fannet a{display:block;margin-top:12px;text-align:center;text-decoration:none}
+@media(prefers-color-scheme:dark){html .fc.snart,html .fc.snart:hover{background:#131f2b;border-color:#2c3b4a;color:#93a3b3}.fannet{border-color:#2c4963}}
 .fc.dim{color:#5f6f7e;border-style:dashed}
 .flock{border:1.5px dashed #cfd8e0;border-radius:11px;padding:18px 14px;color:#5f6f80;font-size:14px;text-align:center;line-height:1.45}
 .flock svg{display:block;margin:0 auto 8px}
@@ -1060,6 +1063,7 @@ const QE=QA.concat([
 ]);
 let FLOW0=0;function openFlow(m){NAV=[];const kl0=$("kontolinje");if(kl0)kl0.style.display="none";ordTilb(false);FLOW0=performance.now();nullstillAuth();modus=m;vals={};i=0;editing=false;fant=null;lastK=null;SIDER.forEach(x=>{if(x!=="booking"){const e=$(x);if(e)e.style.display="none"}});$("booking").style.display="block";window.scrollTo(0,0);
  samme=null;$("headlabel").textContent=m==="bestill"?"Bestill tolk":m==="endre"?"Endre et oppdrag":m==="samme"?"Bestill samme tolk igjen":"Avbestill et oppdrag";
+ if(m==="bestill")hentSprak();
  if(m==="bestill"){if(konto){startKonto();return}$("auth").style.display="block";$("wizard").style.display="none";const s0=hentS();
   if(s0){visA("a9");api({a:"profil",s:s0}).then(r=>{if(r.ok){SES=s0;konto=r.profil;startKonto()}else{if(r.utlopt)glemS();visA("a0")}})}else visA("a0")}
  else startGuest()}
@@ -1409,7 +1413,7 @@ async function slettKonto(){const b=$("sl_b");b.disabled=true;b.textContent="Sle
  const r=await api({a:"slett",s:SES,tilb:$("sl_t").value.trim()});
  if(r.ok){glemS();SES="";konto=null;$("sl_inn").style.display="none";$("sl_ferdig").style.display="";window.scrollTo(0,0)}
  else if(r.utlopt)utloptKonto();else{b.disabled=false;b.textContent="Ja, slett kontoen min";$("sl_m").textContent=r.melding||"Noe gikk galt. Prøv igjen."}}
-function startKonto(){forvarm();vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe};
+function startKonto(){forvarm();hentSprak();vals={};const m={company:konto.firma,orgnr:konto.org,email:konto.epost,invoiceemail:konto.fe};
  Object.keys(m).forEach(k=>{if(m[k])vals[k]=m[k]});
  $("who").innerHTML="";
  startedAt=Date.now();modus="bestill";i=0;editing=false;retur=null;lastK=null;$("home").style.display="none";$("booking").style.display="block";
@@ -1470,7 +1474,7 @@ async function sendEndre(){
  }catch(e){b.disabled=false;b.textContent="Send endring";$("err2").textContent=e.message||"Noe gikk galt. Prøv igjen."}
 }
 function startSamme(data,id,e,t){
- modus="bestill";samme={id:id,e:e,t:t||""};vals=Object.assign({},data);editing=false;retur=null;lastK=null;startedAt=Date.now();
+ modus="bestill";samme={id:id,e:e,t:t||"",spr:data&&(data.language==="Annet"?data.otherlang:data.language)||""};vals=Object.assign({},data);editing=false;retur=null;lastK=null;startedAt=Date.now();
  $("home").style.display="none";$("booking").style.display="block";$("headlabel").textContent="Bestill samme tolk igjen";
  $("auth").style.display="none";$("wizard").style.display="block";
  const L=act();i=Math.max(0,L.findIndex(q=>!hopp(q)));render()}
@@ -1864,7 +1868,17 @@ function deal(from,els){
  const f=from.getBoundingClientRect();
  els.forEach((c,n)=>{const r=c.getBoundingClientRect();
   c.animate([{transform:"translate("+(f.left-r.left)+"px,"+(f.top-r.top)+"px) rotate(-8deg) scale(.92)",opacity:0},{opacity:1,offset:.25},{transform:"none",opacity:1}],{duration:560,delay:n*80,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})})}
+/* Språk med for få tolker er grå («Kommer snart»). Listen kommer fra skriptet. SPR=null betyr ukjent: da er alle språk åpne, så en teknisk feil aldri stopper en bestilling. */
+let SPR=null,SPR_T=0,SPR_P=null,SPR_TEGN=null;
+function hentSprak(){
+ if(SPR_P||Date.now()-SPR_T<300000||!SUBMIT_URL.includes("script.google.com"))return;
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);
+ SPR_P=fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({a:"sprak"}),signal:c.signal}).then(r=>r.json()).then(r=>{if(r&&r.ok){SPR=Array.isArray(r.liste)&&!r.alle?r.liste:null;SPR_T=Date.now()}}).catch(()=>{}).then(()=>{clearTimeout(tm);if(Date.now()-SPR_T>=300000)SPR_T=Date.now()-240000;SPR_P=null;if(SPR_TEGN)SPR_TEGN()});
+}
+const valgtSprak=()=>vals.language==="Annet"?(vals.otherlang||""):(vals.language||"");
+const sprAapen=l=>!SPR||SPR.includes(l)||(!!samme&&samme.spr===l);
 function renderFlyt(a){
+ hentSprak();
  a.innerHTML='<div class="flyt"><div class="fcol" id="fc0"></div><div class="fcol" id="fc1"></div><div class="fcol" id="fc2"></div></div>';
  const klar=()=>!!vals.language&&(vals.language==="Annet"?!!vals.otherlang:DIAL[vals.language]?!!vals.dialect:true);
  const head=(n,t)=>'<div class="fh"><i>'+n+'</i>'+t+'</div>',lock=t=>'<div class="flock">'+LOCK+t+'</div>';
@@ -1872,11 +1886,20 @@ function renderFlyt(a){
   if(sub){const s=document.createElement("small");s.textContent=sub;b.appendChild(s)}b.onclick=()=>fn(b);return b};
  const merk=(c,b)=>[...c.querySelectorAll(".fc")].forEach(x=>x.classList.toggle("sel",x===b));
  const vis=n=>{if(matchMedia("(max-width:900px)").matches){const e=$("fc"+n);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})}};
- function k0(){const c=$("fc0");c.className="fcol open";c.innerHTML=head(1,"Språk");LANGS.forEach(l=>c.appendChild(kort(l,"",vals.language===l,b=>velgSprak(l,b))))}
+ function k0(){const c=$("fc0");if(!c)return;c.className="fcol open";c.innerHTML=head(1,"Språk");
+  if(!SPR&&SPR_P){c.insertAdjacentHTML("beforeend",'<div class="flock" role="status">Henter språk …</div>');return}
+  if(!SPR){LANGS.forEach(l=>c.appendChild(kort(l,"",vals.language===l,b=>velgSprak(l,b))));return}
+  const faste=LANGS.filter(l=>l!=="Annet"),andre=SPR.filter(l=>!faste.includes(l));
+  if(samme&&samme.spr&&!faste.includes(samme.spr)&&!andre.includes(samme.spr))andre.push(samme.spr);
+  faste.filter(sprAapen).concat(andre).forEach(l=>c.appendChild(kort(l,"",valgtSprak()===l,b=>velgSprak(l,b))));
+  faste.filter(l=>!sprAapen(l)).forEach(l=>{const b=kort(l,"",false,()=>{});b.disabled=true;b.className="fc snart";b.innerHTML="<span>"+esc(l)+"</span><em>Kommer snart</em>";c.appendChild(b)});
+  c.appendChild(kort("Annet språk","",false,b=>annetSprak(b)))}
+ function annetSprak(b){$("err").textContent="";["language","dialect","otherlang"].forEach(k=>delete vals[k]);merk($("fc0"),b);k1(null);k2(null);cards(false);
+  const c=$("fc1");c.className="fcol open";c.innerHTML=head(2,"Annet språk")+'<div class="fannet"><b>Trenger du et annet språk?</b><br>Skriv til oss, så ser vi hva vi kan ordne for deg.<a class="fc sel" href="./#kontakt" target="_blank" rel="noopener">Kontakt oss</a></div>';vis(1)}
  function k1(fra){const c=$("fc1"),L=vals.language;c.replaceChildren();c.className="fcol"+(L?" open":"");
-  c.insertAdjacentHTML("beforeend",head(2,L==="Annet"?"Språk":"Ønsket dialekt"));
+  c.insertAdjacentHTML("beforeend",head(2,L==="Annet"&&!(SPR&&vals.otherlang)?"Språk":"Ønsket dialekt"));
   if(!L){c.insertAdjacentHTML("beforeend",lock("Åpnes når du har valgt språk"));return}
-  if(L==="Annet"){
+  if(L==="Annet"&&!(SPR&&vals.otherlang)){
    c.insertAdjacentHTML("beforeend",'<input class="field" id="ol" placeholder="Skriv språk" aria-label="Hvilket språk?" maxlength="40"><button class="fc sel" type="button" id="olb" style="margin-top:8px;text-align:center">OK</button>');
    $("ol").value=vals.otherlang||"";
    const ok=()=>{const v=$("ol").value.trim();if(v.length<2)return;vals.otherlang=v;lastK="otherlang";cards(false);if(!$("fc2").querySelector(".fc"))k2($("olb"));vis(2)};
@@ -1891,9 +1914,11 @@ function renderFlyt(a){
   if(!ok){c.insertAdjacentHTML("beforeend",lock(!vals.language?"Åpnes når du har valgt språk":DIAL[vals.language]?"Åpnes når du har valgt dialekt":"Åpnes når du har skrevet språket"));return}
   const els=[];FAG.concat([FAG_GEN]).forEach(f=>{const b=kort(f,"",vals.field===f,x=>velgFag(f,x),f===FAG_GEN);c.appendChild(b);els.push(b)});
   c.insertAdjacentHTML("beforeend",'<div class="fnote">Vi forsøker å ordne tolk med ønsket fagfelt.</div>');deal(fra,els)}
- function velgSprak(l,b){$("err").textContent="";vals.language=l;delete vals.dialect;delete vals.otherlang;lastK="language";merk($("fc0"),b);k1(b);k2(b);cards(false);vis(1)}
+ function velgSprak(l,b){$("err").textContent="";vals.language=LANGS.includes(l)?l:"Annet";delete vals.dialect;delete vals.otherlang;if(!LANGS.includes(l))vals.otherlang=l;lastK="language";merk($("fc0"),b);k1(b);k2(b);cards(false);vis(1)}
  function velgDialekt(d,b){$("err").textContent="";vals.dialect=d;lastK="dialect";merk($("fc1"),b);cards(false);if(!$("fc2").querySelector(".fc")){k2(b);vis(2)}}
  function velgFag(f,b){$("err").textContent="";vals.field=f;lastK="field";merk($("fc2"),b);cards(false);setTimeout(next,450)}
+ SPR_TEGN=()=>{SPR_TEGN=null;if($("fc0")&&$("fc0").parentNode===flytEl){k0();k1(null);k2(null)}};
+ const flytEl=a.querySelector(".flyt");
  k0();k1(null);k2(null);
 }
 function cards(done){
@@ -1911,6 +1936,7 @@ function bad(msg,sticky){SERVERERR=null;if(sticky){try{const q=act()[i];SERVERER
 function read(q){
  if(q.type==="flyt"){
   if(!vals.language)return{err:"Velg språk for å fortsette."};
+  if(valgtSprak()&&!sprAapen(valgtSprak()))return{err:valgtSprak()+" kommer snart. Velg et annet språk, eller kontakt oss."};
   if(vals.language==="Annet"&&!vals.otherlang)return{err:"Skriv hvilket språk du trenger, og trykk OK."};
   if(DIAL[vals.language]&&!vals.dialect)return{err:"Velg ønsket dialekt, eller «"+DIAL_VET+"»."};
   if(!vals.field)return{err:"Velg ønsket fagfelt, eller «"+FAG_GEN+"»."};
